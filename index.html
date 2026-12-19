@@ -543,14 +543,8 @@ footer a:hover{color:var(--gunes)}
 @keyframes pop{from{opacity:0;transform:translateY(14px)}}
 .pop-kapat{position:absolute;right:0;top:0;width:54px;height:54px;border-radius:50%;background:var(--gunes);display:grid;place-items:center;outline-offset:3px}
 .pop-kapat svg{width:24px;height:24px}
-.pop-kart{position:relative;aspect-ratio:.72;border:3px solid var(--gunes);border-radius:16px;overflow:hidden;background:linear-gradient(var(--krem2),var(--krem));container-type:inline-size}
-.pop-gorsel{position:absolute;left:6%;right:6%;top:58%;bottom:6%;border:2px dashed rgba(17,17,17,.25);border-radius:14px;display:grid;place-items:center;font-size:14px;color:var(--ink2)}
-.pop-yazi{position:relative;display:grid;justify-items:center;text-align:center;padding:11cqw 6cqw 0}
-.pop-yazi small{font-size:4cqw;font-weight:600;text-transform:uppercase;color:var(--ink2)}
-.pop-yazi .d{font-size:15.5cqw;line-height:1;color:var(--biber);text-transform:uppercase;margin:3cqw 0 2cqw;white-space:nowrap}
-.pop-fiyat{font-size:7.6cqw;font-weight:700;line-height:1.1;display:flex;gap:2.5cqw;align-items:baseline}
-.pop-fiyat s{font-size:6.2cqw;font-weight:600;color:var(--ink2)}
-.pop-cta{margin-top:5cqw;display:inline-flex;align-items:center;justify-content:center;height:max(44px,11cqw);padding:0 9cqw;border-radius:99px;background:var(--gunes);font-size:max(13px,3.4cqw);font-weight:700;text-transform:uppercase}
+.pop-kart{display:block;aspect-ratio:.72;border:3px solid var(--gunes);border-radius:16px;overflow:hidden;background:#cbbae2;outline-offset:3px}
+.pop-kart img{display:block;width:100%;height:100%;object-fit:cover}
 @media(prefers-reduced-motion:reduce){.pop[open]{animation:none}}
 </style>
 </head>
@@ -630,17 +624,11 @@ footer a:hover{color:var(--gunes)}
 </div>
 <div class="toast" id="toast"></div>
 
-<dialog class="pop" id="pop" aria-label="Kampanya">
+<dialog class="pop" id="pop" aria-label="İlk Yemeğim Seti">
   <button class="pop-kapat" data-pop-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-  <div class="pop-kart">
-    <div class="pop-gorsel">Ürün görseli gelecek</div>
-    <div class="pop-yazi">
-      <small>Yeni yıla özel en çok satan ikili</small>
-      <div class="d">%00 indirim</div>
-      <div class="pop-fiyat"><s>000,00₺</s><span>000,00₺</span></div>
-      <a class="pop-cta" href="#/kategori/tarhana" data-pop-kapat>Alışverişe başla</a>
-    </div>
-  </div>
+  <a class="pop-kart" href="#/kategori/corbalik" data-pop-kapat>
+    <img src="assets/anasayfa/popup-ilk-yemegim.webp" srcset="assets/anasayfa/popup-ilk-yemegim-mobil.webp 800w, assets/anasayfa/popup-ilk-yemegim.webp 1500w" sizes="(max-width:532px) calc(100vw - 32px), 500px" width="1500" height="2083" decoding="async" alt="İlk Yemeğim Seti, 2 adet Filikler Çorbalık Tarhana ve 2 adet Filikler Sıkma Tarhana, 500 ₺ yerine 300 ₺">
+  </a>
 </dialog>
 <script>
 /* ---------- veri ---------- */
