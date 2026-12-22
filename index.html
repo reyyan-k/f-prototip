@@ -30,13 +30,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .kap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
 .d{font-family:var(--display);font-weight:700;letter-spacing:.005em;line-height:1.02}
 .ust-etiket{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s,background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15px;text-align:center;transition:transform .15s,background .15s}
 .btn:active{transform:scale(.97)}
-.btn-ink{background:var(--ink);color:var(--gunes)}
-.btn-ink:hover{background:#2a2a2a}
+/* birincil: sarı zemin, siyah yazı · ikincil: beyaz zemin, siyah çizgi, siyah yazı */
+.btn-ink{background:var(--gunes);color:var(--ink)}
+.btn-ink:hover,.btn-gunes:hover{background:#eab900}
 .btn-wa{background:#25d366;color:#fff;gap:10px}.btn-wa:hover{background:#1fbd5a}.btn-wa svg{width:24px;height:24px;flex:none}
-.btn-cizgi{border:2px solid var(--ink)}
-.btn-cizgi:hover{background:var(--ink);color:var(--gunes)}
+.btn-cizgi{border:2px solid var(--ink);background:var(--beyaz);color:var(--ink)}
+.btn-cizgi:hover{background:var(--karo)}
 .btn-gunes{background:var(--gunes);color:var(--ink)}
 .bolum{padding:clamp(56px,9vw,120px) 0}
 .bolum-baslik{font-size:clamp(39.1px,5.98vw,73.6px);margin-bottom:16px}
@@ -55,16 +56,16 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .ust > .kap{display:flex;align-items:center;gap:32px;height:92px}
 .logo{flex:none}.logo img{height:68px;width:auto}
 .ara-kutu{position:relative;flex:1;max-width:620px;margin:0 auto}
-.ara-kutu input{width:100%;height:50px;border:0;border-radius:99px;background:var(--karo);padding:0 120px 0 24px;font:inherit;font-size:15px;color:var(--ink)}
+.ara-kutu input{width:100%;height:50px;border:0;border-radius:5px;background:var(--karo);padding:0 120px 0 24px;font:inherit;font-size:15px;color:var(--ink)}
 .ara-kutu input::placeholder{color:var(--ink2)}
 .ara-kutu input:focus{outline:2px solid var(--ink)}
-.ara-kutu > button{position:absolute;right:5px;top:5px;height:40px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--gunes);font-weight:700;font-size:14px}
-.ust-sonuc{position:absolute;left:0;right:0;top:58px;background:var(--beyaz);border-radius:20px;box-shadow:0 18px 50px rgba(17,17,17,.18);padding:8px;display:none;max-height:60vh;overflow:auto}
+.ara-kutu > button{position:absolute;right:5px;top:5px;height:40px;padding:0 24px;border-radius:99px;background:var(--gunes);color:var(--ink);font-weight:700;font-size:14px}
+.ust-sonuc{position:absolute;left:0;right:0;top:58px;background:var(--beyaz);border-radius:5px;box-shadow:0 18px 50px rgba(17,17,17,.18);padding:8px;display:none;max-height:60vh;overflow:auto}
 .ust-sonuc.acik{display:block}
-.ust-sonuc a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:8px;border-radius:14px;font-size:14px;font-weight:600}
+.ust-sonuc a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:8px;border-radius:5px;font-size:14px;font-weight:600}
 .ust-sonuc a:hover{background:var(--karo)}
 .ust-sonuc p{padding:14px;color:var(--ink2);font-size:14px}
-.mini{width:52px;height:52px;border-radius:12px;background:var(--karo);overflow:hidden;display:grid;place-items:center}
+.mini{width:52px;height:52px;border-radius:5px;background:var(--karo);overflow:hidden;display:grid;place-items:center}
 .mini img{width:100%;height:100%;object-fit:cover}.mini.kesik img{object-fit:contain;padding:5px}
 .firsat{flex:none;display:flex;align-items:center;gap:10px;height:50px;padding:0 20px 0 10px;border-radius:99px;background:var(--krem2);white-space:nowrap;transition:background .15s}
 .firsat:hover{background:var(--krem)}
@@ -100,37 +101,80 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 /* çekmece menü + sepet */
 .perde{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
 .perde.acik{opacity:1;pointer-events:auto}
-.cekmece{position:fixed;top:0;bottom:0;z-index:70;background:var(--beyaz);width:min(420px,92vw);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cekmece{position:fixed;top:0;bottom:0;z-index:70;background:var(--beyaz);width:min(420px,92vw);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;display:flex;flex-direction:column}
 .cekmece.sag{right:0;transform:translateX(100%)}
 .cekmece.sol{left:0;transform:translateX(-100%)}
-.cekmece.acik{transform:none}
+.cekmece.acik{transform:none;visibility:visible;transition-delay:0s}
 .cek-bas{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #eee}
 .cek-bas h3{font-size:24px;font-weight:700}
 .mob-nav a{display:block;padding:16px 20px;font-family:var(--display);font-weight:700;font-size:26px;border-bottom:1px solid #f0f0f0}
 .mob-nav small{display:block;padding:20px;color:var(--ink2);font-size:14px}
-.kargo-bar{padding:14px 20px;background:var(--krem2);font-size:14px}
-.bar{height:8px;border-radius:9px;background:#e8dcb8;margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ink);border-radius:9px;transition:width .4s}
-.sepet-liste{flex:1;overflow:auto;padding:8px 20px}
-.s-urun{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid #f0f0f0;align-items:center}
-.s-gor{width:72px;height:72px;border-radius:10px;display:grid;place-items:center;overflow:hidden}
-.s-gor{background:var(--karo)}.s-gor img{width:100%;height:100%;object-fit:cover}.s-gor.kesik img{object-fit:contain;padding:6px}
-.s-urun h4{font-size:15px;line-height:1.3}
-.s-urun small{color:var(--ink2)}
+#sepet{width:min(440px,100%)}
+#sepet [hidden]{display:none}
+#sepet .cek-bas{border-bottom:0;padding:14px 16px 10px}
+#sepet .cek-bas h3{display:flex;align-items:center;gap:8px;font-size:26px}
+.sepet-adet{min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:#f1f0ec;display:inline-grid;place-items:center;font-family:system-ui,sans-serif;font-size:12px;font-weight:700}
+#sepet .kapat{width:44px;height:44px;border-radius:50%;background:#f1f0ec;font-size:17px}
+.kargo-bar{padding:2px 16px 16px;border-bottom:1px solid #ececec;font-size:14px}
+.kargo-satir{display:flex;align-items:center;gap:8px}
+.kargo-satir svg{width:22px;height:22px;flex:none}
+.kargo-satir small{margin-left:auto;padding-left:6px;color:var(--ink2);font-size:12px;white-space:nowrap}
+.bar{height:4px;border-radius:5px;background:#ececec;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:5px;transition:width .4s}
+.sepet-liste{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 16px}
+.s-urun{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;padding:16px 0;border-bottom:1px solid #f0f0f0}
+.s-gor{width:88px;height:88px;border-radius:5px;display:grid;place-items:center;overflow:hidden;background:var(--karo)}
+.s-gor img{width:100%;height:100%;object-fit:cover}.s-gor.kesik img{object-fit:contain;padding:6px}
+.s-orta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.s-ad{padding:3px 0;font-weight:700;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.s-tur{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
+.s-tur em{font-style:normal;font-weight:700;font-size:12px;background:#e3f4e6;color:#17662b;border-radius:5px;padding:2px 9px}
 .adet{display:inline-flex;align-items:center;border:1.5px solid #ddd;border-radius:99px;margin-top:6px}
 .adet button{width:30px;height:30px;font-size:18px}
 .adet span{min-width:22px;text-align:center;font-weight:600;font-size:14px}
-.s-sag{text-align:right;font-weight:700}
-.s-sil{display:block;font-size:12px;color:var(--ink2);text-decoration:underline;margin-top:8px;font-weight:400}
-.sepet-alt{padding:18px 20px;border-top:1px solid #eee}
-.sepet-alt .satir{display:flex;justify-content:space-between;margin-bottom:12px;font-size:18px;font-weight:700}
-.sepet-alt .btn{width:100%}
+.sepet-liste .adet{margin-top:auto;border:0;background:#f1f0ec;padding:3px}
+.sepet-liste .adet button{width:38px;height:38px;border-radius:50%;background:#fff;position:relative}
+.sepet-liste .adet button::after{content:"";position:absolute;inset:-3px}
+.sepet-liste .adet span{min-width:28px}
+.s-sag{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;text-align:right}
+.s-sag b{font-size:15px;white-space:nowrap}
+.s-sil{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;color:var(--ink2)}
+.s-sil svg{width:20px;height:20px}
+.sepet-alt{padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #ececec}
+.sepet-alt:empty{display:none}
+.sepet-alt .satir{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px}
+.sepet-alt .satir > :last-child{margin-left:auto}
+.sepet-alt .satir svg{width:18px;height:18px;flex:none}
+.sepet-alt .ara > :first-child{color:var(--ink2)}
+.sepet-alt .toplam{border-top:1px solid #ececec;padding-top:12px;margin-bottom:14px;font-size:18px;font-weight:700}
+.sepet-alt .toplam > :last-child{font-size:22px}
+.sepet-btn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sepet-btn .btn{padding:0 6px;font-size:14px}
 .bos{padding:48px 8px;text-align:center;color:var(--ink2)}
+.bos-sepet{text-align:center;padding:32px 8px 28px;color:var(--ink2);font-size:14px}
+.bos-daire{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;background:#f1f0ec;display:grid;place-items:center;color:var(--ink)}
+.bos-daire svg{width:40px;height:40px}
+.bos-baslik{font-weight:700;font-size:20px;color:var(--ink);margin-bottom:4px}
+.bos-sepet .btn{margin-top:20px}
+.bos-one{border-top:1px solid #ececec;padding:20px 0}
+.bos-one h4{font-size:16px;margin-bottom:12px}
+.bos-one > div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bos-one a{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;line-height:1.3}
+.bos-one a span{aspect-ratio:1;border-radius:5px;background:var(--karo);overflow:hidden}
+.bos-one img{width:100%;height:100%;object-fit:contain;padding:8px}
+.bos-one b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bos-one small{font-weight:700;font-size:13px}
+body.kilit{overflow:hidden}
+@media(max-height:560px){#sepet{overflow-y:auto}#sepet .sepet-liste{flex:1 0 auto;overflow:visible}}
+.toast.eylemli{display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 32px);white-space:normal;border-radius:5px;padding:6px 8px 6px 18px;font-size:14px}
+.toast.eylemli button{flex:none;min-height:44px;padding:0 10px;color:#fff;font-weight:700;text-decoration:underline}
 
 /* arama */
 .arama{visibility:hidden;position:fixed;inset:0 0 auto 0;z-index:80;background:var(--beyaz);box-shadow:0 18px 40px rgba(17,17,17,.14);padding:24px 0 32px;transform:translateY(-110%);transition:transform .3s}
 .arama.acik{transform:none;visibility:visible}
+.arama{transition:transform .3s,visibility 0s .3s}.arama.acik{transition-delay:0s}
 .arama input{width:100%;font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,44px);background:transparent;border:0;border-bottom:3px solid var(--ink);outline:0;padding:8px 0}
+.arama input:focus-visible{border-bottom-color:var(--kobalt);box-shadow:0 3px 0 var(--kobalt)}
 .arama-sonuc{display:flex;flex-direction:column;margin-top:10px}
 .arama-sonuc a,.arama-sonuc span{padding:15px 0;font-weight:600;font-size:18px}
 .arama-sonuc a + a{border-top:1px solid rgba(17,17,17,.16)}
@@ -140,14 +184,14 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .blk{padding:clamp(36px,4.4vw,60px) 0}
 .sb{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px}
 .sb h2{font-size:clamp(29.9px,2.99vw,41.4px)}
-.sb a{font-weight:700;font-size:15px;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--gunes);text-decoration-thickness:3px;text-underline-offset:6px}
+.sb a{padding:5px 0;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--gunes);text-decoration-thickness:3px;text-underline-offset:6px}
 .sb a:hover{text-decoration-color:var(--ink)}
 
 .mob{display:none}@media(max-width:520px){.mob{display:inline}}
 /* açılış slider */
 .acilis{padding:24px 0 8px}
 .slayt-sar{position:relative}
-.slaytlar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;scroll-behavior:smooth}
+.slaytlar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;scroll-behavior:smooth}
 .slaytlar::-webkit-scrollbar{display:none}
 .slayt{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;container-type:inline-size;aspect-ratio:1280/540;background:var(--krem2)}
 /* bannerlar: ölçüler 1280x540 artboard'dan, --b = 1 artboard pikseli */
@@ -166,7 +210,7 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 }
 
 /* yuvarlak kategoriler */
-.yuvarlar{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.yuvarlar{display:grid;grid-template-columns:repeat(9,1fr);gap:12px}
 .yuvar{text-align:center;font-weight:700;font-size:15px}
 .yuvar span{display:block;position:relative;overflow:hidden;width:min(118px,100%);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;background:var(--gunes)}
 .yuvar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14% 14% 8%;transform:translateY(6%);transition:transform .28s cubic-bezier(.2,.8,.3,1)}
@@ -177,7 +221,7 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:32px 20px}
 .sira{display:grid;grid-template-columns:repeat(5,1fr);gap:24px 20px}
 .uk{min-width:0;display:flex;flex-direction:column}
-.uk-g{position:relative;aspect-ratio:328/352;border-radius:20px;background:var(--karo);overflow:hidden}
+.uk-g{position:relative;aspect-ratio:328/352;border-radius:5px;background:var(--karo);overflow:hidden}
 .uk-g > a{position:absolute;inset:0;display:grid;place-items:center}
 .uk-g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s,transform .5s}
 .uk-g.kesik img{inset:9%;width:82%;height:82%;object-fit:contain}
@@ -191,7 +235,7 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .uk-g.secili .hizli-sec{display:flex}
 .hizli-sec button{background:var(--beyaz);border-radius:99px;min-height:36px;padding:0 13px;font-size:13px;font-weight:700;box-shadow:0 2px 10px rgba(17,17,17,.12)}
 .hizli-sec button:hover{background:var(--gunes)}
-.uk-ad{display:block;font-weight:700;font-size:15px;line-height:1.35;margin:12px 2px 4px}
+.uk-ad{display:block;font-weight:700;font-size:15px;line-height:1.35;margin:8px 2px 0;padding:4px 0 6px;min-height:28px}
 .uk-ad:hover{text-decoration:underline}
 .uk-alt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px;font-size:15px}
 .uk-alt b{white-space:nowrap}
@@ -199,11 +243,11 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .paket-yer{text-align:center;padding:16px;color:var(--ink2);font-size:13px}
 .paket-yer b{display:block;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;color:var(--ink);margin-bottom:6px}
 @media(max-width:1080px){.sira{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(200px,30%);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scroll-padding:var(--pad)}.sira::-webkit-scrollbar{display:none}.sira > *{scroll-snap-align:start}}
-@media(max-width:620px){.izgara{grid-template-columns:1fr 1fr;gap:24px 12px}.sira{grid-auto-columns:46%;gap:12px}.uk-g{border-radius:16px}.uk-ad{font-size:14px}.hizli{right:8px;bottom:8px}.hizli-sec{left:8px;right:58px;bottom:8px}.hizli-sec button{padding:0 10px;font-size:12px}}
+@media(max-width:620px){.izgara{grid-template-columns:1fr 1fr;gap:24px 12px}.sira{grid-auto-columns:46%;gap:12px}.uk-g{border-radius:5px}.uk-ad{font-size:14px}.hizli{right:8px;bottom:8px}.hizli-sec{left:8px;right:58px;bottom:8px}.hizli-sec button{padding:0 10px;font-size:12px}}
 
 /* vitrin: solda büyük görsel, sağda 2x2 ürün */
 .vitrin{display:flex;align-items:flex-start;gap:24px}
-.vitrin-b{position:relative;display:block;overflow:hidden;background:var(--karo);flex:0 0 30%;max-width:30%;aspect-ratio:3/4;border-radius:20px}
+.vitrin-b{position:relative;display:block;overflow:hidden;background:var(--karo);flex:0 0 30%;max-width:30%;aspect-ratio:3/4;border-radius:10px}
 .vitrin-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 @media(hover:hover){.vitrin-b:hover img{transform:scale(1.02)}}
 .vitrin > *{min-width:0}
@@ -229,13 +273,19 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .dg-ok.sol svg{transform:scaleX(-1)}
 @media(max-width:1080px){.donge-i > .uk{flex-basis:calc((100% - 40px)/3)}}
 @media(max-width:620px){.donge-i{gap:12px}.donge-i > .uk,.donge.v2 .donge-i > .uk{flex-basis:calc((100% - 12px)/2)}.dg-ok{width:40px;height:40px}.dg-ok.sol{left:6px}.dg-ok.sag{right:6px}}
+.dg-pr.sira-pr{overflow:visible;margin-top:24px;cursor:pointer;touch-action:pan-y}
+.sira-pr::after{content:"";position:absolute;inset:-18px 0}
+@media(max-width:1080px){.dg-pr.sira-pr:not([hidden]){display:block}}
 @media(max-width:1023px){.donge.v2 .dg-ok{display:none}.donge.v2 .dg-pr{display:block}}
-@media(max-width:767px){.vitrin{flex-direction:column;align-items:stretch;gap:20px}.vitrin-b{flex:none;max-width:none;width:100%}.vitrin .donge{flex:none;width:100%}.donge.v2 .donge-i{gap:16px}.donge.v2 .donge-i > .uk{flex-basis:calc((100% - 16px)/2)}.donge.v2 .hizli{width:34px;height:34px;right:8px;bottom:8px}.donge.v2 .uk-ad{font-size:14px}.donge.v2 .uk-g{border-radius:20px}}
+@media(max-width:767px){.vitrin{flex-direction:column;align-items:stretch;gap:20px}.vitrin-b{flex:none;max-width:none;width:100%}.vitrin .donge{flex:none;width:100%}.donge.v2 .donge-i{gap:16px}.donge.v2 .donge-i > .uk{flex-basis:calc((100% - 16px)/2)}.donge.v2 .hizli{width:34px;height:34px;right:8px;bottom:8px}.donge.v2 .uk-ad{font-size:14px}.donge.v2 .uk-g{border-radius:5px}}
 
 /* çorba tarifi */
 .tarifli{display:grid;grid-template-columns:calc(60% - 8px) 1fr;gap:20px}
+/* altı ürün geniş ekrana sığar, sabit durur; dar ekranda sonsuz döner */
+@media(min-width:1081px){.donge.alti .donge-i{gap:16px}.donge.alti .donge-i > .uk{flex:1 1 0;min-width:0}.donge.alti .uk:nth-child(n+7),.donge.alti .dg-ok,.donge.alti .dg-pr{display:none}}
+@media(min-width:621px) and (max-width:1080px){.donge.alti .donge-i > .uk{flex-basis:calc((100% - 48px)/3)}}
 .tarifli .sira{grid-template-columns:repeat(3,1fr)}
-.tarif{background:var(--ink);color:var(--beyaz);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:.8fr 1fr}
+.tarif{background:var(--ink);color:var(--beyaz);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:.8fr 1fr}
 .tarif img{width:100%;height:100%;object-fit:cover}
 .tarif > div{padding:26px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .tarif h3{font-family:var(--display);font-weight:700;font-size:29.9px;line-height:1.08;color:var(--gunes)}
@@ -255,10 +305,9 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .nasil picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nasil-ic{position:relative;padding-top:calc(287*var(--u));display:flex;flex-direction:column;align-items:center}
 .nasil h2{align-self:stretch;display:flex;align-items:center;justify-content:center;height:calc(68*var(--u));background:#fecc00;color:#fff;text-align:center;font-weight:500;font-variation-settings:"opsz" 14;font-size:calc(76*var(--u));line-height:1.08;text-shadow:0 0 18px rgba(50,40,8,.5)}
-.nasil .ab-btn{margin-top:calc(61*var(--u));min-width:calc(540*var(--u));background:#fff}
-.nasil .ab-btn:hover{background:#fecc00}
-.ab-btn{display:inline-flex;align-items:center;justify-content:center;height:max(46px,calc(56*var(--u)));padding:0 max(24px,calc(35*var(--u)));border-radius:99px;background:var(--sari);color:#000;font-size:max(17px,calc(30.3*var(--u)));line-height:1;white-space:nowrap;transition:background .15s}
-.ab-btn:hover{background:#fff}
+.nasil .ab-btn{margin-top:calc(61*var(--u));min-width:calc(540*var(--u))}
+.ab-btn{display:inline-flex;align-items:center;justify-content:center;height:max(46px,calc(56*var(--u)));padding:0 max(24px,calc(35*var(--u)));border-radius:99px;background:var(--gunes);color:var(--ink);font-size:max(17px,calc(30.3*var(--u)));line-height:1;white-space:nowrap;transition:background .15s}
+.ab-btn:hover{background:#eab900}
 .uzun-ok{width:1.75em;margin-left:.45em;fill:currentColor;flex:none}
 
 /* çıtırtı */
@@ -266,11 +315,13 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .citirti picture{position:absolute;inset:0}
 .citirti picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .citirti-ic{position:relative;top:calc(48*var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(52*var(--u))}
-.citirti h2{font-weight:400;font-variation-settings:"opsz" 14;font-size:calc(69.4*var(--u));line-height:1.11;color:#fff;text-align:center;padding:0 var(--pad);text-shadow:0 0 16px rgba(96,52,4,.55)}
+.citirti h2{font-weight:400;font-variation-settings:"opsz" 14;font-size:calc(69.4*var(--u));line-height:1.11;color:#fff;text-align:center;padding:0 var(--pad);text-shadow:0 0 18px rgba(255,255,255,.85)}
 .citirti b{font-weight:800;font-variation-settings:"opsz" 96}
-.cal{width:max(72px,calc(130*var(--u)));aspect-ratio:1;border-radius:50%;border:max(2px,calc(3*var(--u))) solid #fff;background:rgba(96,52,4,.18);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 16px rgba(96,52,4,.45);transition:background .15s,transform .15s}
+.cal{width:max(72px,calc(130*var(--u)));aspect-ratio:1;border-radius:50%;border:max(2px,calc(3*var(--u))) solid #fff;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .15s,transform .15s;transition:box-shadow .35s,transform .25s,background .25s}
 .cal:hover,.cal:active,.cal.caliyor{background:rgba(255,255,255,.5)}
 .cal:hover{transform:scale(1.05)}
+@media(hover:hover){.cal:hover{box-shadow:0 0 22px 4px rgba(255,255,255,.85)}}
+.cal:active{box-shadow:0 0 22px 4px rgba(255,255,255,.85);transition-duration:0s}
 .cal:hover svg,.cal:active svg,.cal.caliyor svg{filter:drop-shadow(0 0 4px rgba(96,52,4,.6))}
 .cal:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .cal svg{width:36%;fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
@@ -278,15 +329,80 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .cal .dur,.cal.caliyor .ucgen{display:none}
 .cal.caliyor .dur{display:block}
 
+/* tarhananın faydaları: kaydırdıkça açılan renkli kartlar
+   .canli yokken (hareket azaltma, yatay telefon) kartlar düz liste olarak durur */
+.fayda{--ust-h:0px;position:relative;background:var(--gunes);color:var(--ink)}
+.fy-sol{padding:48px var(--pad) 32px}
+.fy-sol h2{font-weight:800;font-size:clamp(44px,6vw,92px);line-height:.94;color:var(--biber)}
+.fy-kelime{display:block;white-space:nowrap}
+.fy-harf{display:inline-block;overflow:hidden;overflow:clip;padding:.16em 0 .14em;margin:-.16em 0 -.14em}
+.fy-harf > span{display:inline-block}
+.fy-rozet{display:inline-block;margin:14px 0 22px;padding:10px 18px;border-radius:5px;background:var(--toprak);color:var(--gunes);font-weight:600;font-size:16px;line-height:1.2;transform:rotate(-3deg)}
+.fy-sol p,.fy-ic p{text-wrap:pretty}
+.fy-sol p{max-width:360px;font-size:18px;line-height:1.4}
+.fy-sol .ab-btn{height:48px;margin-top:22px;padding:0 24px;font-size:17px;background:var(--beyaz);border:2px solid var(--ink)} /* zemin sarı olduğu için ikincil */
+.fy-sol .ab-btn:hover{background:var(--karo)}
+.fy-kartlar{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.fy-kart{background:var(--zemin);color:var(--yazi);padding:24px var(--pad) 28px}
+.fy-bas{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fy-bas h3{font-family:var(--display);font-weight:800;font-size:28px;line-height:1}
+.fy-bas img{flex:none;width:60px;height:60px}
+.fy-ic p{font-size:18px;line-height:1.4;margin-top:10px}
+.fy-buyuk{display:none}
+
+.fayda.canli{height:calc((100svh - var(--ust-h))*3.6)}
+.canli .fy-sahne{position:sticky;top:var(--ust-h);height:calc(100svh - var(--ust-h));overflow:hidden;overflow:clip}
+.canli .fy-kartlar{display:block;position:absolute;inset:0;pointer-events:none}
+.canli .fy-kart{position:absolute;inset:0 auto auto 0;pointer-events:auto;will-change:transform}
+.canli .fy-harf > span{transform:translateY(125%)}
+.canli.girdi .fy-harf > span{transform:none;transition:transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n)*28ms)}
+.canli .fy-rozet{transform:rotate(-14deg) scale(0)}
+.canli.girdi .fy-rozet{transform:rotate(-3deg);transition:transform .55s cubic-bezier(.3,1.7,.5,1) .55s}
+.canli .fy-sol p,.canli .fy-sol .ab-btn{opacity:0}
+.canli.girdi .fy-sol p,.canli.girdi .fy-sol .ab-btn{opacity:1;transition:opacity .6s .5s,background .15s}
+.canli .fy-bas img{transform:rotate(-16deg) scale(.86);transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.canli .fy-kart.acik .fy-bas img{transform:rotate(6deg)}
+@media(min-width:861px){
+  .canli .fy-sol{position:absolute;inset:0 auto 0 0;width:50%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:24px 24px 24px max(var(--pad),4vw)}
+  .canli .fy-kart{width:52%;height:100%;padding:0;display:flex;align-items:center}
+  .canli .fy-ic{width:clamp(250px,25vw,400px);margin-left:clamp(28px,4.5vw,85px);opacity:0;transition:opacity .25s}
+  .canli .fy-kart.acik .fy-ic{opacity:1}
+  .canli .fy-bas{align-items:flex-end;justify-content:flex-start;gap:12px}
+  .canli .fy-bas h3{font-size:clamp(36px,3.7vw,60px);line-height:.94}
+  .canli .fy-bas img{width:clamp(72px,7vw,112px);height:auto}
+  .canli .fy-ic p{font-size:clamp(18px,1.55vw,24px);line-height:1.35;margin-top:18px}
+}
+@media(max-width:860px){
+  .fy-sol p{text-wrap:balance}
+  .canli .fy-sol{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px var(--pad)}
+  .fy-sol h2{font-size:clamp(44px,15.5vw,104px)}
+  .canli .fy-kart{width:100%;height:100%;padding:0 var(--pad)}
+  .canli .fy-bas{height:var(--sekme)}
+  .canli .fy-bas h3{font-size:clamp(23px,6.6vw,38px);white-space:nowrap}
+  .canli .fy-bas img{width:calc(var(--sekme)*.86);height:calc(var(--sekme)*.86)}
+  /* açık kartta kalan yeri büyük çıkartma doldurur; başlıktaki küçüğü o sırada gizlenir */
+  .canli .fy-ic{height:var(--acik-h);display:flex;flex-direction:column}
+  .canli .fy-bas{flex:none}
+  .canli .fy-ic p{max-width:560px;margin-top:4px;font-size:clamp(19px,5.1vw,26px);line-height:1.36}
+  .canli .fy-buyuk{display:block;flex:1 1 0;min-height:0;width:100%;height:auto;object-fit:contain;padding:18px 0 22px;opacity:0;transform:scale(.7) rotate(-14deg);transition:opacity .2s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+  .canli .onde .fy-buyuk{opacity:1;transform:rotate(4deg)}
+  .canli .fy-bas img{transition:transform .5s cubic-bezier(.3,1.8,.5,1),opacity .2s}
+  .canli .onde .fy-bas img{opacity:0}
+  /* kartlar altta sekme olarak dizilirken WhatsApp düğmesi başlıkları örtmesin */
+  .wa{transition:transform .2s,box-shadow .2s,opacity .2s,visibility .2s}
+  body.fayda-acik .wa,body.icinde-acik .wa{opacity:0;visibility:hidden}
+}
+
 /* damdan sofranıza */
-.yol-bant{--acik:#febc3d;background:#eb8e0c;color:#fff;padding:calc(38*var(--u)) 0 calc(54*var(--u));scroll-margin-top:150px}
-.yol-bant h2{color:#fff;text-align:center;font-weight:700;font-variation-settings:"opsz" 14;font-size:calc(86*var(--u));line-height:1;margin-bottom:calc(67*var(--u))}
-.yol-bant ol{list-style:none;width:calc(1440*var(--u));margin:0 auto;display:grid;grid-template-columns:repeat(2,calc(631*var(--u)));grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:calc(80*var(--u)) calc(58*var(--u));padding-left:calc(27*var(--u))}
+.yol-bant{--acik:#febc3d;background:#eb8e0c;color:#fff;padding:calc(38*var(--u)) 0 calc(60*var(--u));scroll-margin-top:150px}
+.yol-bant h2{color:#fff;text-align:center;font-weight:700;font-variation-settings:"opsz" 14;font-size:calc(77*var(--u));line-height:1;margin-bottom:calc(76*var(--u))}
+.yol-bant ol{list-style:none;width:calc(1440*var(--u));margin:0 auto;display:grid;grid-template-columns:repeat(2,calc(631*var(--u)));gap:calc(80*var(--u)) calc(48*var(--u));padding-left:calc(33*var(--u))}
 .yol-bant li{display:grid;grid-template-columns:calc(167*var(--u)) calc(25*var(--u)) 1fr;align-items:center}
-.yol-bant li:nth-child(even){transform:translateX(calc(57*var(--u)))}
+.yol-bant li:nth-child(3){transform:translateX(calc(81*var(--u)))}
+.yol-bant li:nth-child(4){transform:translateX(calc(53*var(--u)))}
 .yol-bant li > img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 calc(5*var(--u)) var(--acik)}
 .yol-bant li > i{height:calc(6*var(--u));background:var(--acik)}
-.yol-k{display:grid;grid-template-columns:calc(95*var(--u)) 1fr;align-items:center;min-height:calc(168*var(--u));background:var(--acik);border-radius:calc(30*var(--u));padding-right:calc(22*var(--u))}
+.yol-k{display:grid;grid-template-columns:calc(95*var(--u)) 1fr;align-items:center;min-height:calc(168*var(--u));background:var(--acik);border-radius:5px;padding-right:calc(22*var(--u))}
 .yol-k > b{font-weight:700;font-variation-settings:"opsz" 14;font-size:calc(59*var(--u));line-height:1;text-align:center;color:#eb8e0c}
 .yol-k h3{font-weight:700;font-variation-settings:"opsz" 14;font-size:calc(38*var(--u));line-height:1.1;margin-bottom:calc(8*var(--u));white-space:nowrap}
 .yol-k p{font-variation-settings:"opsz" 14;font-size:calc(23*var(--u));line-height:1.35}
@@ -315,11 +431,11 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
   .citirti-ic{top:4%;gap:calc(44*var(--m))}
   .yol-bant{padding:calc(24*var(--m)) 0 calc(36*var(--m))}
   .yol-bant h2{font-size:calc(44*var(--m));line-height:.96;margin-bottom:calc(23*var(--m))}
-  .yol-bant ol{width:calc(390*var(--m));grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;gap:calc(34*var(--m));padding:0 calc(17*var(--m)) 0 calc(11*var(--m))}
+  .yol-bant ol{width:calc(390*var(--m));grid-template-columns:1fr;gap:calc(34*var(--m));padding:0 calc(17*var(--m)) 0 calc(11*var(--m))}
   .yol-bant li{grid-template-columns:calc(95*var(--m)) calc(15*var(--m)) 1fr}
-  .yol-bant li:nth-child(even){transform:none}
+  .yol-bant li:nth-child(n){transform:none}
   .yol-bant li > img{box-shadow:0 0 0 calc(3*var(--m)) var(--acik)}.yol-bant li > i{height:calc(4*var(--m))}
-  .yol-k{grid-template-columns:calc(54*var(--m)) 1fr;min-height:calc(96*var(--m));border-radius:calc(30*var(--m));padding:calc(8*var(--m)) calc(5*var(--m)) calc(8*var(--m)) 0}
+  .yol-k{grid-template-columns:calc(54*var(--m)) 1fr;min-height:calc(96*var(--m));border-radius:5px;padding:calc(8*var(--m)) calc(5*var(--m)) calc(8*var(--m)) 0}
   .yol-k > b{font-size:calc(33.8*var(--m))}.yol-k h3{font-size:calc(20*var(--m));margin-bottom:calc(4*var(--m))}.yol-k p{font-size:max(13px,calc(14*var(--m)));line-height:1.29}
   .kalite{grid-template-columns:1fr}
   .kalite-foto{min-height:0;height:clamp(340px,92vw,520px)}.kalite-foto img{object-position:50% 30%}
@@ -336,7 +452,7 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 @media(max-width:620px){.pdp-isaret img{width:48px;height:48px}}
 
 /* toptan */
-.toptan{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;border-radius:24px;padding:clamp(28px,3.4vw,44px);background:var(--ink);color:#fff}
+.toptan{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;border-radius:10px;padding:clamp(28px,3.4vw,44px);background:var(--ink);color:#fff}
 .toptan h3{font-size:clamp(29.9px,3.22vw,43.7px);margin-bottom:10px;color:var(--gunes)}
 .toptan .btn{flex:none}
 @media(max-width:760px){.toptan{flex-direction:column;align-items:flex-start}}
@@ -350,7 +466,8 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .yurtdisi img{width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)}
 @media(max-width:1080px){.yurtdisi img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 10%);mask-image:linear-gradient(180deg,transparent,#000 10%)}}
 @media(max-width:1080px){.yurtdisi{display:flex;flex-direction:column}.yurtdisi picture{align-self:stretch}.yurtdisi img{height:clamp(250px,56vw,360px);object-fit:cover;object-position:50% 44%}.yurtdisi-yazi{padding:clamp(28px,4.4vw,44px) clamp(24px,4.4vw,44px) 8px}.yurtdisi p{max-width:560px}}
-@media(max-width:760px){.yurtdisi p{font-size:16px;margin-bottom:20px}}
+@media(min-width:761px) and (max-width:1080px){.yurtdisi-yazi{align-self:stretch;text-align:left}}
+@media(max-width:760px){.yurtdisi-yazi{align-self:stretch;text-align:center}.yurtdisi p{font-size:16px;margin:0 auto 20px}}
 
 /* sss */
 .sss-sar{display:grid;grid-template-columns:.8fr 1.6fr;gap:clamp(24px,5vw,80px);align-items:start}
@@ -365,18 +482,8 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 @media(max-width:860px){.sss-sar{grid-template-columns:1fr}}
 
 /* tanıtım metni */
-.tanitim{background:var(--karo);border-radius:20px;padding:clamp(22px,2.6vw,34px)}
-.tanitim h2{font-size:20px;font-weight:700;margin-bottom:8px}
-.tanitim p{color:var(--ink2);font-size:15px;max-width:980px}
-.tanitim details p{margin-top:10px}
-.tanitim summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:12px;list-style:none;text-decoration:underline;text-underline-offset:4px}
-.tanitim summary::-webkit-details-marker{display:none}
-.tanitim details[open] summary{display:none}
 
-/* sekmeler, seçenekler (kategori ve ürün sayfası) */
-.sekmeler{display:flex;gap:8px;flex-wrap:wrap}
-.sekme{height:44px;padding:0 18px;border-radius:99px;font-weight:700;font-size:14px;background:var(--karo)}
-.sekme.aktif{background:var(--ink);color:var(--gunes)}
+/* seçenekler (ürün sayfası) */
 .secenek{display:flex;flex-wrap:wrap;gap:8px}
 .secenek button{border-radius:99px;background:var(--karo);font-weight:600}
 .secenek button.aktif{background:var(--ink);color:var(--beyaz)}
@@ -385,14 +492,15 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 /* footer */
 footer{background:var(--ink);color:#d8d0c2;padding:72px 0 28px}
 .f-ust{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
-footer h4{color:var(--gunes);font-family:var(--display);font-weight:700;font-size:20px;margin-bottom:14px}
-footer ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
+footer h2{color:var(--gunes);font-family:var(--display);font-weight:700;font-size:20px;margin-bottom:14px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:2px;font-size:14px}
+footer ul a{display:inline-block;padding:5px 0;min-height:28px}
 footer a:hover{color:var(--gunes)}
-.bulten{display:flex;margin-top:18px;max-width:360px;border:1.5px solid #555;border-radius:99px;overflow:hidden}
-.bulten input{flex:1;background:transparent;border:0;outline:0;color:#fff;padding:0 18px;font:inherit;font-size:14px;min-width:0}
-.bulten button{background:var(--gunes);color:var(--ink);font-weight:700;padding:12px 18px;font-size:14px}
 .f-alt{border-top:1px solid #333;margin-top:48px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#9c9384}
 @media(max-width:860px){.f-ust{grid-template-columns:1fr 1fr}.f-ust > div:first-child{grid-column:1/-1}}
+.butem{display:flex;justify-content:center;margin-top:36px}
+.butem img{width:170px;height:auto}
+@media(max-width:760px){.butem{margin-bottom:64px}}
 
 /* hikâyemiz */
 .hk-soz{text-align:center;padding:clamp(24px,4vw,48px) 0 clamp(48px,7vw,96px)}
@@ -400,17 +508,15 @@ footer a:hover{color:var(--gunes)}
 .hk-soz p{max-width:620px;margin:20px auto 0;font-size:17px;line-height:1.55}
 .hk-ilke{background:var(--gunes);padding:clamp(32px,4.4vw,60px) 0}
 .hk-ilke ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.hk-ilke li{background:var(--beyaz);border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start}
+.hk-ilke li{background:var(--beyaz);border-radius:5px;padding:24px;display:grid;gap:14px;align-content:start}
 .hk-ilke small{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ink2)}
 .hk-ilke b{font-size:clamp(20px,2.2vw,28px)}
 .hk-sunu .kap > div{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.hk-sunu span{display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--karo)}
+.hk-sunu span{display:block;aspect-ratio:1;border-radius:5px;overflow:hidden;background:var(--karo)}
 .hk-sunu img{width:100%;height:100%;object-fit:cover}
 .hk-sunu h3{font-size:24px;margin:14px 2px 4px}
 .hk-sunu p{margin:0 2px;color:var(--ink2);font-size:15px}
-.hk-son{background:var(--gunes);text-align:center;padding:clamp(48px,7vw,96px) 0}
-.hk-son h2{font-size:clamp(39px,5.6vw,70px);margin-bottom:24px}
-@media(max-width:860px){.hk-ilke ol{grid-template-columns:1fr 1fr;gap:10px}.hk-ilke li{padding:18px;border-radius:16px}.hk-sunu .kap > div{grid-template-columns:1fr;gap:32px}}
+@media(max-width:860px){.hk-ilke ol{grid-template-columns:1fr 1fr;gap:10px}.hk-ilke li{padding:18px;border-radius:5px}.hk-sunu .kap > div{grid-template-columns:1fr;gap:32px}}
 
 /* tarhana rehberi */
 .rh-icindekiler{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
@@ -421,74 +527,134 @@ footer a:hover{color:var(--gunes)}
 .rh-bolum p{font-size:17px;max-width:640px}
 .rh-bolum p + p{margin-top:14px}
 .rh-ikili{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
-.rh-ikili > img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
-.rh-kunye{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(28px,4vw,44px)}
-.rh-kunye div{background:var(--krem2);border-radius:18px;padding:20px}
-.rh-kunye small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
-.rh-kunye b{font-size:clamp(18px,1.8vw,22px);line-height:1.2;display:block}
+.rh-ikili > img{width:100%;max-width:400px;height:auto;aspect-ratio:900/1030;object-fit:contain;justify-self:center}
+#rh-nedir{padding:clamp(24px,4vw,56px) 0}
 .rh-yol h3,.rh-kutu h3{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.1;margin-bottom:8px}
 .rh-yol p{font-size:15px;color:var(--ink2)}
 .rh-tablo{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px;text-align:left}
-.rh-tablo th,.rh-tablo td{padding:16px 14px;border-bottom:1px solid #e6e0d2;vertical-align:top;text-align:left}
-.rh-tablo thead th{font-size:19px;border-bottom:3px solid var(--ink)}
+.rh-tablo th,.rh-tablo td{padding:16px 14px;border-bottom:1px solid #e0e0e0;vertical-align:top;text-align:left}
+.rh-tablo thead th{font-size:19px;border-bottom:3px solid #e0e0e0}
 .rh-tablo tbody th{color:var(--ink2);font-weight:600;width:22%}
-.rh-tablo td:nth-child(2),.rh-tablo thead th:nth-child(2){background:var(--krem2)}
+.rh-tablo td:nth-child(2),.rh-tablo thead th:nth-child(2){background:#0098bd;color:#fff}
 .rh-yol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-.rh-yol > div{background:var(--beyaz);border-radius:20px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}
+.rh-yol > div{background:var(--krem2);border-radius:5px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}
 .rh-yol ol{padding-left:18px;font-size:15px;color:var(--ink2);display:grid;gap:4px}
 .rh-yol a{margin-top:auto;padding-top:16px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
-.rh-kutu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.rh-kutu > div{border-radius:24px;padding:clamp(24px,3.4vw,44px);background:var(--karo)}
-.rh-kutu > div + div{background:var(--gunes)}
+.rh-kutu > div{border-radius:5px;padding:clamp(24px,3.4vw,44px);background:var(--gunes)}
 .rh-kutu h3{font-size:clamp(26px,3vw,38px);margin-bottom:12px}
 .rh-isaret{float:right;width:96px;height:96px;object-fit:contain;margin:calc(20px - clamp(24px,3.4vw,44px)) calc(20px - clamp(24px,3.4vw,44px)) 8px 16px}
 @media(max-width:860px){.rh-isaret{float:none;display:block;width:88px;height:88px;margin:0 0 16px}}
-@media(max-width:860px){.rh-ikili{grid-template-columns:1fr}.rh-kunye{grid-template-columns:1fr 1fr}.rh-yol{grid-template-columns:1fr 1fr}.rh-kutu{grid-template-columns:1fr}}
+@media(max-width:860px){.rh-ikili{grid-template-columns:1fr}.rh-ikili > img{max-width:300px}.rh-yol{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){
   .rh-icindekiler{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scrollbar-width:none}.rh-icindekiler button{flex:none}
-  .rh-yol{grid-template-columns:1fr}.rh-kunye div{padding:16px}
-  .rh-tablo{font-size:14px}.rh-tablo thead th{font-size:15px}.rh-tablo tr{display:grid;grid-template-columns:1fr 1fr}.rh-tablo th,.rh-tablo td{padding:12px 10px}.rh-tablo tbody th{grid-column:1/-1;width:auto;border-bottom:0;padding-bottom:2px;font-size:12px;text-transform:uppercase}.rh-tablo thead th:first-child{display:none}
+  .rh-yol{grid-template-columns:1fr}
+  .rh-tablo{font-size:14px}.rh-tablo thead th{font-size:15px}.rh-tablo tr{display:grid;grid-template-columns:1fr 1fr}.rh-tablo th,.rh-tablo td{padding:12px 10px}.rh-tablo tr{position:relative}.rh-tablo tbody th{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);border:0}.rh-tablo td::before{content:attr(data-et);display:block;margin-bottom:4px;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ink2)}.rh-tablo td:nth-child(2)::before{color:#fff}.rh-tablo thead th:first-child{display:none}
 }
 
-/* içinde ne var (masaüstü artboard 1280x540, mobil 390x440) */
-.icinde{--i:min(1.125px,calc(100vw/1280));position:relative;height:calc(540*var(--i));overflow:hidden;background:#f3f0ed;color:#000}
-.icinde picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
-.icinde-ic{position:relative;width:calc(1280*var(--i));margin:0 auto;padding:calc(50*var(--i)) calc(91*var(--i)) 0}
-.icinde h2{font-weight:400;font-variation-settings:"opsz" 14;font-size:calc(73.4*var(--i));line-height:1.11;letter-spacing:0;white-space:nowrap}
-.icinde h2 b{font-weight:700}
-.icinde p{font-size:calc(35.4*var(--i));line-height:1.22;letter-spacing:0;width:calc(782*var(--i));min-height:calc(110*var(--i));margin-top:calc(18*var(--i))}
-.icinde ul{list-style:none;display:flex;gap:calc(42*var(--i))}
-.icinde li{width:calc(489*var(--i));height:calc(109*var(--i));padding:calc(14*var(--i)) calc(16*var(--i)) 0;background:#fecc00;border-radius:calc(10*var(--i));box-shadow:0 4px 8px rgba(0,0,0,.18);letter-spacing:0}
-.icinde .ab-btn{width:calc(333*var(--i));height:calc(56*var(--i));padding:0;margin-top:calc(48*var(--i));font-size:calc(29*var(--i));background:#000;color:#fecc00}
-.icinde .ab-btn:hover{background:#2b2b2b}
-.icinde li b{display:block;font-weight:700;font-size:calc(35.4*var(--i));line-height:1.22}
-.icinde li span{display:block;font-weight:500;font-size:calc(25.4*var(--i));line-height:1.55;white-space:nowrap}
+/* içinde ne var: eğri kayan şerit, yanlarda kâseler, alttan üst üste gelen kartlar
+   .canli yokken (hareket azaltma, yatay telefon) kartlar düz liste olarak durur */
+.icinde{--ust-h:0px;--ic-h:calc(100svh - var(--ust-h));--serit:36vw;position:relative;margin-bottom:0;background:#0098bd;color:#fff}
+.ic-sabit{position:relative;overflow:hidden;overflow:clip}
+.ic-serit{position:relative;height:var(--serit)}
+.ic-serit > svg{position:absolute;left:0;top:3vw;width:100%;height:auto;overflow:visible}
+.ic-serit path.bant{fill:none;stroke:var(--gunes);stroke-width:160}
+.ic-serit text{font-family:var(--display);font-weight:800;font-size:128px;fill:var(--biber)}
+.ic-kase{position:absolute;z-index:2;width:22vw;height:auto;max-width:none;filter:drop-shadow(0 10px 14px rgba(0,40,60,.28))}
+.ic-kase.sol{left:-5vw;top:1vw;transform:rotate(14deg)}
+.ic-kase.sag{right:-5vw;bottom:-5vw;width:20vw;transform:rotate(-14deg)}
+.ic-sahne{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px var(--pad) 48px}
+.icinde h2{font-weight:800;font-size:clamp(44px,6vw,92px);line-height:.94;text-align:center}
+.ic-not{max-width:900px;margin-top:14px;font-size:clamp(17px,1.5vw,22px);line-height:1.35;text-align:center;text-wrap:balance}
+.icinde .ab-btn{position:relative;z-index:1;margin-top:18px;height:52px;padding:0 28px;border-radius:99px;font-size:19px}
+.ic-kartlar{list-style:none;width:100%;margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.ic-kart{display:flex;align-items:center;gap:24px;padding:28px;border-radius:14px;background:var(--zemin);color:var(--yazi)}
+.ic-rozet{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fff}
+.ic-rozet img{width:74%;height:auto}
+.ic-kart b{display:block;margin-bottom:8px;font-family:var(--display);font-weight:800;font-size:28px;line-height:1}
+.ic-kart p{font-size:18px;line-height:1.35;text-wrap:pretty}
+
+.icinde.canli{height:calc(var(--serit) + var(--ic-h)*1.95)}
+.canli .ic-sabit{position:sticky;top:calc(var(--ust-h) - var(--serit));height:calc(var(--serit) + var(--ic-h))}
+.canli .ic-sahne{height:var(--ic-h);padding:calc(var(--ic-h)*.06) var(--pad) 0}
+.icinde.canli h2{font-size:clamp(44px,min(6vw,calc(var(--ic-h)*.13)),92px)}
+.canli .ic-kartlar{position:absolute;left:50%;bottom:calc(var(--ic-h)*.07);width:clamp(440px,42vw,680px);height:min(calc(var(--ic-h)*.45),380px);margin:0;transform:translateX(-50%);display:block}
+.canli .ic-kart{position:absolute;inset:0;gap:clamp(20px,2.4vw,40px);padding:clamp(24px,3vw,48px);will-change:transform}
+.canli .ic-rozet{width:clamp(88px,8.4vw,132px);height:clamp(88px,8.4vw,132px)}
+.canli .ic-kart b{font-size:clamp(28px,2.7vw,44px)}
+.canli .ic-kart p{font-size:clamp(18px,1.6vw,25px)}
+.canli .ic-kase{transition:transform .9s cubic-bezier(.2,.9,.25,1.1)}
+.canli:not(.girdi) .ic-kase.sol{transform:translateX(-22vw) rotate(-30deg)}
+.canli:not(.girdi) .ic-kase.sag{transform:translateX(26vw) rotate(30deg)}
+.canli .ab-btn.ic-git{transition:background .15s,transform .5s cubic-bezier(.3,1.7,.5,1)}
+.canli:not(.basladi) .ab-btn.ic-git{transform:scale(0)}
+.icinde + .yol-bant{margin-top:0;padding-top:calc(96*var(--u))}
 @media(max-width:860px){
-  .icinde{height:calc(531*var(--m))}
-  .icinde-ic{width:calc(390*var(--m));padding:calc(62*var(--m)) calc(52*var(--m)) 0}
-  .icinde h2{font-size:calc(44*var(--m));line-height:1.09}
-  .icinde p{font-size:calc(17*var(--m));width:calc(286*var(--m));min-height:calc(97*var(--m));margin-top:calc(18*var(--m))}
-  .icinde ul{flex-direction:column;gap:calc(21*var(--m))}
-  .icinde li{width:calc(287*var(--m));height:calc(64*var(--m));padding:calc(8*var(--m)) calc(9*var(--m)) 0;border-radius:calc(6*var(--m))}
-  .icinde li b{font-size:calc(20*var(--m))}
-  .icinde li span{font-size:calc(14*var(--m))}
-  .icinde .ab-btn{display:flex;width:calc(200*var(--m));height:44px;margin:calc(34*var(--m)) auto 0;font-size:16px}
+  .icinde{--serit:66vw}
+  .icinde + .yol-bant{padding-top:calc(60*var(--m))}
+  .ic-serit > svg{left:-50%;top:5vw;width:200%}
+  .ic-kase.sol{width:38vw;left:-12vw;top:-1vw}
+  .ic-kase.sag{width:35vw;right:-12vw;bottom:-5vw}
+  .canli:not(.girdi) .ic-kase.sol{transform:translateX(-36vw) rotate(-30deg)}
+  .canli:not(.girdi) .ic-kase.sag{transform:translateX(44vw) rotate(30deg)}
+  .icinde h2{font-size:clamp(40px,13vw,92px)}
+  .icinde.canli h2{font-size:min(13vw,calc(var(--ic-h)*.09))}
+  .icinde .ab-btn{height:48px;margin-top:12px;font-size:17px}
+  .canli .ic-sahne{padding-top:calc(var(--ic-h)*.04)}
+  .canli .ic-not{margin-top:calc(var(--ic-h)*.02);font-size:clamp(15px,calc(var(--ic-h)*.034),19px)}
+  .canli .ab-btn.ic-git{height:clamp(44px,calc(var(--ic-h)*.1),48px);margin-top:calc(var(--ic-h)*.022)}
+  .canli .ic-kartlar{width:min(74vw,460px);height:min(calc(var(--ic-h)*.47),440px);bottom:calc(var(--ic-h)*.055)}
+  .canli .ic-kart{flex-direction:column;justify-content:center;text-align:center;gap:clamp(8px,calc(var(--ic-h)*.024),20px);padding:12px 20px}
+  .canli .ic-rozet{width:min(24vw,120px,calc(var(--ic-h)*.145));height:auto;aspect-ratio:1}
+  .canli .ic-kart b{font-size:min(clamp(25px,7vw,40px),calc(var(--ic-h)*.055))}
+  .canli .ic-kart p{font-size:min(clamp(17px,4.4vw,24px),calc(var(--ic-h)*.038))}
 }
 
 /* kategori sayfası */
 .kat-bas{background:var(--beyaz);padding:48px 0 36px}
 .yol{font-size:13px;color:var(--ink2);margin-bottom:14px}
-.yol a{text-decoration:underline}
+.yol a{text-decoration:underline;display:inline-block;padding:5px 0}
 .kat-bas h1{font-size:clamp(50.6px,8.05vw,106px)}
 .kat-bas p{max-width:560px;margin-top:12px;font-size:17px}
 .kat-bas.yalin{padding:24px 0 0}.kat-bas.yalin .yol{margin-bottom:0}
 .arac{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 0}
-.arac select{height:44px;border:0;border-radius:99px;padding:0 16px;font:inherit;font-weight:600;font-size:14px;background:var(--karo)}
+.arac select{height:44px;border:0;border-radius:5px;padding:0 16px;font:inherit;font-weight:600;font-size:14px;background:var(--karo)}
 .sonuc-say{color:var(--ink2);font-size:14px}
+.kat-duzen{display:grid;grid-template-columns:256px minmax(0,1fr);gap:clamp(28px,3.4vw,52px);align-items:start;padding-bottom:96px}
+.kat-yan{position:sticky;top:162px;max-height:calc(100svh - 262px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-top:12px}
+.filtre details{border-bottom:1px solid #e6e6e6;padding:6px 0}
+.filtre summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:700;font-size:16px;cursor:pointer;list-style:none}
+.filtre summary::-webkit-details-marker{display:none}
+.filtre summary::after{content:"";width:8px;height:8px;margin-right:4px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.filtre details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.filtre details > div{padding-bottom:12px}
+.filtre label,.filtre a{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px;cursor:pointer}
+.filtre small{margin-left:auto;padding-right:4px;color:var(--ink2);font-size:13px}
+.filtre a[aria-current]{font-weight:700}
+.filtre label input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.filtre-fiyat{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.filtre-fiyat input{flex:1;min-width:0;height:44px;border:0;border-radius:5px;padding:0 14px;background:var(--karo);font:inherit;font-size:16px;color:var(--ink)}
+.filtre-sil{min-height:44px;margin-top:8px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.filtre-ac{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:5px;background:var(--karo);font-weight:600;font-size:14px}
+.filtre-ac svg{width:18px;height:18px}
+.filtre-ac i{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--ink);color:var(--gunes);font-style:normal;font-size:12px;line-height:20px;text-align:center}
+.filtre [hidden],.filtre-ac [hidden]{display:none}
+.filtre-ic{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 20px}
+.filtre-alt{padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eee}
+.filtre-alt .btn{width:100%}
+.bos-sonuc{grid-column:1/-1;padding:48px 0;text-align:center}
+.bos-sonuc p{margin-bottom:18px;font-size:18px}
+@media(max-width:980px){
+  .kat-duzen{display:block}
+  .kat-yan{display:none}
+  .filtre-ac{display:inline-flex}
+  .arac{gap:10px 12px}.arac .sonuc-say{order:3;width:100%}
+  .filtre label,.filtre a{min-height:44px;font-size:16px}
+  .filtre label input{width:20px;height:20px}
+}
 
 /* ürün detay */
 .pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;padding:32px 0 80px}
-.galeri-ana{background:var(--karo);border-radius:24px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;position:sticky;top:162px}
+.galeri-ana{background:var(--karo);border-radius:5px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;position:sticky;top:162px}
 .galeri-ana.dolu img{inset:0;width:100%;height:100%;object-fit:cover;filter:none}
 .galeri-ana img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 16px 22px rgba(0,0,0,.3))}
 .kucukler{display:flex;gap:10px;margin-top:12px}
@@ -519,7 +685,7 @@ footer a:hover{color:var(--gunes)}
 .akordeon table{width:100%;border-collapse:collapse;font-size:14px}
 .akordeon td{padding:7px 0;border-bottom:1px solid #eee}
 .akordeon td:last-child{text-align:right}
-.yer-tutucu{background:#fff6d1;border-radius:6px;padding:1px 6px;font-size:13px}
+.yer-tutucu{background:#fff6d1;border-radius:5px;padding:1px 6px;font-size:13px}
 .mobil-al{display:none}
 @media(max-width:860px){
   .pdp{grid-template-columns:1fr;gap:24px;padding-top:16px}
@@ -532,33 +698,169 @@ footer a:hover{color:var(--gunes)}
   body.pdp-acik .wa{bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 
+/* hesap */
+.giris{max-width:460px;margin:0 auto;padding:clamp(36px,6vw,80px) var(--pad) clamp(64px,8vw,112px);text-align:center}
+.giris h1,.hesabim h1{font-size:clamp(44px,5vw,64px);margin-bottom:8px}
+.giris > p,.hesabim-bas p{color:var(--ink2);overflow-wrap:anywhere}
+.form{display:grid;gap:14px;margin-top:28px;text-align:left}
+.form label{display:grid;gap:6px;font-weight:700;font-size:14px;min-width:0}
+.form input,.form textarea{width:100%;min-width:0;border:1.5px solid transparent;border-radius:5px;background:#f2f2f1;padding:0 18px;height:52px;font:inherit;font-weight:400;font-size:16px;color:var(--ink)}
+.form select{width:100%;min-width:0;height:52px;border:1.5px solid transparent;border-radius:5px;padding:0 44px 0 18px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);appearance:none;-webkit-appearance:none;background:#f2f2f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 18px center;cursor:pointer}
+.form select:disabled{color:var(--ink2);opacity:.6;cursor:default}
+.form select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.form textarea{height:96px;padding:12px 18px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:transparent}
+.form .btn{width:100%;margin-top:6px}
+.veya{display:flex;align-items:center;gap:14px;margin:20px 0;color:var(--ink2);font-size:14px}
+.veya::before,.veya::after{content:"";flex:1;height:1px;background:#e5dfd2}
+.giris .gmail{width:100%}
+.gmail svg{width:21px;height:21px;flex:none}
+.giris-sekme{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px;border-bottom:1px solid #e6e6e6}
+.giris-sekme a{display:flex;align-items:center;justify-content:center;min-height:58px;margin-bottom:-2px;border-bottom:3px solid transparent;font-family:var(--display);font-weight:700;font-size:clamp(26px,7vw,34px);color:var(--ink2);opacity:.75}
+.giris-sekme a[aria-current]{color:var(--ink);opacity:1;border-bottom-color:var(--ink)}
+.hesabim{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(64px,8vw,112px)}
+.hesabim-ic{display:grid;grid-template-columns:240px minmax(0,1fr);margin-top:32px;align-items:start}
+.hesap-nav{display:grid;gap:6px;padding-right:32px}
+.hesap-nav a,.hesap-nav button{display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;text-align:left}
+.hesap-nav a.aktif{background:var(--ink);color:var(--gunes)}
+.hesap-nav button{color:var(--ink2);text-decoration:underline}
+.hesap-panel{align-self:stretch;min-width:0;min-height:380px;background:var(--beyaz);border-left:1px solid #e6e6e6;padding:0 0 8px clamp(24px,3.4vw,44px)}
+.hesap-panel h2{font-size:28px;margin-bottom:8px}
+.hesap-panel .form{max-width:520px;margin-top:18px}
+.adres{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;border:1px solid #e6e6e6;border-radius:5px;padding:16px 18px;margin-top:12px;overflow-wrap:anywhere}
+.adres > div{min-width:0}
+.adres button{flex:none;min-height:44px;min-width:44px;font-weight:700;text-decoration:underline}
+.hesap-panel h3{margin-top:32px;padding-top:28px;border-top:1px solid #e6e6e6;font-size:20px}
+.ilt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;padding:12px 0 clamp(56px,8vw,104px)}
+.ilt-bilgi > div{padding:20px 0;border-top:1px solid #e6e6e6}
+.ilt-bilgi > div:first-child{border-top:0;padding-top:0}
+.ilt-bilgi small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin-bottom:6px}
+.ilt-bilgi b,.ilt-bilgi address{display:block;font-style:normal;font-size:17px;line-height:1.45}
+.ilt-bilgi address + address{margin-top:14px}
+.ilt-bilgi a{font-weight:700;text-decoration:underline;text-underline-offset:3px;display:inline-block;min-height:44px;line-height:44px}
+.ilt-bilgi a.btn{display:inline-flex;align-items:center;text-decoration:none;line-height:1.2;min-height:52px}
+.ilt-hizli{display:flex;flex-wrap:wrap;gap:10px;border-top:0 !important;padding-top:6px !important}
+.ilt-hizli .btn{flex:1 1 180px;justify-content:center;padding:0 16px}
+.ilt-form{background:#fff;border:1px solid #e6e6e6;border-radius:5px;padding:clamp(22px,3vw,36px)}
+.ilt-form h2{font-size:clamp(28px,3vw,36px)}
+.ilt-form .form{margin-top:20px}
+.ilt-ikili{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ilt-form textarea{height:140px !important}
+.form .onay{display:flex;align-items:flex-start;gap:12px;font-weight:400;font-size:14px;line-height:1.45;padding:6px 0;cursor:pointer}
+.form .onay input{flex:none;width:24px;min-width:24px;height:24px;padding:0;margin:0;accent-color:var(--ink);cursor:pointer}
+.form .onay input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ilt-dugme{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.ilt-dugme .btn{margin-top:0 !important}
+@media(max-width:700px){.ilt{grid-template-columns:1fr}.ilt-form{order:-1}}
+@media(max-width:860px) and (min-width:701px){.ilt{gap:32px}.ilt-ikili{grid-template-columns:1fr}}
+@media(max-width:520px){.ilt-ikili{grid-template-columns:1fr}.ilt-dugme{grid-template-columns:1fr}}
+.sip-ornek{color:var(--ink2);font-size:14px}
+.sip{border:1px solid #e6e6e6;border-radius:5px;margin-top:14px;overflow:hidden}
+.sip summary{display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 18px;cursor:pointer;list-style:none}
+.sip summary::-webkit-details-marker{display:none}
+.sip summary::after{content:"";flex:none;width:9px;height:9px;margin:0 2px 4px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sip[open] summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
+.sip-bas{flex:1;min-width:0;display:grid}
+.sip small{color:var(--ink2);font-size:13px}
+.sip-durum{flex:none;padding:6px 12px;border-radius:5px;background:#e4f4e6;color:#1d6b32;font-weight:700;font-size:13px}
+.sip-durum.yolda{background:var(--krem2);color:var(--ink)}
+.sip-ic{border-top:1px solid #e6e6e6;padding:18px}
+.sip-not{font-weight:700;margin-bottom:18px}
+.takip{list-style:none;display:grid}
+.takip li{position:relative;display:grid;grid-template-columns:18px minmax(0,1fr);gap:14px;padding-bottom:18px;color:var(--ink2)}
+.takip li:last-child{padding-bottom:0}
+.takip i{position:relative;z-index:1;width:18px;height:18px;margin-top:2px;border-radius:50%;background:#fff;border:2px solid #d8d8d8}
+.takip li:not(:last-child)::after{content:"";position:absolute;left:8px;top:20px;bottom:-2px;width:2px;background:#e2e2e2}
+.takip li.tamam{color:var(--ink)}
+.takip li.tamam i{background:var(--ink);border-color:var(--ink)}
+.takip li.tamam:not(.simdi)::after{background:var(--ink)}
+.takip li.simdi i{box-shadow:0 0 0 5px var(--gunes)}
+.takip span{display:grid;font-size:14px;line-height:1.35}
+.sip-kargo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:22px;padding:14px 16px;border-radius:5px;background:#f6f6f5}
+.sip-kargo p{display:grid;margin:0}
+.sip-kargo button{min-height:44px;margin-left:auto;font-weight:700;font-size:14px;text-decoration:underline}
+.sip-urunler{list-style:none;margin-top:8px}
+.sip-urunler li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ececec}
+.sip-urunler a{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+.sip-urunler a > span:last-child{display:grid;min-width:0;font-size:14px;line-height:1.35}
+.sip-urunler li > b{flex:none;font-size:14px;white-space:nowrap}
+.sip-gor{flex:none;width:64px;height:64px;border-radius:5px;background:var(--karo);overflow:hidden}
+.sip-gor img{width:100%;height:100%;object-fit:contain;padding:6px}
+.sip-adres{margin-top:16px;overflow-wrap:anywhere}
+.sip-adres p{margin:0;font-size:14px}
+.sip-btn{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sip-btn .btn{flex:1 1 200px;justify-content:center;text-align:center}
+@media(min-width:1000px){
+  .takip{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .takip li{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 8px 0 0}
+  .takip li:not(:last-child)::after{left:18px;right:0;top:10px;bottom:auto;width:auto;height:2px}
+}
+@media(max-width:760px){
+  .hesabim-ic{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:22px}
+  .hesap-nav{grid-template-columns:repeat(2,minmax(0,1fr));padding-right:0}
+  .hesap-panel{min-height:0;border-left:0;border-top:1px solid #e6e6e6;padding:24px 0 0}
+  .hesap-nav a,.hesap-nav button{justify-content:center;text-align:center;padding:0 10px;background:var(--karo)}
+}
+
+/* blog */
+.blog-izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;padding-bottom:clamp(64px,8vw,112px)}
+.blog-kart{display:block;min-width:0}
+.blog-kart span{display:block;aspect-ratio:16/10;border-radius:5px;overflow:hidden;background:var(--karo)}
+.blog-kart img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.blog-kart:hover img{transform:scale(1.03)}
+.blog-kart h2{font-size:clamp(25px,2.6vw,34px);margin:16px 0 6px}
+.blog-kart p{color:var(--ink2)}
+.yazi{max-width:760px;margin:0 auto;padding:24px var(--pad) clamp(56px,7vw,96px)}
+.yazi h1{font-size:clamp(38px,5vw,60px);margin:14px 0 24px}
+.yazi > img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:5px;margin-bottom:28px}
+.yazi h2{font-size:28px;margin:32px 0 8px}
+.yazi p{font-size:18px;line-height:1.65}
+.yazi .btn{margin-top:32px}
+.yazi h3{font-size:21px;margin:22px 0 6px}
+.yazi p{margin-bottom:12px}
+.yazi ul,.yazi ol{padding-left:22px;margin:0 0 12px;font-size:18px;line-height:1.65}
+.yazi ul{list-style:disc}.yazi ol{list-style:decimal}
+.yazi li{margin-bottom:6px}
+.yazi p a,.yazi li a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.yazi table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:16px}
+.yazi th,.yazi td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #e6e6e6}
+.yazi-diger{border-top:1px solid #e6e6e6;padding-top:40px}
+.yazi-diger > h2{margin-bottom:24px}
+@media(max-width:700px){.blog-izgara{grid-template-columns:minmax(0,1fr);gap:32px}.yazi p,.yazi ul,.yazi ol{font-size:17px}.yazi table{font-size:15px}}
+
 /* yakında */
 .yakinda{padding:120px 0;text-align:center}
 .yakinda h1{font-size:clamp(46px,6.9vw,82.8px);margin-bottom:12px}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--ink);color:var(--gunes);padding:14px 22px;border-radius:99px;font-weight:700;z-index:90;transition:transform .3s,opacity .3s,visibility .3s;font-size:15px;white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.atla{position:fixed;left:12px;top:-80px;z-index:200;background:var(--ink);color:var(--gunes);font-weight:700;padding:14px 20px;border-radius:12px;transition:top .15s}
+.atla:focus{top:12px}
+main:focus{outline:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--ink);color:var(--gunes);padding:14px 22px;border-radius:5px;font-weight:700;z-index:90;transition:transform .3s,opacity .3s,visibility .3s;font-size:15px;white-space:nowrap}
 .toast.acik{transform:translate(-50%,0);opacity:1;visibility:visible}
 @media(max-width:860px){body.pdp-acik .toast{bottom:92px}}
-.gorunur{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
-.gorunur.goster{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gorunur{opacity:1;transform:none}}
+.acilir{opacity:0;transform:translateY(28px)}
+.acilir.goster{opacity:1;transform:none;transition:opacity .8s ease-in-out,transform .8s ease-in-out}
+.acilir.sade{transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pop{border:0;padding:64px 0 0;background:transparent;overflow:visible;margin:auto;color:var(--ink);width:min(500px,calc(100vw - 32px),calc((100dvh - 96px) * .72));max-width:none;max-height:none}
 .pop::backdrop{background:rgba(17,17,17,.6)}
 .pop[open]{animation:pop .35s ease}
 @keyframes pop{from{opacity:0;transform:translateY(14px)}}
 .pop-kapat{position:absolute;right:0;top:0;width:54px;height:54px;border-radius:50%;background:var(--gunes);display:grid;place-items:center;outline-offset:3px}
 .pop-kapat svg{width:24px;height:24px}
-.pop-kart{display:block;aspect-ratio:.72;border:3px solid var(--gunes);border-radius:16px;overflow:hidden;background:#cbbae2;outline-offset:3px}
+.pop-kart{display:block;aspect-ratio:.72;border:3px solid var(--gunes);border-radius:10px;overflow:hidden;background:#cbbae2;outline-offset:3px}
 .pop-kart img{display:block;width:100%;height:100%;object-fit:cover}
 @media(prefers-reduced-motion:reduce){.pop[open]{animation:none}}
 </style>
 </head>
 <body>
+<a class="atla" href="#sayfa" data-atla>İçeriğe geç</a>
 
 <div class="proto">Prototipte ara gramaj fiyatları örnektir</div>
 <div class="duyuru">Tüm Türkiye'ye kargo. 5.000 ₺ üzeri siparişlerde kargo ücretsiz.</div>
-<div class="ust-bilgi"><div class="kap"><a href="#/hikayemiz">Hikâyemiz</a><a href="#/siparis-takip">Sipariş takibi</a><a href="#/toptan">Toptan ve bayilik</a><a href="#/iletisim">İletişim</a><a class="sag-yan" href="tel:+903442121059">Danışma hattı 0344 212 10 59</a></div></div>
+<div class="ust-bilgi"><div class="kap"><a href="#/hikayemiz">Hikâyemiz</a><a href="#/hesap/siparisler">Sipariş takibi</a><a href="#/toptan">Toptan ve bayilik</a><a href="#/iletisim">İletişim</a><a class="sag-yan" href="tel:+903442121059">Danışma hattı 0344 212 10 59</a></div></div>
 
 <header class="ust">
   <div class="kap">
@@ -576,11 +878,11 @@ footer a:hover{color:var(--gunes)}
     </div>
   </div>
   <div class="kat-bar"><nav class="kap" aria-label="Kategoriler">
-    <a href="#/kategori/tarhana">Maraş Tarhanası</a><a href="#/kategori/corbalik">Çorbalık</a><a href="#/kategori/yoresel">Maraş Yöreselleri</a><a href="#/kategori/kuruyemis">Taptaze Kuruyemişler</a><a href="#/kategori/hediye">Setler ve Hediyelikler</a><a href="#/rehber">Tarhana Rehberi</a><a href="#/hikayemiz">Hikâyemiz</a>
+    <a href="#/kategori/tarhana">Maraş Tarhanası</a><a href="#/kategori/corbalik">Çorbalık</a><a href="#/kategori/yoresel">Maraş Yöreselleri</a><a href="#/kategori/kuruyemis">Taptaze Kuruyemişler</a><a href="#/kategori/hediye">Setler ve Hediyelikler</a><a href="#/rehber">Tarhana Rehberi</a><a href="#/hikayemiz">Hikâyemiz</a><a href="#/blog">Blog</a>
   </nav></div>
 </header>
 
-<main id="sayfa"></main>
+<main id="sayfa" tabindex="-1"></main>
 
 <footer>
   <div class="kap">
@@ -588,20 +890,20 @@ footer a:hover{color:var(--gunes)}
       <div>
         <img src="assets/logo.png" alt="Filikler" style="height:64px;width:auto;margin-bottom:18px">
         <p style="max-width:340px;font-size:14px">Hikâyesi güneş ve rüzgârdan gelen Maraş Tarhanası. Katkı maddesi olmayan, %100 doğal.</p>
-        <form class="bulten" onsubmit="event.preventDefault();toast('Bülten kaydı prototipte çalışmaz')"><input type="email" placeholder="E-posta adresiniz" aria-label="E-posta"><button>Abone ol</button></form>
       </div>
-      <div><h4>Ürünler</h4><ul><li><a href="#/kategori/tarhana">Maraş Tarhanası</a></li><li><a href="#/kategori/yoresel">Maraş Yöreselleri</a></li><li><a href="#/kategori/kuruyemis">Taptaze Kuruyemişler</a></li><li><a href="#/kategori/hediye">Setler ve Hediyelikler</a></li></ul></div>
-      <div><h4>Yardım</h4><ul><li><a href="#/siparis-takip">Sipariş takibi</a></li><li><a href="#/sozlesme">Teslimat koşulları</a></li><li><a href="#/sozlesme">Garanti ve iade</a></li><li><a href="#/sozlesme">Gizlilik ve güvenlik</a></li><li><a href="#/sozlesme">Satış sözleşmesi</a></li></ul></div>
-      <div><h4>Bize ulaşın</h4><ul><li>+90 344 212 10 59</li><li>WhatsApp +90 542 170 46 00</li><li>lezzet@filikler.com</li><li><b>Fabrika</b><br>Ayaklıcaoluk Mh. Üç Tut Blv. No 32, Dulkadiroğlu / Kahramanmaraş</li><li><b>Filikler Shop</b><br>Yenişehir Mh. Cahit Zarifoğlu Cd. No 15/46, Dulkadiroğlu</li><li><a href="https://www.instagram.com/filiklertarhanasi" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><h2>Ürünler</h2><ul><li><a href="#/kategori/tarhana">Maraş Tarhanası</a></li><li><a href="#/kategori/yoresel">Maraş Yöreselleri</a></li><li><a href="#/kategori/kuruyemis">Taptaze Kuruyemişler</a></li><li><a href="#/kategori/hediye">Setler ve Hediyelikler</a></li></ul></div>
+      <div><h2>Yardım</h2><ul><li><a href="#/blog">Blog</a></li><li><a href="#/hesap/siparisler">Sipariş takibi</a></li><li><a href="#/sozlesme">Teslimat koşulları</a></li><li><a href="#/sozlesme">Garanti ve iade</a></li><li><a href="#/sozlesme">Gizlilik ve güvenlik</a></li><li><a href="#/sozlesme">Satış sözleşmesi</a></li></ul></div>
+      <div><h2>Bize ulaşın</h2><ul><li>+90 344 212 10 59</li><li>WhatsApp +90 542 170 46 00</li><li>lezzet@filikler.com</li><li><b>Filikler Shop</b><br>Yenişehir Mh. Cahit Zarifoğlu Cd. No 15/46, Dulkadiroğlu</li><li><a href="https://www.instagram.com/filiklertarhanasi" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     </div>
     <div class="f-alt"><span>© 2026 Filikler Maraş Tarhanası</span><span>Güvenli ödeme · 256 bit SSL · Visa · Mastercard · Troy</span></div>
+    <div class="butem"><img src="assets/butem-beyaz.png?v=2" alt="Bütem Creative" width="1002" height="215" loading="lazy"></div>
   </div>
 </footer>
 <a class="wa" href="https://wa.me/905421704600" target="_blank" rel="noopener" aria-label="WhatsApp'tan siparişinizi birlikte hazırlayalım"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.55 1.74 6.53L3 29l6.6-1.73a13 13 0 0 0 6.44 1.64c7.2 0 13.04-5.83 13.04-13.02S23.24 3 16.04 3Zm0 23.7c-1.95 0-3.86-.52-5.53-1.5l-.4-.23-3.92 1.03 1.05-3.82-.26-.4a10.6 10.6 0 0 1-1.63-5.76c0-5.88 4.8-10.66 10.69-10.66 5.9 0 10.7 4.78 10.7 10.66 0 5.88-4.8 10.68-10.7 10.68Zm5.86-8c-.32-.16-1.9-.94-2.2-1.04-.3-.1-.5-.16-.72.16-.22.32-.84 1.04-1.03 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.58-1.6-.96-.85-1.6-1.9-1.8-2.22-.18-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.22-.32.32-.54.1-.22.05-.4-.03-.57-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.12 1.32 3.33.16.22 2.27 3.46 5.5 4.85.77.33 1.37.53 1.84.68.77.24 1.48.2 2.04.12.62-.1 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37Z"/></svg><span>Siparişinizi birlikte hazırlayalım</span></a>
 
 <!-- çekmeceler -->
 <div class="perde" id="perde"></div>
-<aside class="cekmece sol" id="menu">
+<aside class="cekmece sol" id="menu" role="dialog" aria-modal="true" aria-label="Menü">
   <div class="cek-bas"><img src="assets/logo.png" alt="" style="height:40px;width:auto"><button class="ikon" data-kapat aria-label="Kapat">✕</button></div>
   <nav class="mob-nav">
     <a href="#/kategori/tarhana">Maraş Tarhanası</a>
@@ -611,24 +913,31 @@ footer a:hover{color:var(--gunes)}
     <a href="#/kategori/hediye">Setler ve Hediyelikler</a>
     <a href="#/hikayemiz">Hikâyemiz</a>
     <a href="#/rehber">Tarhana Rehberi</a>
+    <a href="#/blog">Blog</a>
     <a href="#/hesap">Hesabım</a>
     <small>Sipariş ve sorularınız için<br><b>+90 344 212 10 59</b></small>
   </nav>
 </aside>
-<aside class="cekmece sag" id="sepet" aria-label="Sepet">
-  <div class="cek-bas"><h3 class="d">Sepetiniz</h3><button class="ikon" data-kapat aria-label="Kapat">✕</button></div>
+<aside class="cekmece sol" id="filtre" role="dialog" aria-modal="true" aria-label="Filtrele">
+  <div class="cek-bas"><h3 class="d">Filtrele</h3><button class="ikon" data-kapat aria-label="Kapat">✕</button></div>
+  <div class="filtre-ic" id="filtreIc"></div>
+  <div class="filtre-alt"><button type="button" class="btn btn-ink" id="filtreGor" data-kapat>Ürünleri gör</button></div>
+</aside>
+<aside class="cekmece sag" id="sepet" role="dialog" aria-modal="true" aria-label="Sepet">
+  <div class="cek-bas"><h3 class="d">Sepetim <span class="sepet-adet" id="sepetBaslikSay" hidden></span></h3><button class="ikon kapat" data-kapat aria-label="Kapat">✕</button></div>
   <div class="kargo-bar" id="kargoBar"></div>
   <div class="sepet-liste" id="sepetListe"></div>
   <div class="sepet-alt" id="sepetAlt"></div>
 </aside>
-<div class="arama" id="arama">
+<div class="arama" id="arama" role="dialog" aria-modal="true" aria-label="Ürün ara">
   <div class="kap">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="ust-etiket">Ne arıyorsunuz?</span><button class="ikon" data-kapat aria-label="Kapat">✕</button></div>
-    <input id="aramaInput" placeholder="Tarhana, ceviz, pekmez…" autocomplete="off">
+    <input id="aramaInput" type="search" placeholder="Tarhana, ceviz, pekmez…" aria-label="Ürün ara" autocomplete="off">
     <div class="arama-sonuc" id="aramaSonuc"></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="sr-only" id="srCanli" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <dialog class="pop" id="pop" aria-label="İlk Yemeğim Seti">
   <button class="pop-kapat" data-pop-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
@@ -640,12 +949,13 @@ footer a:hover{color:var(--gunes)}
 /* ---------- veri ---------- */
 const TL = n => n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺';
 const U = [
-  {id:'geleneksel',kat:'tarhana',ad:'Geleneksel Maraş Tarhanası',kisa:'500 yıllık usulle; yoğurt, buğday ve güneş',c:'#ffcc01',img:['on-geleneksel','sol-geleneksel','sag-geleneksel'],kul:['citir'],rozet:'Çok satan',tip:'Doypack',sec:[['225 gr',308],['470 gr',560],['900 gr',1040],['1850 gr',2050]]},
-  {id:'cips',kat:'tarhana',ad:'Cips Maraş Tarhanası',kisa:'Süper ince açılır, çıtır çıtır kurur',c:'#2e7d3a',img:['on-cips','sol-cips','sag-cips'],kul:['citir'],rozet:'Süper ince',tip:'Doypack',sec:[['225 gr',400],['470 gr',720],['900 gr',1350]]},
-  {id:'mangalda',kat:'tarhana',ad:'Mangalda Kızarmış Maraş Tarhanası',kisa:'Közde kızarır, paketten hazır çıkar',c:'#5b3524',img:['on-mangalda','sol-mangalda','sag-mangalda'],kul:['citir'],tip:'Doypack',sec:[['200 gr',400],['470 gr',820]]},
-  {id:'biberli',kat:'tarhana',ad:'Biberli Maraş Tarhanası',kisa:'Maraş biberiyle, kendi karakterinde',c:'#e0262a',img:['on-biberli','sol-biberli','sag-biberli'],kul:['citir'],tip:'Doypack',sec:[['470 gr',400],['900 gr',760]]},
+  {id:'geleneksel',kat:'tarhana',ad:'Geleneksel Maraş Tarhanası',kisa:'500 yıllık usulle; yoğurt, buğday ve güneş',c:'#ffcc01',img:['on-geleneksel'],kul:['citir'],rozet:'Çok satan',tip:'Doypack',sec:[['225 gr',308],['470 gr',560],['900 gr',1040],['1850 gr',2050]]},
+  {id:'cips',kat:'tarhana',ad:'Cips Maraş Tarhanası',kisa:'Süper ince açılır, çıtır çıtır kurur',c:'#2e7d3a',img:['on-cips'],kul:['citir'],rozet:'Süper ince',tip:'Doypack',sec:[['225 gr',400],['470 gr',720],['900 gr',1350]]},
+  {id:'mangalda',kat:'tarhana',ad:'Mangalda Kızarmış Maraş Tarhanası',kisa:'Közde kızarır, paketten hazır çıkar',c:'#5b3524',img:['on-mangalda'],kul:['citir'],tip:'Doypack',sec:[['200 gr',400],['470 gr',820]]},
+  {id:'biberli',kat:'tarhana',ad:'Biberli Maraş Tarhanası',kisa:'Maraş biberiyle, kendi karakterinde',c:'#e0262a',img:['on-biberli'],kul:['citir'],tip:'Doypack',sec:[['470 gr',400],['900 gr',760]]},
   {id:'bol-yogurtlu',kat:'tarhana',ad:'Bol Yoğurtlu Maraş Tarhanası',kisa:'Bol yoğurtla, sabırla hazırlanır',c:'#1f3fe0',img:['kutu-bol-yogurtlu'],kul:['citir','hediye'],rozet:'Hediyelik kutu',tip:'Kutu',sec:[['500 gr',500]]},
-  {id:'corbalik',kat:'tarhana',ad:'Bol Yoğurtlu Çorbalık Maraş Tarhanası',kisa:'Çorbası için; kaynar suda kolayca açılır',c:'#f3e3b5',img:[],kul:['corba'],tip:'Paket',sec:[['500 gr',400],['2 × 500 gr',760]]},
+  {id:'bademli',kat:'tarhana',ad:'Bademli Maraş Tarhanası',kisa:'Tarhananın içinde badem taneleri',c:'#ffcc01',img:['kutu-bademli.webp'],kul:['citir','hediye'],rozet:'Hediyelik kutu',tip:'Kutu',sec:[['500 gr',500]]}, // GEÇİCİ: fiyat ve gramaj Bol Yoğurtlu'dan alındı, teslimden önce doğrulanacak
+  {id:'corbalik',kat:'tarhana',ad:'Bol Yoğurtlu Çorbalık Maraş Tarhanası',kisa:'Çorbası için; kaynar suda kolayca açılır',c:'#f3e3b5',img:[],kul:['corba'],tip:'Paket',sec:[['2 × 500 gr',400]]},
   {id:'sikma',kat:'tarhana',ad:'Sıkma Çorbalık Maraş Tarhanası',kisa:'Kış sofrasının sıcak çorbası için',c:'#f8e7a8',img:[],kul:['corba'],tip:'Paket',sec:[['1 kg',550]]},
   {id:'tanisma',kat:'tarhana',ad:'Tarhana ile Tanışma Paketi',kisa:'Tarhanayı ilk kez deneyecekler için seçki',c:'#111111',img:[],kul:['hediye'],rozet:'Set',tip:'Set',sec:[['Set',700]]},
   ...[['Bulgur','2 kg',125],['Döğme','1 kg',55],['Domates Salçası','1 kg',525],['Biber Salçası','1 kg',560],['Pekmez','700 gr',595],['Nar Ekşisi','600 gr',1120],['Kuru Biber','1 bağ',315],['Kuru Patlıcan','1 bağ',315],['Kuru Kabak','1 bağ',420],['Sucuk','500 gr',1540],['Samsa','500 gr',1540],['Ekmek',"10'lu",280]]
@@ -663,10 +973,10 @@ const KAT = {
 };
 const KUL = {citir:'Çıtır çıtır',corba:'Çorbalık',hediye:'Hediyelik'};
 const secim = {}; // ürün id -> seçenek indeksi
-const FOTO = {'Bulgur':'bulgur','Döğme':'dogme','Domates Salçası':'domates-salcasi','Biber Salçası':'biber-salcasi','Pekmez':'pekmez','Nar Ekşisi':'nar-eksisi','Kuru Patlıcan':'kuru-patlican','Kuru Biber':'kuru-biber','Kuru Kabak':'kuru-kabak','Ekmek':'yufka-ekmek','Badem':'badem','Sucuk':'sucuk','Samsa':'samsa','Yer Fıstığı':'yer-fistigi',corbalik:['corbalik-kutu','corbalik'],sikma:'sikma',tanisma:'tanisma'};
-const KESIK = {'Yöresel Antep Fıstığı':'antep-fistigi','Ceviz':'ceviz','Fındık':'findik','Leblebi':'leblebi','Ay Çekirdeği':'aycekirdegi'}; // zeminsiz ürün görselleri
+const FOTO = {'Bulgur':'bulgur','Döğme':'dogme','Domates Salçası':'domates-salcasi','Biber Salçası':'biber-salcasi','Pekmez':'pekmez','Nar Ekşisi':'nar-eksisi','Kuru Patlıcan':'kuru-patlican','Kuru Biber':'kuru-biber','Kuru Kabak':'kuru-kabak','Ekmek':'yufka-ekmek','Badem':'badem-poset','Fındık':'findik-poset','Leblebi':'leblebi-poset','Sucuk':'sucuk','Samsa':'samsa','Yer Fıstığı':'yer-fistigi-poset',corbalik:'corbalik-kutu',sikma:'sikma',tanisma:'tanisma'};
+const KESIK = {'Yöresel Antep Fıstığı':'antep-fistigi','Ceviz':'ceviz','Ay Çekirdeği':'aycekirdegi'}; // zeminsiz ürün görselleri
 U.forEach(u=>{const f=FOTO[u.id]||FOTO[u.ad],k=KESIK[u.ad];
-  u.gorseller = u.img.length ? u.img.map(g=>`assets/urun/${g}.png`) : [].concat(f||k||[]).map(g=>`assets/foto/${g}.webp`);
+  u.gorseller = u.img.length ? u.img.map(g=>`assets/urun/${g.includes('.')?g:g+'.png'}`) : [].concat(f||k||[]).map(g=>`assets/foto/${g}.webp?v=2`);
   u.src = u.gorseller[0]||'';
   u.kesik = !!(u.img.length||k);});
 const ADLA = ad => U.find(u=>u.ad===ad);
@@ -676,22 +986,34 @@ const mini = u => `<span class="mini${u.kesik?' kesik':''}">${u.src?`<img src="$
 /* ---------- sepet ---------- */
 const dep = (k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const oturum = (k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
-let sepet = []; try{sepet = JSON.parse(dep('filikler-sepet')||'[]')}catch(e){}
+let sepet = []; try{sepet = JSON.parse(dep('filikler-sepet')||'[]').filter(x=>U.some(u=>u.id===x.id&&u.sec[x.s]))}catch(e){}
 const ESIK = 5000;
 function kaydet(){dep('filikler-sepet',JSON.stringify(sepet));cizSepet()}
-function ekle(id,s=0,a=1){const k=sepet.find(x=>x.id===id&&x.s===s);k?k.a+=a:sepet.push({id,s,a});kaydet();ac('sepet')}
+let sonEklenen='';
+function ekle(id,s=0,a=1){const k=sepet.find(x=>x.id===id&&x.s===s);k?k.a+=a:sepet.push({id,s,a});sonEklenen=id+'|'+s;kaydet();ac('sepet')}
+function cikar(i){const [x]=sepet.splice(i,1);kaydet();toast(`${BUL(x.id).ad} kaldırıldı`,'Geri al',()=>{const k=sepet.find(y=>y.id===x.id&&y.s===x.s);k?k.a+=x.a:sepet.splice(Math.min(i,sepet.length),0,x);kaydet()})}
+const IK_KARGO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8" fill="#fff"/><circle cx="17.5" cy="17.5" r="1.8" fill="#fff"/></svg>';
+const IK_SIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+const IK_CANTA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
 function cizSepet(){
   const top = sepet.reduce((t,x)=>t+BUL(x.id).sec[x.s][1]*x.a,0);
   const adet = sepet.reduce((t,x)=>t+x.a,0);
   document.getElementById('sepetSay').textContent = adet;
   const kalan = Math.max(0,ESIK-top);
-  document.getElementById('kargoBar').innerHTML = (kalan>0?`Ücretsiz kargo için <b>${TL(kalan)}</b> daha ekleyin`:`<b>Kargonuz ücretsiz</b>`)+`<div class="bar"><i style="width:${Math.min(100,top/ESIK*100)}%"></i></div>`;
+  const bs = document.getElementById('sepetBaslikSay'); bs.textContent = adet; bs.hidden = !adet;
+  const kb = document.getElementById('kargoBar'); kb.hidden = !sepet.length;
+  kb.innerHTML = `<div class="kargo-satir">${IK_KARGO}<span>${kalan>0?`Ücretsiz kargoya <b>${TL(kalan)}</b> kaldı`:'<b>Kargonuz ücretsiz</b>'}</span><small>${ESIK.toLocaleString('tr-TR')} ₺</small></div><div class="bar"><i style="width:${Math.min(100,top/ESIK*100)}%"></i></div>`;
   document.getElementById('sepetListe').innerHTML = sepet.length ? sepet.map((x,i)=>{const u=BUL(x.id);return `
-    <div class="s-urun"><a href="#/urun/${u.id}" class="s-gor${u.kesik?' kesik':''}">${u.src?`<img src="${u.src}" alt="">`:''}</a>
-    <div><h4>${u.ad}</h4><small>${u.sec[x.s][0]}</small><br><span class="adet"><button data-sa="${i}" data-d="-1" aria-label="Azalt">−</button><span>${x.a}</span><button data-sa="${i}" data-d="1" aria-label="Artır">+</button></span></div>
-    <div class="s-sag">${TL(u.sec[x.s][1]*x.a)}<button class="s-sil" data-sil="${i}">Kaldır</button></div></div>`}).join('')
-    : `<div class="bos"><p class="d" style="font-size:28px;color:var(--ink);margin-bottom:8px">Sepetiniz boş</p><p>Tarhanalara göz atarak başlayabilirsiniz</p><a href="#/kategori/tarhana" class="btn btn-ink" style="margin-top:20px">Tarhanaları gör</a></div>`;
-  document.getElementById('sepetAlt').innerHTML = sepet.length ? `<div class="satir"><span>Ara toplam</span><span>${TL(top)}</span></div><button class="btn btn-ink" onclick="toast('Ödeme adımı prototipte yok')">Güvenli ödemeye geç</button><p style="font-size:12px;color:var(--ink2);text-align:center;margin-top:10px">Kargo ve indirimler ödeme adımında hesaplanır</p>`:'';
+    <div class="s-urun"><a href="#/urun/${u.id}" class="s-gor${u.kesik?' kesik':''}" tabindex="-1" aria-hidden="true">${u.src?`<img src="${u.src}" alt="">`:''}</a>
+    <div class="s-orta"><a class="s-ad" href="#/urun/${u.id}">${u.ad}</a><div class="s-tur"><span>${u.sec[x.s][0]}</span>${sonEklenen===x.id+'|'+x.s?'<em>✓ Eklendi</em>':''}</div><span class="adet"><button data-sa="${i}" data-d="-1" aria-label="Azalt">−</button><span>${x.a}</span><button data-sa="${i}" data-d="1" aria-label="Artır">+</button></span></div>
+    <div class="s-sag"><b>${TL(u.sec[x.s][1]*x.a)}</b><button class="s-sil" data-sil="${i}" aria-label="${u.ad} ürününü kaldır">${IK_SIL}</button></div></div>`}).join('')
+    : `<div class="bos-sepet"><span class="bos-daire">${IK_CANTA}</span><p class="bos-baslik">Sepetiniz şimdilik boş</p><p>Tarhanalara göz atarak başlayabilirsiniz</p><a href="#/kategori/tarhana" class="btn btn-ink" data-kapat>Alışverişe başla →</a></div>
+    <div class="bos-one"><h4>Öne çıkanlar</h4><div>${['geleneksel','cips','mangalda'].map(id=>{const u=BUL(id);return `<a href="#/urun/${id}" data-kapat><span><img src="${u.src}" alt=""></span><b>${u.ad}</b><small>${TL(u.sec[0][1])}</small></a>`}).join('')}</div></div>`;
+  document.getElementById('sepetAlt').innerHTML = sepet.length ? `
+    <div class="satir ara"><span>Ara toplam</span><span>${TL(top)}</span></div>
+    <div class="satir">${IK_KARGO}<span>Kargo</span><b>${kalan?'Ödeme adımında':'Ücretsiz'}</b></div>
+    <div class="satir toplam"><span>Toplam</span><span>${TL(top)}</span></div>
+    <div class="sepet-btn"><button class="btn btn-cizgi" data-kapat>Alışverişe devam</button><button class="btn btn-ink" onclick="toast('Ödeme adımı prototipte yok')">Sepeti onayla →</button></div>` : '';
 }
 
 /* ---------- kart ---------- */
@@ -704,9 +1026,11 @@ const yolculuk = id => `
     <ol>${[['En güzel uyum','Yoğurtla dövme buğday uzun uzun karıştırılır'],['Güneşle buluşur','Çiğlere ince ince serilen tarhana güneşi içine çeker'],['Hazinenin uyanışı','Güneşte kuruyan tarhananın çıtırtısı burada doğar'],['Artık sizin','Özenle paketlenip sofranıza ulaşması için emek veriyoruz']].map(([a,t],i)=>`<li><img src="assets/anasayfa/yol-${i+1}.webp" alt="" loading="lazy"><i></i><div class="yol-k"><b>0${i+1}</b><div><h3>${a}</h3><p>${t}</p></div></div></li>`).join('')}</ol>
   </section>
 `;
-const SUNU=[['Maraş Tarhanası','Çıtır çıtır yenir, çorbası da yapılır','#/kategori/tarhana','slayt-cay'],['Maraş Yöreselleri','Salçadan pekmeze, kış kilerinin lezzetleri','#/kategori/yoresel','vitrin-yoresel'],['Taptaze Kuruyemişler','Antep fıstığından cevize, taze kavrulmuş','#/kategori/kuruyemis','vitrin-kuruyemis']];
+const SUNU=[['Maraş Tarhanası','Çıtır çıtır yenir, çorbası da yapılır','#/kategori/tarhana','sunu-tarhana'],['Maraş Yöreselleri','Salçadan pekmeze, kış kilerinin öncüsü','#/kategori/yoresel','sunu-yoresel'],['Taptaze Kuruyemişler','Antep fıstığından cevize, taze kavrulmuş','#/kategori/kuruyemis','sunu-kuruyemis']];
 const sofranizIcin = () => `<section class="bolum hk-sunu"><div class="kap"><h2 class="d bolum-baslik">Sofranız için</h2><div>${SUNU.map(([ad,m,h,f])=>`<a href="${h}"><span><img src="assets/foto/${f}.webp" alt="" loading="lazy"></span><h3 class="d">${ad}</h3><p>${m}</p></a>`).join('')}</div></div></section>`;
-function kart(u){
+/* goster: filtreye uyan seçeneğin sırası; verilirse kartta onun fiyatı ve miktarı yazar */
+const kart = u => kartSecili(u);
+function kartSecili(u,goster){
   const cok = u.sec.length>1;
   return `<article class="uk" data-id="${u.id}">
     <div class="uk-g${u.kesik?' kesik':''}${u.gorseller[1]?' cift':''}">
@@ -715,18 +1039,18 @@ function kart(u){
       <button class="hizli" data-hizli="${u.id}" aria-label="${u.ad} ${cok?'seçenek seç ve sepete ekle':'sepete ekle'}"${cok?' aria-expanded="false"':''}>${ARTI}</button>
     </div>
     <a class="uk-ad" href="#/urun/${u.id}">${u.ad}</a>
-    <div class="uk-alt"><b>${TL(u.sec[0][1])}</b><span>${cok?`${u.sec.length} seçenek`:u.sec[0][0]}</span></div>
+    <div class="uk-alt"><b>${TL(u.sec[goster||0][1])}</b><span>${cok&&goster===undefined?`${u.sec.length} seçenek`:u.sec[goster||0][0]}</span></div>
   </article>`;
 }
 const dongeSet = l => { let k=l; while(k.length<6) k=k.concat(l); return k };
-const donge = (l,v='') => { const k=dongeSet(l); return `<div class="donge ${v}"><button class="dg-ok sol" aria-label="Önceki ürünler">${OK}</button><div class="donge-i">${[...k,...k,...k].map(kart).join('')}</div><button class="dg-ok sag" aria-label="Sonraki ürünler">${OK}</button>${v==='v2'?'<div class="dg-pr"><span></span></div>':''}</div>` };
+const donge = (l,v='') => { const k=dongeSet(l); return `<div class="donge ${v}"><button class="dg-ok sol" aria-label="Önceki ürünler">${OK}</button><div class="donge-i">${[...k,...k,...k].map(kart).join('')}</div><button class="dg-ok sag" aria-label="Sonraki ürünler">${OK}</button>${v.startsWith('v2')?'<div class="dg-pr"><span></span></div>':''}</div>` };
 const OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
 function vitrin(baslik,kat,foto,buyuk,adlar){
-  const b=ADLA(buyuk);
+  const b=buyuk?ADLA(buyuk):null, git=b?`#/urun/${b.id}`:`#/kategori/${kat}`, alt=b?`Filikler ${b.ad}`:`Filikler ${baslik}`;
   const hepsi=[...adlar.map(ADLA),...U.filter(u=>u.kat===kat&&!adlar.includes(u.ad))];
   return `<section class="blk"><div class="kap">
     <div class="sb"><h2 class="d">${baslik}</h2><a href="#/kategori/${kat}">Tümünü incele</a></div>
-    <div class="vitrin"><a class="vitrin-b" href="#/urun/${b.id}" aria-label="${b.ad}"><img src="assets/foto/${foto}.webp" alt="Filikler ${b.ad}" loading="lazy"></a>
+    <div class="vitrin"><a class="vitrin-b" href="${git}" aria-label="${b?b.ad:baslik}"><img src="assets/foto/${foto}.webp" alt="${alt}" loading="lazy"></a>
     ${donge(hepsi,'v2')}</div>
   </div></section>`;
 }
@@ -764,13 +1088,13 @@ function anasayfa(){
   </div></section>
 
   <section class="blk" aria-label="Kategoriler" style="padding-top:20px"><div class="kap yuvarlar">
-    ${[['Geleneksel','geleneksel'],['Cips','cips'],['Mangalda','mangalda'],['Biberli','biberli'],['Bol Yoğurtlu','bol-yogurtlu']].map(([a,i])=>yuvar(a,'#/urun/'+i,BUL(i).src,true)).join('')}
-    ${yuvar('Çorbalık','#/kategori/corbalik','assets/urun/kutu-corbalik.webp')}${yuvar('Yöresel','#/kategori/yoresel','assets/urun/yoresel-biber-salcasi.png')}${yuvar('Kuruyemiş','#/kategori/kuruyemis','assets/foto/ceviz.webp',true)}
+    ${[['Geleneksel','geleneksel'],['Cips','cips'],['Mangalda','mangalda'],['Biberli','biberli'],['Bol Yoğurtlu','bol-yogurtlu'],['Bademli','bademli']].map(([a,i])=>yuvar(a,'#/urun/'+i,BUL(i).src,true)).join('')}
+    ${yuvar('Çorbalık','#/kategori/corbalik','assets/urun/kutu-corbalik.webp')}${yuvar('Yöresel','#/kategori/yoresel','assets/urun/yoresel-biber-salcasi.png')}${yuvar('Kuruyemiş','#/kategori/kuruyemis','assets/foto/ceviz.webp?v=2',true)}
   </div></section>
 
   <section class="blk"><div class="kap">
-    <div class="sb"><h2 class="d">Çıtır tarhanalar</h2><a href="#/kategori/tarhana" data-filtre="citir">Tümünü incele</a></div>
-    <div class="sira">${U.filter(u=>u.kul.includes('citir')).map(kart).join('')}</div>
+    <div class="sb"><h2 class="d">Çıtır tarhanalar</h2><a href="#/kategori/tarhana">Tümünü incele</a></div>
+    ${donge(U.filter(u=>u.kul.includes('citir')),'v2 alti')}
   </div></section>
 
   <section class="ab nasil" id="nedir">
@@ -780,7 +1104,7 @@ function anasayfa(){
 
   <section class="blk"><div class="kap">
     <div class="sb"><h2 class="d">Çorbalık ve hediyelik</h2><a href="#/kategori/corbalik">Tümünü incele</a></div>
-    <div class="tarifli"><div class="sira">${['corbalik','sikma','tanisma'].map(i=>kart(BUL(i))).join('')}</div>
+    <div class="tarifli"><div class="sira">${['corbalik','sikma','tanisma'].map(i=>kart(BUL(i))).join('')}</div><div class="dg-pr sira-pr" aria-hidden="true" hidden><span></span></div>
       <div class="tarif"><img src="assets/foto/corba-tarif.webp" alt="Tabakta tarhana çorbası" loading="lazy"><div><h3>Tarhana çorbası nasıl yapılır?</h3><ol><li>Suyu tencerede kaynatın</li><li>Tarhanayı ekleyip karıştırın</li><li>Kısık ateşte pişirin, sıcak servis edin</li></ol><a href="#/urun/corbalik" class="btn btn-gunes">Çorbalığı inceleyin</a></div></div>
     </div>
   </div></section>
@@ -793,10 +1117,12 @@ function anasayfa(){
     </div>
   </section>
 
-  ${vitrin('Maraş yöreselleri','yoresel','vitrin-yoresel','Pekmez',['Biber Salçası','Nar Ekşisi','Samsa','Sucuk'])}
+  ${vitrin('Maraş yöreselleri','yoresel','vitrin-yoresel-katalog',null,['Biber Salçası','Nar Ekşisi','Samsa','Sucuk'])}
   ${yolculuk('surec')}
 
-  ${vitrin('Taptaze kuruyemişler','kuruyemis','vitrin-kuruyemis','Yer Fıstığı',['Ceviz','Fındık','Leblebi','Ay Çekirdeği'])}
+  ${vitrin('Taptaze kuruyemişler','kuruyemis','vitrin-kuruyemis-katalog',null,['Ceviz','Fındık','Leblebi','Ay Çekirdeği'])}
+
+  ${fayda()}
 
   <section class="ab kalite">
     <div class="kalite-foto"><img src="assets/anasayfa/kalite.webp" alt="Elde taşınan Filikler geleneksel Maraş tarhanası paketi" loading="lazy"></div>
@@ -813,18 +1139,141 @@ function anasayfa(){
   <section class="blk" id="sss"><div class="kap sss-sar">
     <div><h2 class="d">Sık sorulanlar</h2><p>Aradığınızı bulamadıysanız bize yazın, yardımcı olalım</p><a class="btn btn-wa" href="https://wa.me/905421704600" target="_blank" rel="noopener">${document.querySelector('.wa svg').outerHTML}WhatsApp'tan yazın</a></div>
     <div class="sss">${sss()}</div>
-  </div></section>
-
-  <section class="blk" style="padding-top:0;padding-bottom:clamp(56px,6vw,88px)"><div class="kap"><div class="tanitim">
-    <h2>Maraş tarhanası hakkında</h2>
-    <p>Maraş tarhanası, dövme buğday ve yoğurdun karıştırılıp ince ince serilmesi ve güneşte kurutulmasıyla hazırlanır. Anadolu'nun diğer tarhanalarından en belirgin farkı, toz değil yaprak hâlinde olması ve paketten çıktığı gibi yenebilmesidir.</p>
-    <details><summary>Devamını oku</summary><p>Filikler, Kahramanmaraş'ta geleneksel, cips, mangalda kızarmış, biberli ve bol yoğurtlu çeşitleriyle tarhana üretir. Çorbalık tarhana, Maraş yöreselleri ve kuruyemişler de aynı sepette yer alır. Siparişler Türkiye'nin her yerine ve yurt dışına gönderilir.</p></details>
-  </div></div></section>`;
+  </div></section>`;
 }
+/* ---------- tarhananın faydaları ---------- */
+const FAYDA = [
+  ['yaprak','Katkısız','Tarhanalarımızda katkı maddesi ve koruyucu yok. Tescilli tarifin temelinde dövme buğday, yoğurt, tuz ve kekik var.','#fff5cb','#5b3524'],
+  ['yogurt','11,1 g protein','Bol yoğurtlu çorbalık tarhanamızın 100 gramındaki miktar bu. Proteini yoğurt ve buğdaydan gelir.','#2e7d3a','#fff5cb'],
+  ['basak','Lif kaynağı','Buğday, un hâline getirilmeden dövme olarak kullanılır. Tarhananın lifi de bu iri tanelerden gelir.','#d3222a','#fff'],
+  ['comlek','Fermente','Yoğurt, pişen buğday soğuduktan sonra eklenir. Karışım birkaç saat dinlenir ve kendi kendine ekşir.','#eb8e0c','#111']];
+function fayda(){
+  let n=0;
+  const baslik=['Tarhananın','faydaları'];
+  return `
+  <section class="ab fayda" id="faydalar"><div class="fy-sahne">
+    <div class="fy-sol"><h2 class="d" aria-label="${baslik.join(' ')}">${baslik.map(k=>`<span class="fy-kelime" aria-hidden="true">${[...k].map(h=>`<span class="fy-harf"><span style="--n:${n++}">${h}</span></span>`).join('')}</span>`).join('')}</h2>
+      <span class="fy-rozet">500 yıllık usul</span>
+      <p>Az malzeme, bol güneş ve sabır. Maraş tarhanasının sofranıza kattıkları buradan gelir.</p>
+      <a class="ab-btn" href="#/blog/maras-tarhanasi-besin-degeri">Besin değerlerini gör ${UZUN_OK}</a></div>
+    <ul class="fy-kartlar">${FAYDA.map(([g,b,m,z,y])=>`<li class="fy-kart" style="--zemin:${z};--yazi:${y}"><div class="fy-ic"><div class="fy-bas"><h3>${b}</h3><img src="assets/fayda/${g}.svg" width="120" height="120" alt=""></div><p>${m}</p><img class="fy-buyuk" src="assets/fayda/${g}.svg" width="120" height="120" alt=""></div></li>`).join('')}</ul>
+  </div></section>`;
+}
+/* t: 0-1 giriş, sonra her kart için 1 birim; kartlar kaydırmayı izler, kaydırma ele geçirilmez */
+const FY_BIRIM=.6, fyAz=matchMedia('(prefers-reduced-motion:reduce)'), fyDar=matchMedia('(max-width:860px)'), fyDokun=matchMedia('(pointer:coarse)');
+let fy=null, fyKare=0;
+function faydaKur(){
+  cancelAnimationFrame(fyKare);fyKare=0;fy=null;document.body.classList.remove('fayda-acik');
+  const el=document.getElementById('faydalar');if(!el)return;
+  fy={el,sahne:el.querySelector('.fy-sahne'),k:[...el.querySelectorAll('.fy-kart')],t:null};
+  faydaOlc();
+}
+function faydaOlc(){
+  if(!fy)return;
+  const ust=document.querySelector('header.ust').offsetHeight, H=document.documentElement.clientHeight-ust;
+  const canli=!fyAz.matches&&H>=(fyDar.matches?400:440);
+  fy.el.style.setProperty('--ust-h',ust+'px');fy.el.classList.toggle('canli',canli);fy.canli=canli;fy.ust=ust;
+  if(!canli){fy.k.forEach(k=>k.style.transform='');document.body.classList.remove('fayda-acik');return}
+  fy.H=fy.sahne.offsetHeight;fy.W=fy.sahne.offsetWidth;fy.sekme=Math.max(46,Math.min(76,fy.H*.1));
+  fy.el.style.setProperty('--sekme',fy.sekme+'px');fy.el.style.setProperty('--acik-h',fy.H-(fy.k.length-1)*fy.sekme+'px');
+  fy.t=null;faydaIste();
+}
+function faydaIste(){if(fy&&fy.canli&&!fyKare)fyKare=requestAnimationFrame(faydaCiz)}
+function faydaCiz(an){
+  fyKare=0;if(!fy||!fy.canli)return;
+  const r=fy.el.getBoundingClientRect(), yol=fy.ust-r.top;
+  if(r.top<innerHeight*.55)fy.el.classList.add('girdi');
+  document.body.classList.toggle('fayda-acik',yol>-fy.H*.35&&r.bottom>innerHeight*.75);
+  const hedef=Math.max(-.2,Math.min(fy.k.length+.4,yol/(fy.H*FY_BIRIM)-.1));
+  if(fy.t===null)fy.t=hedef;
+  const dt=Math.min(200,Math.max(8,an-(fy.an||an-16)));fy.an=an;
+  fy.t+=(hedef-fy.t)*(1-Math.exp(-dt/(fyDokun.matches?35:95)));
+  if(Math.abs(hedef-fy.t)<.0008)fy.t=hedef;
+  const n=fy.k.length, adim=i=>{const p=Math.max(0,Math.min(1,(fy.t-i)/.8));return p*p*(3-2*p)}, giris=adim(0);
+  fy.k.forEach((k,i)=>{
+    const p=i?adim(i):giris;
+    if(fyDar.matches){
+      const acik=i*fy.sekme, bekle=i?fy.H-(n-i)*fy.sekme:acik, disari=fy.H+bekle;
+      const y=disari+(bekle-disari)*giris+(i?(acik-bekle)*p:0);
+      k.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;
+    }else{
+      const acik=50, bekle=i?100-(n-i)*3:acik, disari=103+i*7;
+      const x=disari+(bekle-disari)*giris+(i?(acik-bekle)*p:0);
+      k.style.transform=`translate3d(${(x/100*fy.W).toFixed(1)}px,0,0)`;
+    }
+    k.classList.toggle('acik',p>.55);k.classList.toggle('onde',p>.55&&!(i<n-1&&adim(i+1)>.55));
+  });
+  if(fy.t!==hedef)faydaIste();else fy.an=0;
+}
+addEventListener('scroll',faydaIste,{passive:true});
+let fyEn=innerWidth, fyBoy=innerHeight;
+/* mobilde adres çubuğu yalnız yüksekliği az değiştirir; o durumda yeniden kurulmaz */
+addEventListener('resize',()=>{if(innerWidth===fyEn&&fyDokun.matches&&Math.abs(innerHeight-fyBoy)<140)return;fyEn=innerWidth;fyBoy=innerHeight;faydaOlc();icindeOlc()});
+fyAz.addEventListener('change',()=>{faydaOlc();icindeOlc()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{faydaOlc();icindeOlc()});
+/* bekleyen karta dokununca o karta kaydırır */
+document.addEventListener('click',e=>{const k=e.target.closest('.canli .fy-kart');if(!k||!fy)return;const i=fy.k.indexOf(k);
+  scrollTo({top:scrollY+fy.el.getBoundingClientRect().top-fy.ust+(i+.95)*fy.H*FY_BIRIM,behavior:'smooth'})});
+
+/* ---------- içinde ne var ---------- */
+const SERIT_YAZI = 'KATKISIZ GIDA';
+const ICINDE = [
+  ['basak','Temel malzemeler','Dövme buğday, yoğurt, tuz, kekik','#ffcc01','#111'],
+  ['badem','Ağız tadını bilenler','Çörek otu, baharatlar, ceviz, badem','#d3222a','#fff']];
+function icindeNeVar(){
+  return `
+  <section class="ab icinde" id="icinde"><div class="ic-sabit">
+    <div class="ic-serit"><svg viewBox="0 0 1440 442" aria-hidden="true"><path class="bant" d="M-71 371.6C126.3 260 593.5 65.8 934.5 80.8c313 13.8 497 136 572 200"/><path id="icEgri" fill="none" d="M-68 431C173 304 515.5 132 937.2 132c317.3 0 530.8 182.3 605.8 245.9"/><text><textPath id="icYazi" href="#icEgri" startOffset="0">${(SERIT_YAZI+' · ').repeat(8)}</textPath></text></svg>
+      <img class="ic-kase sol" src="assets/anasayfa/icinde-tarhana.webp" width="700" height="561" alt="" loading="lazy"><img class="ic-kase sag" src="assets/anasayfa/icinde-yogurt.webp" width="566" height="513" alt="" loading="lazy"></div>
+    <div class="ic-sahne"><h2 class="d">Peki içinde <br class="dar">ne var?</h2>
+      <p class="ic-not">Tescilli tarifin temeli dört malzemedir. Diğerleri damak tadına göre eklenir.</p>
+      <a class="ab-btn ic-git" href="#/kategori/tarhana">Ürünleri Gör ${UZUN_OK}</a>
+      <ul class="ic-kartlar">${ICINDE.map(([g,b,m,z,y])=>`<li class="ic-kart" style="--zemin:${z};--yazi:${y}"><span class="ic-rozet"><img src="assets/fayda/${g}.svg" width="120" height="120" alt=""></span><div><b>${b}</b><p>${m}</p></div></li>`).join('')}</ul></div>
+  </div></section>`;
+}
+let ic=null, icKare=0;
+function icindeKur(){
+  cancelAnimationFrame(icKare);icKare=0;ic=null;document.body.classList.remove('icinde-acik');
+  const el=document.getElementById('icinde');if(!el)return;
+  ic={el,k:[...el.querySelectorAll('.ic-kart')],yazi:el.querySelector('#icYazi')};
+  icindeOlc();
+}
+function icindeOlc(){
+  if(!ic)return;
+  const ust=document.querySelector('header.ust').offsetHeight, H=document.documentElement.clientHeight-ust;
+  ic.canli=!fyAz.matches&&H>=(fyDar.matches?390:440);ic.ust=ust;
+  ic.el.style.setProperty('--ust-h',ust+'px');ic.el.classList.toggle('canli',ic.canli);
+  ic.tekrar=ic.yazi.getComputedTextLength()/8||900;
+  if(!ic.canli){ic.k.forEach(k=>k.style.transform='');document.body.classList.remove('icinde-acik');return}
+  ic.H=ic.el.querySelector('.ic-sahne').offsetHeight;ic.serit=ic.el.querySelector('.ic-serit').offsetHeight;
+  ic.yol=null;icindeIste();
+}
+function icindeIste(){if(ic&&ic.canli&&!icKare)icKare=requestAnimationFrame(icindeCiz)}
+/* t: 0-1 ikinci kart (ICINDE'ye kart eklenirse her biri 1 birim; .icinde.canli yüksekliği de uzar) */
+function icindeCiz(an){
+  icKare=0;if(!ic||!ic.canli)return;
+  const hedef=ic.ust-ic.el.getBoundingClientRect().top;
+  document.body.classList.toggle('icinde-acik',hedef>ic.serit-ic.H*.55&&hedef<ic.serit+ic.H*1.75);
+  if(hedef<-innerHeight*1.5||hedef>ic.el.offsetHeight+200){ic.yol=null;return}
+  if(hedef>-innerHeight*.62)ic.el.classList.add('girdi');
+  if(hedef>ic.serit-ic.H*.6)ic.el.classList.add('basladi');
+  if(ic.yol===null)ic.yol=hedef;
+  const dt=Math.min(200,Math.max(8,an-(ic.an||an-16)));ic.an=an;
+  ic.yol+=(hedef-ic.yol)*(1-Math.exp(-dt/(fyDokun.matches?45:110)));
+  if(Math.abs(hedef-ic.yol)<.3)ic.yol=hedef;
+  const kay=(ic.yol*(fyDar.matches?.9:.55)%ic.tekrar+ic.tekrar)%ic.tekrar;
+  ic.yazi.setAttribute('startOffset',(-kay).toFixed(1));
+  const t=(ic.yol-ic.serit)/(ic.H*.6), p=(a,b)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return 1-Math.pow(1-x,2.2)};
+  ic.k.forEach((k,i)=>{if(!i)return;const q=p(i-.85,i-.05),y=i%2?1:-1;
+    k.style.transform=`translate3d(0,${((1-q)*ic.H*1.05).toFixed(1)}px,0) rotate(${(y*(-14+q*18.5)).toFixed(2)}deg)`});
+  if(ic.yol!==hedef)icindeIste();else ic.an=0;
+}
+addEventListener('scroll',icindeIste,{passive:true});
+
 function yurtdisiBant(stil=''){
   return `
   <section class="blk" id="yurtdisi" style="${stil}"><div class="kap"><div class="yurtdisi">
-    <div class="yurtdisi-yazi"><h2 class="d">Maraş'tan Avrupa sofralarına</h2><p>Almanya, Fransa, İsviçre, Belçika, Hollanda, İngiltere ve daha pek çok ülkeye gönderim yapıyoruz</p><a href="#/yurtdisi" class="btn btn-ink">Bilgi alın</a></div>
+    <div class="yurtdisi-yazi"><h2 class="d">Maraş'tan Avrupa sofralarına</h2><p>Almanya, Fransa, İsviçre, Belçika, Hollanda, İngiltere ve daha pek çok ülkeye gönderim yapıyoruz</p><a href="#/iletisim/yurtdisi" class="btn btn-ink">Bilgi alın</a></div>
     <picture><source media="(max-width:760px)" srcset="assets/yurtdisi-harita-mobil.svg?v=3" width="1080" height="1100"><img src="assets/yurtdisi-harita.svg?v=3" width="2400" height="1250" loading="lazy" alt="Dünya haritasında Kahramanmaraş'tan Almanya, Fransa, İsviçre, Belçika, Hollanda ve İngiltere'ye uzanan gönderim rotaları"></picture>
   </div></div></section>`;
 }
@@ -839,23 +1288,78 @@ function sss(){
    .map(([s,c],i)=>`<details${i?'':' open'}><summary>${s}</summary><p>${c}</p></details>`).join('');
 }
 
+const katListe = k => k==='hediye' ? U.filter(u=>u.kul.includes('hediye')) : k==='corbalik' ? U.filter(u=>u.kul.includes('corba')) : U.filter(u=>u.kat===k);
 function kategori(k){
   const kt = KAT[k]; if(!kt) return yakinda();
-  const liste = k==='hediye' ? U.filter(u=>u.kul.includes('hediye')) : k==='corbalik' ? U.filter(u=>u.kul.includes('corba')) : U.filter(u=>u.kat===k);
-  const tarhana = k==='tarhana';
   return `
   <section class="kat-bas"><div class="kap">
     <div class="yol"><a href="#/">Anasayfa</a> / ${kt.ad}</div>
     <h1 class="d">${kt.ad}</h1><p>${kt.alt}</p>
   </div></section>
-  <div class="kap">
-    <div class="arac">
-      ${tarhana?`<div class="sekmeler"><button class="sekme aktif" data-sekme="hepsi">Tümü</button><button class="sekme" data-sekme="citir">Çıtır çıtır</button><button class="sekme" data-sekme="corba">Çorbalık</button><button class="sekme" data-sekme="hediye">Hediyelik</button></div>`:`<span class="sonuc-say">${liste.length} ürün</span>`}
-      <select id="sirala" aria-label="Sırala"><option value="">Önerilen sıralama</option><option value="artan">Fiyata göre artan</option><option value="azalan">Fiyata göre azalan</option></select>
+  <div class="kap kat-duzen">
+    <div class="kat-yan" id="katYan"></div>
+    <div>
+      <div class="arac">
+        <button type="button" class="filtre-ac" data-ac="filtre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filtrele<i id="filtreSay" hidden></i></button>
+        <span class="sonuc-say" id="sonucSay" role="status">${katListe(k).length} ürün</span>
+        <select id="sirala" aria-label="Sırala"><option value="">Önerilen sıralama</option><option value="artan">Fiyata göre artan</option><option value="azalan">Fiyata göre azalan</option></select>
+      </div>
+      <div class="izgara" id="katIzgara" data-kat="${k}">${katListe(k).map(kart).join('')}</div>
     </div>
-    <div class="izgara" id="katIzgara" data-kat="${k}" style="padding-bottom:96px">${liste.map(kart).join('')}</div>
   </div>
-  ${tarhana?`<section class="bolum" style="background:var(--krem2)"><div class="kap"><h2 class="d bolum-baslik" style="text-align:center">Aklınıza Takılanlar</h2><div class="sss">${sss()}</div></div></section>`:''}`;
+  ${k==='tarhana'?`<section class="bolum"><div class="kap"><h2 class="d bolum-baslik" style="text-align:center">Aklınıza Takılanlar</h2><div class="sss">${sss()}</div></div></section>`:''}`;
+}
+/* ---------- kategori filtresi: geniş ekranda solda durur, dar ekranda çekmeceye taşınır ---------- */
+const filtreDar = matchMedia('(max-width:980px)');
+const gram = t => {const m=t.match(/(?:(\d+) × )?([\d.]+) (gr|kg)/);return m?(+m[1]||1)*m[2]*(m[3]==='kg'?1000:1):1e9};
+function fiyatAraliklari(l){
+  const f=l.flatMap(u=>u.sec.map(x=>x[1])).filter(Boolean), enaz=Math.min(...f), encok=Math.max(...f);
+  const adim=[50,100,200,250,500,1000,2000].find(a=>(encok-enaz)/a<=5)||5000, r=[];
+  for(let a=Math.floor(enaz/adim)*adim;a<=encok;a+=adim) if(f.some(x=>x>=a&&x<a+adim)) r.push([a,a+adim-1]);
+  return {enaz,encok,r};
+}
+function filtreKur(){
+  document.getElementById('filtreIc').replaceChildren();
+  const iz=document.getElementById('katIzgara'); if(!iz) return;
+  const k=iz.dataset.kat, l=katListe(k), {enaz,encok,r}=fiyatAraliklari(l);
+  const mik=[...new Set(l.flatMap(u=>u.sec.map(x=>x[0])))].sort((a,b)=>gram(a)-gram(b));
+  const say=f=>l.filter(u=>u.sec.some(f)).length;
+  const grup=(ad,ic)=>`<details open><summary>${ad}</summary><div>${ic}</div></details>`;
+  const f=document.createElement('form'); f.className='filtre'; f.id='filtreForm'; f.setAttribute('aria-label','Ürün filtresi');
+  f.innerHTML=grup('Kategori',Object.entries(KAT).map(([id,x])=>`<a href="#/kategori/${id}"${id===k?' aria-current="page"':''}>${x.ad}<small>${katListe(id).length}</small></a>`).join(''))
+    +(mik.length>1?grup(k==='kuruyemis'?'Çeşit':'Miktar',mik.map(m=>`<label><input type="checkbox" name="mik" value="${m}">${m}<small>${say(x=>x[0]===m)}</small></label>`).join('')):'')
+    +grup('Fiyat aralığı',`<div class="filtre-fiyat"><input name="enaz" inputmode="numeric" autocomplete="off" placeholder="${enaz}" aria-label="En az fiyat, ₺"><span>–</span><input name="encok" inputmode="numeric" autocomplete="off" placeholder="${encok}" aria-label="En çok fiyat, ₺"></div>`
+      +(r.length>1?r.map(([a,b])=>`<label><input type="radio" name="aralik" value="${a}-${b}">${a.toLocaleString('tr')} – ${b.toLocaleString('tr')} ₺<small>${say(x=>x[1]>=a&&x[1]<=b)}</small></label>`).join(''):''))
+    +`<button type="button" class="filtre-sil" data-filtre-sil hidden>Filtreyi temizle</button>`;
+  f.addEventListener('submit',e=>{e.preventDefault();if(filtreDar.matches)kapatHepsi(true)});
+  f.addEventListener('input',e=>{
+    const t=e.target;
+    if(t.name==='aralik'){[f.enaz.value,f.encok.value]=t.value.split('-')}
+    if(t.name==='enaz'||t.name==='encok'){t.value=t.value.replace(/\D/g,'');f.querySelectorAll('[name=aralik]').forEach(x=>x.checked=false)}
+    katCiz();
+  });
+  document.getElementById('katYan').replaceChildren(f); filtreYer(); filtreDurum(l.length);
+}
+function filtreYer(){
+  const f=document.getElementById('filtreForm'), yan=document.getElementById('katYan'); if(!f||!yan) return;
+  const yer=filtreDar.matches?document.getElementById('filtreIc'):yan;
+  if(f.parentElement!==yer){ if(yer===yan&&document.querySelector('#filtre.acik')) kapatHepsi(); yer.append(f) }
+}
+filtreDar.addEventListener('change',filtreYer);
+function filtreDurum(n){
+  const f=document.getElementById('filtreForm'), a=f.querySelectorAll('[name=mik]:checked').length+(f.enaz.value||f.encok.value?1:0), i=document.getElementById('filtreSay');
+  i.textContent=a; i.hidden=!a; f.querySelector('.filtre-sil').hidden=!a;
+  document.getElementById('sonucSay').textContent=n+' ürün';
+  document.getElementById('filtreGor').textContent=n?n+' ürünü gör':'Uygun ürün yok';
+}
+function katCiz(){
+  const iz=document.getElementById('katIzgara'), f=document.getElementById('filtreForm'); if(!iz||!f) return;
+  const mik=[...f.querySelectorAll('[name=mik]:checked')].map(x=>x.value), enaz=+f.enaz.value||0, encok=+f.encok.value||Infinity, s=document.getElementById('sirala').value;
+  const secili=mik.length||enaz||encok<Infinity;
+  const l=katListe(iz.dataset.kat).map(u=>[u,u.sec.findIndex(([m,x])=>(!mik.length||mik.includes(m))&&x>=enaz&&x<=encok)]).filter(x=>x[1]>=0);
+  if(s) l.sort(([a,i],[b,j])=>(a.sec[i][1]-b.sec[j][1])*(s==='artan'?1:-1));
+  iz.innerHTML=l.length?l.map(([u,i])=>kartSecili(u,secili?i:undefined)).join(''):`<div class="bos-sonuc"><p>Bu seçime uygun ürün yok</p><button type="button" class="btn btn-ink" data-filtre-sil>Filtreyi temizle</button></div>`;
+  filtreDurum(l.length);
 }
 
 function urun(id){
@@ -872,7 +1376,6 @@ function urun(id){
         ${u.gorseller.length>1?`<div class="kucukler${u.kesik?'':' dolu'}">${u.gorseller.map((g,i)=>`<button class="${i?'':'aktif'}" data-gal="${g}" aria-label="Görsel ${i+1}"><img src="${g}" alt=""></button>`).join('')}</div>`:''}
       </div>
       <div>
-        ${u.rozet?`<span class="ust-etiket">${u.rozet}</span>`:''}
         <h1 class="d">${u.ad}</h1>
         <p class="kisa">${u.kisa}</p>
         ${ad?`<div class="pdp-isaret">${ISARET.map(([k,a])=>`<img src="assets/isaret/${k}.png" alt="${a}" title="${a}">`).join('')}</div>`:''}
@@ -910,79 +1413,223 @@ function hikaye(){
   <section class="hk-ilke"><div class="kap"><ol>${ilke.map(([k,v],i)=>`<li><small>0${i+1} · ${k}</small><b class="d">${v}</b></li>`).join('')}</ol></div></section>
   ${yolculuk('hk-yolculuk')}
   ${sofranizIcin()}
-  <section class="hk-son"><div class="kap"><h2 class="d">Maraş'tan evinize</h2><a class="btn btn-ink" href="#/kategori/tarhana">Ürünleri keşfedin</a></div></section>
   ${yurtdisiBant()}`;
 }
 function rehber(){
-  const bolum=[['rh-nedir','Nedir?'],['rh-yapilis','Nasıl yapılır?'],['rh-fark','Farkı ne?'],['rh-yeme','Nasıl yenir?'],['rh-saklama','Saklama'],['rh-sorular','Sorular']];
+  const bolum=[['rh-nedir','Nedir?'],['rh-fark','Farkı ne?'],['rh-yapilis','Nasıl yapılır?'],['rh-yeme','Nasıl yenir?'],['rh-tescil','Coğrafi işaret'],['rh-sorular','Sorular']];
   const fark=[['Biçimi','İnce, çıtır yaprak','Çoğunlukla toz'],['Ana malzeme','Dövme buğday ve yoğurt','Çoğunlukla un ve yoğurt'],['Yoğurt','Buğday pişip soğuduktan sonra eklenir','Yöreye göre değişir, çoğu kez pişer'],['Nasıl yenir?','Olduğu gibi yenir, çorbası da yapılır','Çorbası yapılır']];
   const yol=[['Olduğu gibi','Paketi açın, çayın yanında çıtır çıtır yiyin. En sade hâli budur.','#/urun/cips','Cips tarhana'],['Sacda ya da közde','Kuru ve sıcak sacda kısa süre çevirin; daha kıtır olur. Gözünüz üzerinde olsun, çabuk kızarır.','#/urun/mangalda','Mangalda kızarmış'],['Fırında','Yaprakları tepsiye dizip kısa süre ısıtın','#/urun/geleneksel','Geleneksel tarhana'],['Yağda','Az yağda kızartın. Dilerseniz önce suda ıslatıp soğanla kavurun.','#/urun/biberli','Biberli tarhana'],['Et suyunda','Sıcak et suyunda bekletip yumuşatın','#/urun/bol-yogurtlu','Bol yoğurtlu'],['Çorba','<ol><li>Suyu tencerede kaynatın</li><li>Tarhanayı ekleyip karıştırın</li><li>Kısık ateşte pişirin, sıcak servis edin</li></ol>','#/urun/corbalik','Çorbalık tarhana']];
   return `
-  <section class="kat-bas"><div class="kap"><div class="yol"><a href="#/">Anasayfa</a> / Tarhana Rehberi</div><h1 class="d">Tarhana Rehberi</h1><p>Maraş tarhanası nedir, nasıl yapılır, nasıl yenir ve nasıl saklanır. Hepsi tek sayfada.</p><div class="rh-icindekiler">${bolum.map(([i,a])=>`<button type="button" onclick="document.getElementById('${i}').scrollIntoView({behavior:'smooth'})">${a}</button>`).join('')}</div></div></section>
+  <section class="kat-bas"><div class="kap"><div class="yol"><a href="#/">Anasayfa</a> / Tarhana Rehberi</div><h1 class="d">Tarhana Rehberi</h1><p>Maraş tarhanası nedir, nasıl yapılır ve nasıl yenir. Hepsi tek sayfada.</p><div class="rh-icindekiler">${bolum.map(([i,a])=>`<button type="button" onclick="document.getElementById('${i}').scrollIntoView({behavior:'smooth'})">${a}</button>`).join('')}</div></div></section>
 
   <section class="rh-bolum" id="rh-nedir"><div class="kap">
-    <div class="rh-ikili"><div><h2 class="d">Maraş tarhanası nedir?</h2><p>Dövme buğday, yoğurt, tuz ve kekikle hazırlanan, güneşte ince yapraklar hâlinde kurutulan mayalı bir yiyecektir</p><p>Çorba malzemesi olmanın ötesinde, tek başına da yenir. Kahramanmaraş'ta yazın yapılır, yıl boyunca tüketilir.</p></div><img src="assets/foto/malzemeler.webp" alt="Yoğurt, buğday ve Maraş tarhanası" loading="lazy"></div>
-    <div class="rh-kunye">${[['Biçimi','1–3 mm ince yaprak'],['Rengi','Açık kremden koyu kreme'],['Tadı','Belirgin, ekşimsi'],['Kokusu','Kurumuş yoğurt ve kekik']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>
+    <div class="rh-ikili"><div><h2 class="d">Maraş tarhanası nedir?</h2><p>Maraş tarhanası, dövme buğday, yoğurt, tuz ve kekikle hazırlanan mayalı bir yiyecektir. Karışım ince ince serilir ve güneşte kurutulur.</p><p>Anadolu'nun diğer tarhanalarından en belirgin farkı, toz değil yaprak hâlinde olmasıdır. Çorba malzemesi olmanın ötesinde, paketten çıktığı gibi tek başına da yenir. Kahramanmaraş'ta yazın yapılır, yıl boyunca tüketilir.</p><p>Filikler, Kahramanmaraş'ta geleneksel, cips, mangalda kızarmış, biberli ve bol yoğurtlu çeşitleriyle tarhana üretir. Çorbalık tarhana, Maraş yöreselleri ve kuruyemişler de aynı sepette yer alır. Siparişler Türkiye'nin her yerine ve yurt dışına gönderilir.</p></div><img src="assets/foto/maras-tarhanasi-nedir.webp" width="900" height="1030" alt="Elde tutulan Maraş tarhanası yaprağı: 2 mm ince, kekik taneli, açık krem renkli, ekşimsi" loading="lazy"></div>
   </div></section>
 
-  <section class="ab icinde">
-    <picture><source media="(max-width:860px)" srcset="assets/anasayfa/icinde-mobil.webp"><img src="assets/anasayfa/icinde.webp" alt="" loading="lazy"></picture>
-    <div class="icinde-ic">
-      <h2 class="d">İçinde <b>ne var?</b></h2><p>Tescilli tarifin temeli dört malzemedir. Diğerleri damak tadına göre eklenir.</p>
-      <ul><li><b>Temel malzemeler</b><span>Dövme buğday, yoğurt, tuz, kekik</span></li><li><b>Ağız tadını bilenler</b><span>Çörek otu, baharatlar, ceviz, badem</span></li></ul>
-      <a class="ab-btn siyah" href="#/kategori/tarhana">Ürünleri Gör ${UZUN_OK}</a>
-    </div>
-  </section>
-
-  ${yolculuk('rh-yapilis')}
+  ${icindeNeVar()}
 
   <section class="rh-bolum" id="rh-fark"><div class="kap">
     <h2 class="d">Diğer tarhanalardan farkı</h2>
-    <table class="rh-tablo"><thead><tr><th></th><th>Maraş tarhanası</th><th>Toz tarhana</th></tr></thead><tbody>${fark.map(([k,a,b])=>`<tr><th scope="row">${k}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>
+    <table class="rh-tablo"><thead><tr><th></th><th>Maraş tarhanası</th><th>Toz tarhana</th></tr></thead><tbody>${fark.map(([k,a,b])=>`<tr><th scope="row">${k}</th><td data-et="${k}">${a}</td><td data-et="${k}">${b}</td></tr>`).join('')}</tbody></table>
   </div></section>
 
-  <section class="rh-bolum" id="rh-yeme" style="background:var(--krem2)"><div class="kap">
+  ${yolculuk('rh-yapilis')}
+
+  <section class="rh-bolum" id="rh-yeme"><div class="kap">
     <h2 class="d">Nasıl yenir?</h2><p>Kahramanmaraş'ta tarhananın tek bir yolu yoktur</p>
     <div class="rh-yol">${yol.map(([a,m,h,l])=>`<div><h3>${a}</h3>${m.startsWith('<')?m:`<p>${m}</p>`}<a href="${h}">${l}</a></div>`).join('')}</div>
   </div></section>
 
-  <section class="rh-bolum" id="rh-saklama"><div class="kap"><div class="rh-kutu">
-    <div><h3>Nasıl saklanır?</h3><p>Ağzı kapalı olarak serin ve kuru bir yerde tutun. Uygun koşulda bir yıla kadar saklanabilir; paketin üzerindeki tavsiye edilen tüketim tarihini esas alın.</p></div>
+  <section class="rh-bolum" id="rh-tescil"><div class="kap"><div class="rh-kutu">
     <div><img class="rh-isaret" src="assets/isaret/cografi.png" alt=""><h3>Tescilli coğrafi işaret</h3><p>Maraş Tarhanası 2010 yılından beri Kahramanmaraş Ticaret Borsası adına coğrafi işaretle korunuyor; Avrupa Birliği'nde de tescilli. Bu adı kullanan üreticiler tescildeki üretim koşullarına uymak zorundadır.</p></div>
   </div></div></section>
 
-  <section class="bolum" id="rh-sorular" style="background:var(--krem2);scroll-margin-top:150px"><div class="kap"><h2 class="d bolum-baslik" style="text-align:center">Aklınıza Takılanlar</h2><div class="sss">${sss()}</div></div></section>
-  ${sofranizIcin()}
-  <section class="hk-son"><div class="kap"><h2 class="d">Şimdi tadına bakın</h2><a class="btn btn-ink" href="#/kategori/tarhana">Tarhanaları inceleyin</a></div></section>`;
+  <section class="bolum" id="rh-sorular" style="scroll-margin-top:150px"><div class="kap"><h2 class="d bolum-baslik" style="text-align:center">Aklınıza Takılanlar</h2><div class="sss">${sss()}</div></div></section>
+  ${sofranizIcin()}`;
+}
+const YAZILAR = [
+ {"id": "maras-tarhanasi-corbasi-tarifi", "ad": "Maraş tarhanası çorbası tarifi", "oz": "Akşamdan ıslatma, kısık ateş ve tereyağlı nane", "img": "assets/foto/corba-tarif.webp", "alt": "Kahverengi tabakta nane ve baharat serpilmiş tarhana çorbası", "baslik": "Maraş Tarhanası Çorbası Tarifi ve Püf Noktaları | Filikler", "aciklama": "Maraş tarhanası çorbası nasıl yapılır, neden akşamdan ıslatılır, ne kadar pişer. Dört kişilik ölçüler, tereyağlı nane sosu ve kıvam ayarı bu tarifte", "link": ["#/urun/bol-yogurtlu", "Çorbalık tarhanayı inceleyin"], "ic": "<p>Maraş tarhanasını toz tarhanadan ayıran şey, içindeki buğdayın un değil dövme olmasıdır. Bu yüzden çorbası paket toz çorba gibi birkaç dakikada olmaz, önceden ıslatmak ve sabırla pişirmek ister.</p>\n  <p>4 kâse, bir gece ıslatma, ocakta yaklaşık bir saat</p>\n  <h2>Malzemeler</h2>\n  <ul><li>150 g <a href=\"#/urun/bol-yogurtlu\">çorbalık Maraş tarhanası</a></li><li>1,2 litre su ya da yarı su yarı et suyu</li><li>2 yemek kaşığı tereyağı</li><li>1 tatlı kaşığı kuru nane</li><li>Yarım çay kaşığı pul biber</li><li>İsterseniz 1 diş ezilmiş sarımsak</li><li>Tuz, en sonda tadına göre</li></ul>\n  <h2>Yapılışı</h2>\n  <ol><li>Akşamdan tarhanayı tencereye alın, suyun yarım litresini üzerine dökün ve kapağını kapatıp buzdolabına koyun.</li><li>Ertesi gün yumuşayan tarhanayı tahta kaşıkla iyice ezin.</li><li>Tereyağının yarısını ekleyin, kısık ateşte karıştırarak 10 dakika pişirin.</li><li>Kalan suyu ilave edin. Ara sıra dibinden karıştırarak yaklaşık 45 dakika daha pişirin.</li><li>Pürüzsüz bir çorba isterseniz el blenderından geçirin, sarımsağı ekleyin.</li><li>Tadına bakın, gerekiyorsa tuz atın. Tarhananın içinde zaten tuz olduğunu unutmayın.</li><li>Kalan tereyağını küçük bir tavada eritin, nane ve pul biberi ekleyip ocaktan hemen alın. Yağı çorbanın üzerine gezdirip sıcak servis edin.</li></ol>\n  <h2>Neden akşamdan ıslatılır</h2>\n  <p>Kurutulmuş tarhanadaki buğday taneleri suyu yavaş çeker. Bir gece bekleyen tarhana kaşıkla kolayca ezilir, tencerede topak ve sert tane kalma ihtimali azalır.</p>\n  <h2>Kıvam ayarı</h2>\n  <p>Süreye değil buğdaya bakın, taneler yumuşadığında çorba olmuştur. Tarhana ocaktan alındıktan sonra da su çekmeye devam eder. Koyulaşırsa azar azar sıcak su ekleyin.</p>\n  <h2>Nohutlu ya da şalgamlı</h2>\n  <p>Daha doyurucu bir kâse için küp doğranmış şalgamı kalan suyla birlikte, önceden pişmiş nohudu son 10 dakikada ekleyebilirsiniz. Blender kullanacaksanız ikisini de geçirdikten sonra koyun ve şalgam yumuşayana kadar pişirin.</p>\n  <h2>Sofrada yanına</h2>\n  <p>Kahramanmaraş'ta tarhana yalnız çorbalık değildir, yaprak hâli çerez gibi de yenir. Kâsenin yanına birkaç parça <a href=\"#/urun/cips\">cips Maraş tarhanası</a> koyup çorbaya batırabilirsiniz. Üzerine ceviz kırmak da yakışır.</p>\n  <h2>Sık sorulanlar</h2>\n  <h3>Tarhana çorbası kaç dakikada pişer</h3>\n  <p>Akşamdan ıslatılmış tarhana bu tarifte yaklaşık bir saatte pişiyor. Kalınlığına göre süre değişebildiği için buğday tanelerinin yumuşamasını esas alın.</p>\n  <h3>Et suyu şart mı</h3>\n  <p>Şart değil. Suyla yapılan çorbada yoğurdun ekşiliği daha belirgin olur, et suyu tadı yumuşatır.</p>\n  <h3>Artan çorba saklanır mı</h3>\n  <p>Soğuyunca kapalı kapta buzdolabına kaldırın ve bir iki gün içinde tüketin</p>\n  <p>Ocakta vaktiniz varsa <a href=\"#/blog/tarhana-kavurmasi-tarifi\">tarhana kavurmasını</a> da deneyin. Tarhana bu kez ana yemeğe dönüşür.</p>"},
+ {"id": "tarhana-kavurmasi-tarifi", "ad": "Tarhana kavurması tarifi", "oz": "Yaprak tarhana soğan ve salçayla ana yemek oluyor", "img": "assets/foto/sikma.webp", "alt": "Ahşap kâsede tarhana parçaları, yanında baharat kâseleri", "baslik": "Tarhana Kavurması Tarifi, Soğanlı Maraş Usulü | Filikler", "aciklama": "Yaprak tarhanayı ıslatıp soğan ve biber salçasıyla kavurun. Islatma süresi, su ölçüsü ve hamur olmaması için dikkat edilecekler adım adım anlatıldı", "link": ["#/urun/geleneksel", "Geleneksel tarhanayı inceleyin"], "ic": "<p>Tarhanayı yalnız çorbadan tanıyanlar için bu tarif biraz şaşırtıcı gelebilir. Maraş'ta ince yapraklar hâlinde kurutulan tarhana ıslatılıp yağda soğanla kavrulur. Ortaya ekşimsi, buğdayı ağza gelen, pilav yerine geçebilecek bir sıcak yemek çıkar.</p>\n  <p>3 kişilik, 10 dakika bekletme, ocakta yaklaşık 12 dakika</p>\n  <h2>Malzemeler</h2>\n  <ul><li>200 g <a href=\"#/urun/geleneksel\">Geleneksel Maraş Tarhanası</a></li><li>150 ile 250 ml sıcak su ya da et suyu</li><li>1 büyük kuru soğan</li><li>2 yemek kaşığı tereyağı veya zeytinyağı</li><li>1 tatlı kaşığı biber salçası</li><li>Yarım çay kaşığı pul biber</li><li>İsterseniz bir avuç iri kırılmış ceviz</li></ul>\n  <h2>Yapılışı</h2>\n  <ol><li>Tarhana yapraklarını elinizle lokmalık parçalara kırın ve geniş bir kaba alın.</li><li>Üzerine 150 ml sıcak suyu gezdirerek dökün, bir kez alt üst edin.</li><li>On dakika bekletin. Parçalar bükülebilmeli ama dağılmamalı. Sert kalan yerler varsa biraz daha su serpin.</li><li>Soğanı yemeklik doğrayın, yağda orta ateşte yumuşayıp pembeleşene kadar 6 ile 7 dakika çevirin.</li><li>Salça ve pul biberi ekleyip bir dakika kavurun.</li><li>Tarhanayı tavaya alın, ezmeden karıştırarak 4 ile 5 dakika pişirin.</li><li>Cevizi ekleyip hemen servis edin.</li></ol>\n  <h2>Hamur olmasın</h2>\n  <p>Bu yemekte en sık yapılan hata suyu fazla koymaktır. Tarhana suyu hızlı çeker, fazlası tavada lapaya döner. Suyu parça parça ekleyin. Kalın yapraklar incelerden daha geç yumuşadığı için süreye değil dokuya bakın.</p>\n  <h2>Küçük değişiklikler</h2>\n  <ul><li>Et suyuyla ıslatırsanız daha dolgun bir tat alırsınız</li><li><a href=\"#/urun/biberli\">Biberli Maraş Tarhanası</a> kullanacaksanız pul biberi azaltın</li><li>Yanına ayran ya da söğüş yeşillik iyi gider</li></ul>\n  <p>Tuz eklemeden önce tadına bakın, tarhana ve salça zaten tuzludur</p>\n  <h2>Sık sorulanlar</h2>\n  <h3>Toz tarhanayla yapılır mı</h3>\n  <p>Yapılmaz. Bu tarif yaprak hâlindeki Maraş tarhanası içindir, toz tarhana ıslanınca hamura döner.</p>\n  <h3>Önceden ıslatıp bekletebilir miyim</h3>\n  <p>Uzun beklerse dağılır. Soğanı kavurmaya başlamadan hemen önce ıslatmak en rahatıdır.</p>\n  <p>Akşam daha hafif bir şey arıyorsanız <a href=\"#/blog/maras-tarhanasi-corbasi-tarifi\">Maraş tarhanası çorbasına</a> bakabilirsiniz</p>"},
+ {"id": "bebeklere-tarhana-corbasi-ne-zaman-verilir", "ad": "Bebeklere tarhana çorbası ne zaman verilir?", "oz": "Tuz, gluten, süt proteini ve tuzsuz bir tarif", "img": "assets/anasayfa/nasil.webp", "alt": "Kâsede yaprak tarhana, yoğurt ve buğday taneleri", "baslik": "Bebeklere Tarhana Çorbası Ne Zaman Verilir? | Filikler", "aciklama": "Ek gıdaya yeni başlayan bebeğe tarhana verilir mi, kaçıncı ayda denenir? Tuz, gluten ve süt proteini hakkında bilmeniz gerekenler ve tuzsuz bir tarif", "link": ["#/blog/maras-tarhanasi-besin-degeri", "Besin değerlerini okuyun"], "ic": "<p>Satın aldığınız Maraş tarhanasının içinde tuz vardır, bu yüzden bir yaşından önce bebeğinize vermeyin. Bizim tarhanamız da buna dahildir.</p>\n  <p>Bir yaşından sonra ise aile sofrasındaki çorbadan küçük bir porsiyonla başlayabilirsiniz</p>\n  <h2>Neden bir yaş</h2>\n  <p>Dünya Sağlık Örgütü, ek gıdaya anne sütü sürerken altıncı ayda başlanmasını ve küçük çocuklara tuzu yüksek yiyecekler verilmemesini öneriyor. İngiltere Ulusal Sağlık Servisi de bebeklerin böbrekleri için fazla tuzun uygun olmadığını, mamaya ve pişirme suyuna tuz eklenmemesi gerektiğini belirtiyor.</p>\n  <p>Çorbalık tarhanamızın 100 gramında 3,5 gram tuz bulunur. Bu, yetişkin sofrası için hazırlanmış bir ürünün tuzudur.</p>\n  <h2>Bir yaşından sonra tuz hâlâ sınırlı</h2>\n  <p>NHS, 1-3 yaş arasındaki çocuklar için günde en fazla 2 gram tuz öneriyor. Bizim çorbalık tarhanamızla pişen bir yetişkin kâsesinde, yaklaşık 38 gram tarhana hesabıyla 1,3 gram tuz bulunur. Bu yüzden çocuğunuza küçük bir porsiyon verin ve o gün yediği diğer tuzlu yiyecekleri de hesaba katın.</p>\n  <h2>Gluten ve süt proteini</h2>\n  <p>Tarhananın iki ana malzemesi buğday ve yoğurttur. Biri gluten, diğeri süt proteini içerir. İkisini de bebeğiniz daha önce ayrı ayrı, az miktarda denemiş olsun. Böylece bir tepki görürseniz hangisinden geldiğini anlayabilirsiniz.</p>\n  <p>Ciltte kızarıklık, kusma, ishal ya da hırıltı fark ederseniz vermeyi bırakıp doktorunuzu arayın. Dudak ve yüzde şişme veya nefes almakta zorlanma acil durumdur, 112'yi arayın.</p>\n  <p>Ailede alerji öyküsü varsa ya da bebeğinizde egzama varsa denemeden önce çocuk doktorunuzla konuşun</p>\n  <h2>Bir yaşından sonra ilk deneme</h2>\n  <ul><li>Tencereye tuz atmadan önce bebeğin porsiyonunu ayırın</li><li>Pul biberli yağı bebeğin kâsesine koymayın</li><li>İlk gün birkaç kaşıkla yetinin</li><li>Çorbayı ılık verin ve sıcaklığını bileğinizin içinde kontrol edin</li><li>Yeni bir yiyeceği akşam yerine gündüz deneyin, tepkiyi izlemek kolaylaşır</li></ul>\n  <h2>Bir yaşından önce ne pişirebilirsiniz</h2>\n  <p>Tarhana için bir yaşını beklerken aynı iki malzemeden tuzsuz bir çorba yapabilirsiniz</p>\n  <p>2 yemek kaşığı dövme buğdayı yıkayıp iyice yumuşayana kadar suda pişirin. Bu yaklaşık bir saat sürer. Ezin ya da blenderdan geçirin. Ocaktan alıp biraz soğuduktan sonra 2 yemek kaşığı ev yoğurdu karıştırın. Tuz koymayın.</p>\n  <p>Kıvamı bebeğinizin alıştığı dokuya göre suyla açın. Buğday ve yoğurt ilk kez deneniyorsa bu tarifi ikisini ayrı ayrı tanıttıktan sonra yapın.</p>\n  <p>Bal da bir yaşından önce verilmez, tatlandırmak için kullanmayın</p>\n  <h2>Sık sorulanlar</h2>\n  <h3>8 aylık bebek tarhana çorbası içebilir mi</h3>\n  <p>Tuzlu tarhanadan yapılmışsa içmemeli. Evde hiç tuz katılmadan hazırlanmış tarhana için doktorunuza danışın.</p>\n  <h3>Tarhanayı suda bekletince tuzu gider mi</h3>\n  <p>Ne kadarının gittiğini ölçmeden bilemeyiz. Bu yöntemi bebek için güvenli saymayın.</p>\n  <h3>Az miktarda verirsem olur mu</h3>\n  <p>Bir yaşından önce tuzlu yiyecekleri tadımlık olarak da alışkanlığa çevirmemek daha doğrudur</p>\n  <p>Bu yazı genel bilgi verir, muayenenin yerini tutmaz. Ek gıdaya başlarken bebeğinizi takip eden doktorun önerisi önceliklidir.</p>\n  <h2>Kaynaklar</h2>\n  <ul><li><a href=\"https://www.who.int/publications/i/item/9789240081864\" target=\"_blank\" rel=\"noopener\">Dünya Sağlık Örgütü, 6–23 aylık çocuklarda tamamlayıcı beslenme kılavuzu (2023)</a></li><li><a href=\"https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/\" target=\"_blank\" rel=\"noopener\">NHS, bebeklere ve küçük çocuklara verilmemesi gereken yiyecekler</a></li><li><a href=\"https://www.nhs.uk/live-well/eat-well/food-types/salt-in-your-diet/\" target=\"_blank\" rel=\"noopener\">NHS, yaşa göre günlük tuz sınırları</a></li></ul>"},
+ {"id": "maras-tarhanasi-besin-degeri", "ad": "Maraş tarhanası besin değeri ve kalorisi", "oz": "Etiket değerleri ve bir üniversite analizi", "img": "assets/foto/corbalik.webp", "alt": "Çorbalık tarhana kutusu ve bir tabak tarhana çorbası", "baslik": "Maraş Tarhanası Besin Değeri, Kalori ve Protein | Filikler", "aciklama": "Maraş tarhanasında ne kadar protein, kalori, selüloz ve tuz var? Kahramanmaraş'ta 13 örnekle yapılan analiz ve çorbalık tarhanamızın etiket değerleri", "link": ["#/urun/bol-yogurtlu", "Çorbalık tarhanayı inceleyin"], "ic": "<p><a href=\"#/urun/bol-yogurtlu\">Bol yoğurtlu çorbalık tarhanamızın</a> 100 gramında 390 kcal enerji ve 11,1 g protein bulunur. Etiketin tamamı aşağıda, ardından Maraş tarhanası üzerine yayımlanmış bir üniversite analizi geliyor.</p>\n  <h2>Çorbalık tarhanamızın etiketi</h2>\n  <table><thead><tr><th>100 g üründe</th><th>Değer</th></tr></thead><tbody><tr><td>Enerji</td><td>390 kcal</td></tr><tr><td>Protein</td><td>11,1 g</td></tr><tr><td>Karbonhidrat</td><td>77,5 g</td></tr><tr><td>Şeker</td><td>5 g</td></tr><tr><td>Yağ</td><td>3,7 g</td></tr><tr><td>Doymuş yağ</td><td>1,3 g</td></tr><tr><td>Tuz</td><td>3,5 g</td></tr></tbody></table>\n  <p>Proteini yoğurt ve buğdaydan gelir. İçinde pirinç, kekik ve tuz da var.</p>\n  <h2>Araştırma ne ölçtü</h2>\n  <p>2016 yılında Tarık Yörükoğlu ve Kenan Sinan Dayısoylu, Kahramanmaraş'ta satılan 13 farklı Maraş tarhanasını inceledi. Değerler kuru madde üzerinden hesaplandı, yani ürünün içindeki az miktardaki su çıkarıldı.</p>\n  <table><thead><tr><th>100 g kuru maddede</th><th>Ortalama</th><th>En düşük ve en yüksek</th></tr></thead><tbody><tr><td>Enerji</td><td>398 kcal</td><td>388 ile 410</td></tr><tr><td>Protein</td><td>15,7 g</td><td>14,5 ile 18,1</td></tr><tr><td>Karbonhidrat</td><td>75,2 g</td><td>72,7 ile 78,6</td></tr><tr><td>Yağ</td><td>3,9 g</td><td>1,9 ile 5,9</td></tr><tr><td>Ham selüloz</td><td>4,4 g</td><td>3,4 ile 5,7</td></tr><tr><td>Tuz</td><td>4,2 g</td><td>3,3 ile 5,6</td></tr></tbody></table>\n  <p>Ham selüloz, besindeki lifin yalnız bir bölümünü gösterir. Araştırmacılar Maraş tarhanasında bu değerin yüksek çıkmasını, buğdayın un yerine dövme olarak kullanılmasına bağlıyor.</p>\n  <p>Bu rakamlar etiketimizdekilerden yüksek, ama ikisi aynı ölçüyle verilmiyor. Kuru madde hesabında su çıkarıldığı için 100 gramdaki her besinin payı artar. Ayrıca araştırmadaki tarhanalar farklı üreticilerin yaprak tarhanaları, bizimki ise pirinç de içeren çorbalık bir ürün. İki tabloyu bu yüzden birebir karşılaştırmayın.</p>\n  <h2>Bir kâsede ne kadar</h2>\n  <p><a href=\"#/blog/maras-tarhanasi-corbasi-tarifi\">Çorba tarifimizde</a> dört kişiye 150 g tarhana kullanılıyor. Kişi başına yaklaşık 38 g düşer. Bu da tereyağı ve et suyu hariç aşağı yukarı 146 kcal, 4 g protein ve 1,3 g tuz eder.</p>\n  <h2>Dikkat edilmesi gerekenler</h2>\n  <p>Tarhananın tuzu az değildir. Dünya Sağlık Örgütü yetişkinler için günde 5 gramın altında tuz öneriyor. Bir kâse çorba bunun yaklaşık dörtte birini karşılar, çorbaya ayrıca tuz atarsanız pay büyür. Tansiyon ya da böbrek hastalığınız varsa miktarı doktorunuzla konuşun.</p>\n  <p>Buğday gluten, yoğurt laktoz ve süt proteini içerir. Çölyak hastaları ile süt alerjisi olanlar tarhana tüketmemelidir.</p>\n  <h2>Sık sorulanlar</h2>\n  <h3>Tarhana kilo aldırır mı</h3>\n  <p>Kilo, gün içinde aldığınız toplam enerjiye bağlıdır. Kuru tarhananın 100 gramı yaklaşık 390 kcal verdiği için paketten atıştırırken porsiyonu önceden ayırmak işinizi kolaylaştırır.</p>\n  <h3>Tarhana glutensiz mi</h3>\n  <p>Değil. Maraş tarhanası buğdayla yapılır.</p>\n  <p>Fermantasyonun buğdayda neyi değiştirdiğini merak ediyorsanız <a href=\"#/blog/tarhana-probiyotik-mi\">tarhana probiyotik mi</a> yazısını okuyun</p>\n  <h2>Kaynaklar</h2>\n  <ul><li><a href=\"https://dergipark.org.tr/en/download/article-file/278068\" target=\"_blank\" rel=\"noopener\">Yörükoğlu T., Dayısoylu K. S. (2016). Yöresel Maraş Tarhanasının Fonksiyonel ve Kimyasal Bazı Özellikleri. Atatürk Üniv. Ziraat Fak. Derg., 47. cilt 1. sayı, s. 53–63</a></li><li><a href=\"https://www.who.int/news-room/fact-sheets/detail/salt-reduction\" target=\"_blank\" rel=\"noopener\">Dünya Sağlık Örgütü, tuz azaltımı bilgi notu</a></li></ul>"},
+ {"id": "tarhana-probiyotik-mi", "ad": "Tarhana probiyotik mi?", "oz": "Fermantasyon hakkında araştırmalar ne söylüyor", "img": "assets/dam.jpg", "alt": "Damda güneşe serilip kurutulan tarhana", "baslik": "Tarhana Probiyotik mi? Fermantasyon Ne Sağlar | Filikler", "aciklama": "Tarhana fermente bir gıdadır, peki probiyotik sayılır mı? Laktik asit bakterileri, fitik asit ve mineraller üzerine yapılan araştırmalar ne söylüyor", "link": ["#/kategori/tarhana", "Tarhanaları inceleyin"], "ic": "<p>Tarhana fermente bir gıdadır, bu kesin. Probiyotik olup olmadığı ise ayrı bir soru ve cevabı internette sık okuduğunuz kadar net değil.</p>\n  <h2>Fermantasyon ne zaman oluyor</h2>\n  <p>Maraş tarhanasında dövme buğday önce suda uzun uzun pişirilir. Yoğurt, pişen buğday soğuduktan sonra tuz ve kekikle birlikte eklenir. Karışım birkaç saat dinlenip ekşir, ardından ince ince serilip güneşte ve rüzgârda kurutulur.</p>\n  <p>Yoğurdun kaynar tencereye girmemesi önemli bir ayrıntıdır. Bakteriler pişirme sıcaklığıyla karşılaşmadan ekşime aşamasına geçer.</p>\n  <h2>Hamurda hangi bakteriler var</h2>\n  <p>2009 yılında yayımlanan bir çalışmada Türkiye'nin sekiz farklı bölgesinden tarhana örnekleri incelendi ve 226 bakteri izolatı tanımlandı. En sık görülenler <em>Pediococcus acidilactici</em>, <em>Streptococcus thermophilus</em> ve <em>Lactobacillus fermentum</em> oldu. Araştırmacılar bunların başlıca kaynağının yoğurt olduğunu belirtti.</p>\n  <p>2017 tarihli başka bir çalışma ise ev yapımı ve ticari tarhana hamurlarında bakteri çeşitliliğinin farklı olduğunu gösterdi. Yani her tarhana aynı mikroorganizmaları taşımaz.</p>\n  <h2>Peki probiyotik denebilir mi</h2>\n  <p>Bilimde bir mikroorganizmaya probiyotik demek için canlı olması, yeterli miktarda alınması ve sağlığa yararının gösterilmiş olması gerekir. Fermente her gıda bu koşulları karşılamaz.</p>\n  <p>Maraş tarhanasını inceleyen Yörükoğlu ve Dayısoylu, yoğurt ısıl işlem görmediği için laktik asit bakterilerinin canlı kaldığını yazıyor. Aynı çalışmada ise bakteri sayımı yapılmamış, yani bu bir ölçüm sonucu değil. Kurutulmuş üründe kaç canlı bakteri kaldığını ve bunların insanda ne yaptığını söyleyebilmek için ayrıca ölçüm gerekir. Çorbada bir de pişirme var. Aşağıdaki kaynaklarda pişmiş çorbaya ait bir canlı bakteri sayımına rastlamadık.</p>\n  <p>Bu yüzden biz tarhanamız için \"probiyotik\" demiyoruz, fermente diyoruz. Tarhana bir tedavi ya da takviye değildir, dengeli bir sofranın yemeklerinden biridir.</p>\n  <h2>Fitik asit ve mineraller</h2>\n  <p>Fermantasyonun daha iyi ölçülmüş bir etkisi buğdaydaki fitik asitle ilgili. Fitik asit, kalsiyum, çinko ve magnezyum gibi minerallere bağlanıp emilimlerini zorlaştırır.</p>\n  <p>Bilgiçli ve arkadaşlarının 2006 tarihli laboratuvar çalışmasında hamura maya, malt unu ve fitaz enzimi eklemenin etkisi denendi. Tarhana yapımında fitik asidin kullanılan una göre yüzde 95'e varan oranda azaldığı, minerallerin çözünürlüğünün ve proteinin sindirilebilirliğinin arttığı bildirildi. Bu çalışma unla ve ek katkılarla yapılan tarhana üzerinedir, sindirim ölçümleri de deney tüpünde yapılmıştır. Maraş tarhanasında ya da insan vücudunda aynı oranı beklemek doğru olmaz.</p>\n  <p>Kalori, protein ve tuz miktarlarını <a href=\"#/blog/maras-tarhanasi-besin-degeri\">Maraş tarhanası besin değeri</a> yazısında bulabilirsiniz</p>\n  <h2>Kaynaklar</h2>\n  <ul><li><a href=\"https://doi.org/10.1016/j.ijfoodmicro.2009.07.033\" target=\"_blank\" rel=\"noopener\">Şengün İ. Y. ve ark. (2009). Identification of lactic acid bacteria isolated from Tarhana, a traditional Turkish fermented food. International Journal of Food Microbiology, 135. cilt 2. sayı, s. 105–111</a></li><li><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC6049490\" target=\"_blank\" rel=\"noopener\">Şimşek Ö., Özel S., Çon A. H. (2017). Comparison of lactic acid bacteria diversity during the fermentation of Tarhana produced at home and on a commercial scale. Food Science and Biotechnology, 26. cilt 1. sayı, s. 181–187</a></li><li><a href=\"https://doi.org/10.1016/j.foodchem.2005.05.078\" target=\"_blank\" rel=\"noopener\">Bilgiçli N., Elgün A., Türker S. (2006). Effects of various phytase sources on phytic acid content, mineral extractability and protein digestibility of tarhana. Food Chemistry, 98. cilt, s. 329–337</a></li><li><a href=\"https://doi.org/10.1038/nrgastro.2014.66\" target=\"_blank\" rel=\"noopener\">Hill C. ve ark. (2014). The International Scientific Association for Probiotics and Prebiotics consensus statement on the scope and appropriate use of the term probiotic. Nature Reviews Gastroenterology &amp; Hepatology, 11. cilt, s. 506–514</a></li><li><a href=\"https://dergipark.org.tr/en/download/article-file/278068\" target=\"_blank\" rel=\"noopener\">Yörükoğlu T., Dayısoylu K. S. (2016). Yöresel Maraş Tarhanasının Fonksiyonel ve Kimyasal Bazı Özellikleri. Atatürk Üniv. Ziraat Fak. Derg., 47. cilt 1. sayı, s. 53–63</a></li></ul>"},
+ {id:'toz-tarhanadan-farki',ad:'Maraş tarhanasını toz tarhanadan ne ayırır?',oz:'Biçimi, ana malzemesi ve yoğurdun eklendiği an',img:'assets/anasayfa/citirti.webp',link:['#/kategori/tarhana','Tarhanaları inceleyin'],
+  ic:`<p>Maraş tarhanası paketten toz olarak değil, ince ve çıtır yapraklar hâlinde çıkar. Yaprağın kalınlığı 1 ile 3 mm arasındadır.</p>
+  <h2>Ana malzeme buğday</h2><p>Tarifin temelinde dövme buğday, yoğurt, tuz ve kekik var. Toz tarhanada ise ana malzeme çoğunlukla un ve yoğurttur.</p>
+  <h2>Yoğurt sonradan girer</h2><p>Buğday önce pişer ve soğur, yoğurt ardından eklenir. Toz tarhanada bu sıra yöreye göre değişir ve yoğurt çoğu kez pişer.</p>
+  <h2>Kuru hâliyle de yenir</h2><p>Toz tarhana çorba için kullanılır. Maraş tarhanasını ise paketi açıp olduğu gibi yiyebilir, dilerseniz çorbasını da yapabilirsiniz.</p>`},
+ {id:'nasil-yenir',ad:'Tarhanayı sofraya koymanın altı yolu',oz:'Çayın yanından çorba tenceresine',img:'assets/foto/slayt-cay.webp',link:['#/kategori/tarhana','Tarhanaları inceleyin'],
+  ic:`<p>Kahramanmaraş'ta tarhananın tek bir yolu yoktur</p>
+  <h2>Olduğu gibi</h2><p>Paketi açın, çayın yanında çıtır çıtır yiyin</p>
+  <h2>Sacda ya da közde</h2><p>Kuru ve sıcak sacda kısa süre çevirin, daha kıtır olur. Gözünüz üzerinde olsun, çabuk kızarır.</p>
+  <h2>Fırında</h2><p>Yaprakları tepsiye dizip kısa süre ısıtın</p>
+  <h2>Yağda</h2><p>Az yağda kızartın. Dilerseniz önce suda ıslatıp soğanla kavurun.</p>
+  <h2>Et suyunda</h2><p>Sıcak et suyunda bekletip yumuşatın</p>
+  <h2>Çorba</h2><p>Suyu tencerede kaynatın, tarhanayı ekleyip karıştırın. Kısık ateşte pişirip sıcak servis edin.</p>`},
+ {id:'icinde-ne-var',ad:'Maraş tarhanasının içinde ne var?',oz:'Dört temel malzeme ve damak tadına göre eklenenler',img:'assets/foto/malzemeler.webp',link:['#/rehber','Tarhana rehberini okuyun'],
+  ic:`<p>Tescilli tarifin temeli dört malzemedir. Bunlar dövme buğday, yoğurt, tuz ve kekik.</p>
+  <h2>Damak tadına göre</h2><p>Çörek otu, baharatlar, ceviz ve badem de eklenebilir</p>
+  <h2>Güneşte kurur</h2><p>Yoğurtla buğday uzun uzun karıştırılır, çiğlere ince ince serilir ve güneşte kurutulur. Çıtırtı bu aşamada ortaya çıkar.</p>
+  <h2>Katkı maddesi yok</h2><p>Tarhanalarımız katkı maddesi ve koruyucu içermez</p>`},
+ {id:'nasil-saklanir',ad:'Tarhana nasıl saklanır?',oz:'Serin yer, kuru yer ve kapalı paket',img:'assets/anasayfa/kalite.webp',link:['#/kategori/tarhana','Tarhanaları inceleyin'],
+  ic:`<p>Tarhanayı ağzı kapalı olarak serin ve kuru bir yerde tutun</p>
+  <h2>Açtıktan sonra</h2><p>Paketin kilidini kapatmanız yeterli</p>
+  <h2>Ne kadar dayanır?</h2><p>Uygun koşulda bir yıla kadar saklanabilir. Paketin üzerindeki tavsiye edilen tüketim tarihini esas alın.</p>`}
+];
+const blogKart = y => `<a class="blog-kart" href="#/blog/${y.id}"><span><img src="${y.img}" alt="" loading="lazy"></span><h2 class="d">${y.ad}</h2><p>${y.oz}</p></a>`;
+function blog(id){
+  const y = YAZILAR.find(x=>x.id===id);
+  if(id && !y) return yakinda();
+  if(!y) return `<section class="kat-bas"><div class="kap"><div class="yol"><a href="#/">Anasayfa</a> / Blog</div><h1 class="d">Blog</h1><p>Tarhananın yapılışı, sofraya gelişi ve saklanması üzerine yazılar</p></div></section>
+  <div class="kap"><div class="blog-izgara">${YAZILAR.map(blogKart).join('')}</div></div>`;
+  return `<article class="yazi"><div class="yol"><a href="#/">Anasayfa</a> / <a href="#/blog">Blog</a></div><h1 class="d">${y.ad}</h1><img src="${y.img}" alt="${y.alt||''}">${y.ic}<a class="btn btn-ink" href="${y.link[0]}">${y.link[1]}</a></article>
+  <div class="kap yazi-diger"><h2 class="d bolum-baslik" style="font-size:clamp(34px,4.6vw,50px)">Diğer yazılar</h2><div class="blog-izgara">${[1,2].map(n=>YAZILAR[(YAZILAR.indexOf(y)+n)%YAZILAR.length]).map(blogKart).join('')}</div></div>`;
+}
+const KONULAR = [['siparis','Sipariş'],['yurtdisi','Yurtdışı'],['bayilik','Bayilik'],['kargo','Kargo'],['hesabim','Hesabım'],['diger','Diğer']].sort((a,b)=>a[0]==='diger'?1:b[0]==='diger'?-1:a[1].localeCompare(b[1],'tr'));
+function iletisim(konu){
+  const kt=(ad,tip,ek='')=>`<label>${ad}<input name="${tip[0]}" ${tip[1]} required ${ek}></label>`;
+  return `<section class="kat-bas"><div class="kap"><div class="yol"><a href="#/">Anasayfa</a> / İletişim</div><h1 class="d">İletişim</h1><p>Sipariş, kargo, yurtdışı gönderimi ya da bayilik için bize yazın</p></div></section>
+  <div class="kap"><div class="ilt">
+    <div class="ilt-bilgi">
+      <div><small>Firma adı</small><b>Filikler Maraş Tarhanası</b></div>
+      <div><small>Adres</small>
+        <address><b>Fabrika</b>Ayaklıcaoluk Mh. Üç Tut Blv. No 32, Dulkadiroğlu / Kahramanmaraş</address>
+        <address><b>Filikler Shop</b>Yenişehir Mh. Cahit Zarifoğlu Cd. (Milli Eğitim Cd.) No 15/46, Dulkadiroğlu / Kahramanmaraş</address></div>
+      <div><small>Telefon</small><a href="tel:+903442121059">+90 344 212 10 59</a></div>
+      <div><small>WhatsApp</small><a href="https://wa.me/905421704600" target="_blank" rel="noopener">+90 542 170 46 00</a></div>
+      <div><small>E-posta</small><a href="mailto:lezzet@filikler.com">lezzet@filikler.com</a></div>
+      <div class="ilt-hizli"><a class="btn btn-ink" href="tel:+903442121059">Telefonla ara</a><a class="btn btn-cizgi" href="https://wa.me/905421704600" target="_blank" rel="noopener">WhatsApp'tan yazın</a></div>
+    </div>
+    <div class="ilt-form">
+      <h2 class="d">İletişim formu</h2>
+      <form class="form" data-form="iletisim">
+        <div class="ilt-ikili">${kt('Ad',['ad','type="text" autocomplete="given-name"'])}${kt('Soyad',['soyad','type="text" autocomplete="family-name"'])}</div>
+        ${kt('E-posta',['eposta','type="email" autocomplete="email" inputmode="email"'])}
+        ${kt('Telefon',['telefon','type="tel" autocomplete="tel" inputmode="tel"'])}
+        <label>Konu<select name="konu" required><option value=""${KONULAR.some(k=>k[0]===konu)?'':' selected'} disabled>Konu seçin</option>${KONULAR.map(([v,a])=>`<option value="${v}"${v===konu?' selected':''}>${a}</option>`).join('')}</select></label>
+        <label>Mesaj<textarea name="mesaj" required></textarea></label>
+        <label class="onay"><input type="checkbox" name="onay" required><span>Gizlilik politikasını okudum ve kabul ediyorum</span></label>
+        <div class="ilt-dugme"><button class="btn btn-ink" type="submit">Gönder</button><button class="btn btn-cizgi" type="reset">Temizle</button></div>
+      </form>
+    </div>
+  </div></div>`;
 }
 function yakinda(){return `<section class="yakinda"><div class="kap"><span class="ust-etiket">Prototip</span><h1 class="d" style="margin-top:12px">Bu sayfa sonraki adımda</h1><p style="color:var(--ink2);margin-bottom:28px">Şimdilik anasayfa, kategori, ürün detayı, sepet ve arama çalışıyor</p><a href="#/" class="btn btn-ink">Anasayfaya dön</a></div></section>`}
 
+/* ---------- hesap (prototip: şifre hiçbir yere kaydedilmez, giriş doğrudan açılır) ---------- */
+const esc = v => String(v||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const oku = (k,bos) => {try{return JSON.parse(dep(k))||bos}catch(e){return bos}};
+const uye = () => oku('filikler-uye',{});
+const girisli = () => dep('filikler-giris')==='1';
+const alan = (ad,etiket,ek,deger) => `<label>${etiket}<input name="${ad}" ${ek} value="${esc(deger)}"></label>`;
+const EPOSTA = 'type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false"';
+const TEL = 'type="tel" inputmode="tel" autocomplete="tel"';
+const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+/* karşılama adı: kayıtlı ad, yoksa e-postanın ilk parçası, o da yoksa örnek ad */
+const ilkAd = k => { const h=String(k.ad||(k.eposta||'').split('@')[0].split(/[._+\-\d]/)[0]||'').trim().split(/\s+/)[0]; return h ? h[0].toLocaleUpperCase('tr')+h.slice(1) : 'Ayşe' };
+const IL_ILCE = Object.fromEntries('Adana:Aladağ,Ceyhan,Çukurova,Feke,İmamoğlu,Karaisalı,Karataş,Kozan,Pozantı,Saimbeyli,Sarıçam,Seyhan,Tufanbeyli,Yumurtalık,Yüreğir;Adıyaman:Besni,Çelikhan,Gerger,Gölbaşı,Kahta,Merkez,Samsat,Sincik,Tut;Afyonkarahisar:Başmakçı,Bayat,Bolvadin,Çay,Çobanlar,Dazkırı,Dinar,Emirdağ,Evciler,Hocalar,İhsaniye,İscehisar,Kızılören,Merkez,Sandıklı,Sinanpaşa,Sultandağı,Şuhut;Ağrı:Diyadin,Doğubayazıt,Eleşkirt,Hamur,Merkez,Patnos,Taşlıçay,Tutak;Aksaray:Ağaçören,Eskil,Gülağaç,Güzelyurt,Merkez,Ortaköy,Sarıyahşi,Sultanhanı;Amasya:Göynücek,Gümüşhacıköy,Hamamözü,Merkez,Merzifon,Suluova,Taşova;Ankara:Akyurt,Altındağ,Ayaş,Bala,Beypazarı,Çamlıdere,Çankaya,Çubuk,Elmadağ,Etimesgut,Evren,Gölbaşı,Güdül,Haymana,Kahramankazan,Kalecik,Keçiören,Kızılcahamam,Mamak,Nallıhan,Polatlı,Pursaklar,Sincan,Şereflikoçhisar,Yenimahalle;Antalya:Akseki,Aksu,Alanya,Demre,Döşemealtı,Elmalı,Finike,Gazipaşa,Gündoğmuş,İbradı,Kaş,Kemer,Kepez,Konyaaltı,Korkuteli,Kumluca,Manavgat,Muratpaşa,Serik;Ardahan:Çıldır,Damal,Göle,Hanak,Merkez,Posof;Artvin:Ardanuç,Arhavi,Borçka,Hopa,Kemalpaşa,Merkez,Murgul,Şavşat,Yusufeli;Aydın:Bozdoğan,Buharkent,Çine,Didim,Efeler,Germencik,İncirliova,Karacasu,Karpuzlu,Koçarlı,Köşk,Kuşadası,Kuyucak,Nazilli,Söke,Sultanhisar,Yenipazar;Balıkesir:Altıeylül,Ayvalık,Balya,Bandırma,Bigadiç,Burhaniye,Dursunbey,Edremit,Erdek,Gömeç,Gönen,Havran,İvrindi,Karesi,Kepsut,Manyas,Marmara,Savaştepe,Sındırgı,Susurluk;Bartın:Amasra,Kurucaşile,Merkez,Ulus;Batman:Beşiri,Gercüş,Hasankeyf,Kozluk,Merkez,Sason;Bayburt:Aydıntepe,Demirözü,Merkez;Bilecik:Bozüyük,Gölpazarı,İnhisar,Merkez,Osmaneli,Pazaryeri,Söğüt,Yenipazar;Bingöl:Adaklı,Genç,Karlıova,Kiğı,Merkez,Solhan,Yayladere,Yedisu;Bitlis:Adilcevaz,Ahlat,Güroymak,Hizan,Merkez,Mutki,Tatvan;Bolu:Dörtdivan,Gerede,Göynük,Kıbrıscık,Mengen,Merkez,Mudurnu,Seben,Yeniçağa;Burdur:Ağlasun,Altınyayla,Bucak,Çavdır,Çeltikçi,Gölhisar,Karamanlı,Kemer,Merkez,Tefenni,Yeşilova;Bursa:Büyükorhan,Gemlik,Gürsu,Harmancık,İnegöl,İznik,Karacabey,Keles,Kestel,Mudanya,Mustafakemalpaşa,Nilüfer,Orhaneli,Orhangazi,Osmangazi,Yenişehir,Yıldırım;Çanakkale:Ayvacık,Bayramiç,Biga,Bozcaada,Çan,Eceabat,Ezine,Gelibolu,Gökçeada,Lapseki,Merkez,Yenice;Çankırı:Atkaracalar,Bayramören,Çerkeş,Eldivan,Ilgaz,Kızılırmak,Korgun,Kurşunlu,Merkez,Orta,Şabanözü,Yapraklı;Çorum:Alaca,Bayat,Boğazkale,Dodurga,İskilip,Kargı,Laçin,Mecitözü,Merkez,Oğuzlar,Ortaköy,Osmancık,Sungurlu,Uğurludağ;Denizli:Acıpayam,Babadağ,Baklan,Bekilli,Beyağaç,Bozkurt,Buldan,Çal,Çameli,Çardak,Çivril,Güney,Honaz,Kale,Merkezefendi,Pamukkale,Sarayköy,Serinhisar,Tavas;Diyarbakır:Bağlar,Bismil,Çermik,Çınar,Çüngüş,Dicle,Eğil,Ergani,Hani,Hazro,Kayapınar,Kocaköy,Kulp,Lice,Silvan,Sur,Yenişehir;Düzce:Akçakoca,Cumayeri,Çilimli,Gölyaka,Gümüşova,Kaynaşlı,Merkez,Yığılca;Edirne:Enez,Havsa,İpsala,Keşan,Lalapaşa,Meriç,Merkez,Süloğlu,Uzunköprü;Elazığ:Ağın,Alacakaya,Arıcak,Baskil,Karakoçan,Keban,Kovancılar,Maden,Merkez,Palu,Sivrice;Erzincan:Çayırlı,İliç,Kemah,Kemaliye,Merkez,Otlukbeli,Refahiye,Tercan,Üzümlü;Erzurum:Aşkale,Aziziye,Çat,Hınıs,Horasan,İspir,Karaçoban,Karayazı,Köprüköy,Narman,Oltu,Olur,Palandöken,Pasinler,Pazaryolu,Şenkaya,Tekman,Tortum,Uzundere,Yakutiye;Eskişehir:Alpu,Beylikova,Çifteler,Günyüzü,Han,İnönü,Mahmudiye,Mihalgazi,Mihalıççık,Odunpazarı,Sarıcakaya,Seyitgazi,Sivrihisar,Tepebaşı;Gaziantep:Araban,İslahiye,Karkamış,Nizip,Nurdağı,Oğuzeli,Şahinbey,Şehitkamil,Yavuzeli;Giresun:Alucra,Bulancak,Çamoluk,Çanakçı,Dereli,Doğankent,Espiye,Eynesil,Görele,Güce,Keşap,Merkez,Piraziz,Şebinkarahisar,Tirebolu,Yağlıdere;Gümüşhane:Kelkit,Köse,Kürtün,Merkez,Şiran,Torul;Hakkari:Çukurca,Derecik,Merkez,Şemdinli,Yüksekova;Hatay:Altınözü,Antakya,Arsuz,Belen,Defne,Dörtyol,Erzin,Hassa,İskenderun,Kırıkhan,Kumlu,Payas,Reyhanlı,Samandağ,Yayladağı;Iğdır:Aralık,Karakoyunlu,Merkez,Tuzluca;Isparta:Aksu,Atabey,Eğirdir,Gelendost,Gönen,Keçiborlu,Merkez,Senirkent,Sütçüler,Şarkikaraağaç,Uluborlu,Yalvaç,Yenişarbademli;İstanbul:Adalar,Arnavutköy,Ataşehir,Avcılar,Bağcılar,Bahçelievler,Bakırköy,Başakşehir,Bayrampaşa,Beşiktaş,Beykoz,Beylikdüzü,Beyoğlu,Büyükçekmece,Çatalca,Çekmeköy,Esenler,Esenyurt,Eyüpsultan,Fatih,Gaziosmanpaşa,Güngören,Kadıköy,Kağıthane,Kartal,Küçükçekmece,Maltepe,Pendik,Sancaktepe,Sarıyer,Silivri,Sultanbeyli,Sultangazi,Şile,Şişli,Tuzla,Ümraniye,Üsküdar,Zeytinburnu;İzmir:Aliağa,Balçova,Bayındır,Bayraklı,Bergama,Beydağ,Bornova,Buca,Çeşme,Çiğli,Dikili,Foça,Gaziemir,Güzelbahçe,Karabağlar,Karaburun,Karşıyaka,Kemalpaşa,Kınık,Kiraz,Konak,Menderes,Menemen,Narlıdere,Ödemiş,Seferihisar,Selçuk,Tire,Torbalı,Urla;Kahramanmaraş:Afşin,Andırın,Çağlayancerit,Dulkadiroğlu,Ekinözü,Elbistan,Göksun,Nurhak,Onikişubat,Pazarcık,Türkoğlu;Karabük:Eflani,Eskipazar,Merkez,Ovacık,Safranbolu,Yenice;Karaman:Ayrancı,Başyayla,Ermenek,Kazımkarabekir,Merkez,Sarıveliler;Kars:Akyaka,Arpaçay,Digor,Kağızman,Merkez,Sarıkamış,Selim,Susuz;Kastamonu:Abana,Ağlı,Araç,Azdavay,Bozkurt,Cide,Çatalzeytin,Daday,Devrekani,Doğanyurt,Hanönü,İhsangazi,İnebolu,Küre,Merkez,Pınarbaşı,Seydiler,Şenpazar,Taşköprü,Tosya;Kayseri:Akkışla,Bünyan,Develi,Felahiye,Hacılar,İncesu,Kocasinan,Melikgazi,Özvatan,Pınarbaşı,Sarıoğlan,Sarız,Talas,Tomarza,Yahyalı,Yeşilhisar;Kırıkkale:Bahşılı,Balışeyh,Çelebi,Delice,Karakeçili,Keskin,Merkez,Sulakyurt,Yahşihan;Kırklareli:Babaeski,Demirköy,Kofçaz,Lüleburgaz,Merkez,Pehlivanköy,Pınarhisar,Vize;Kırşehir:Akçakent,Akpınar,Boztepe,Çiçekdağı,Kaman,Merkez,Mucur;Kilis:Elbeyli,Merkez,Musabeyli,Polateli;Kocaeli:Başiskele,Çayırova,Darıca,Derince,Dilovası,Gebze,Gölcük,İzmit,Kandıra,Karamürsel,Kartepe,Körfez;Konya:Ahırlı,Akören,Akşehir,Altınekin,Beyşehir,Bozkır,Cihanbeyli,Çeltik,Çumra,Derbent,Derebucak,Doğanhisar,Emirgazi,Ereğli,Güneysınır,Hadim,Halkapınar,Hüyük,Ilgın,Kadınhanı,Karapınar,Karatay,Kulu,Meram,Sarayönü,Selçuklu,Seydişehir,Taşkent,Tuzlukçu,Yalıhüyük,Yunak;Kütahya:Altıntaş,Aslanapa,Çavdarhisar,Domaniç,Dumlupınar,Emet,Gediz,Hisarcık,Merkez,Pazarlar,Simav,Şaphane,Tavşanlı;Malatya:Akçadağ,Arapgir,Arguvan,Battalgazi,Darende,Doğanşehir,Doğanyol,Hekimhan,Kale,Kuluncak,Pütürge,Yazıhan,Yeşilyurt;Manisa:Ahmetli,Akhisar,Alaşehir,Demirci,Gölmarmara,Gördes,Kırkağaç,Köprübaşı,Kula,Salihli,Sarıgöl,Saruhanlı,Selendi,Soma,Şehzadeler,Turgutlu,Yunusemre;Mardin:Artuklu,Dargeçit,Derik,Kızıltepe,Mazıdağı,Midyat,Nusaybin,Ömerli,Savur,Yeşilli;Mersin:Akdeniz,Anamur,Aydıncık,Bozyazı,Çamlıyayla,Erdemli,Gülnar,Mezitli,Mut,Silifke,Tarsus,Toroslar,Yenişehir;Muğla:Bodrum,Dalaman,Datça,Fethiye,Kavaklıdere,Köyceğiz,Marmaris,Menteşe,Milas,Ortaca,Seydikemer,Ula,Yatağan;Muş:Bulanık,Hasköy,Korkut,Malazgirt,Merkez,Varto;Nevşehir:Acıgöl,Avanos,Derinkuyu,Gülşehir,Hacıbektaş,Kozaklı,Merkez,Ürgüp;Niğde:Altunhisar,Bor,Çamardı,Çiftlik,Merkez,Ulukışla;Ordu:Akkuş,Altınordu,Aybastı,Çamaş,Çatalpınar,Çaybaşı,Fatsa,Gölköy,Gülyalı,Gürgentepe,İkizce,Kabadüz,Kabataş,Korgan,Kumru,Mesudiye,Perşembe,Ulubey,Ünye;Osmaniye:Bahçe,Düziçi,Hasanbeyli,Kadirli,Merkez,Sumbas,Toprakkale;Rize:Ardeşen,Çamlıhemşin,Çayeli,Derepazarı,Fındıklı,Güneysu,Hemşin,İkizdere,İyidere,Kalkandere,Merkez,Pazar;Sakarya:Adapazarı,Akyazı,Arifiye,Erenler,Ferizli,Geyve,Hendek,Karapürçek,Karasu,Kaynarca,Kocaali,Pamukova,Sapanca,Serdivan,Söğütlü,Taraklı;Samsun:19 Mayıs,Alaçam,Asarcık,Atakum,Ayvacık,Bafra,Canik,Çarşamba,Havza,İlkadım,Kavak,Ladik,Salıpazarı,Tekkeköy,Terme,Vezirköprü,Yakakent;Siirt:Baykan,Eruh,Kurtalan,Merkez,Pervari,Şirvan,Tillo;Sinop:Ayancık,Boyabat,Dikmen,Durağan,Erfelek,Gerze,Merkez,Saraydüzü,Türkeli;Sivas:Akıncılar,Altınyayla,Divriği,Doğanşar,Gemerek,Gölova,Gürün,Hafik,İmranlı,Kangal,Koyulhisar,Merkez,Suşehri,Şarkışla,Ulaş,Yıldızeli,Zara;Şanlıurfa:Akçakale,Birecik,Bozova,Ceylanpınar,Eyyübiye,Halfeti,Haliliye,Harran,Hilvan,Karaköprü,Siverek,Suruç,Viranşehir;Şırnak:Beytüşşebap,Cizre,Güçlükonak,İdil,Merkez,Silopi,Uludere;Tekirdağ:Çerkezköy,Çorlu,Ergene,Hayrabolu,Kapaklı,Malkara,Marmaraereğlisi,Muratlı,Saray,Süleymanpaşa,Şarköy;Tokat:Almus,Artova,Başçiftlik,Erbaa,Merkez,Niksar,Pazar,Reşadiye,Sulusaray,Turhal,Yeşilyurt,Zile;Trabzon:Akçaabat,Araklı,Arsin,Beşikdüzü,Çarşıbaşı,Çaykara,Dernekpazarı,Düzköy,Hayrat,Köprübaşı,Maçka,Of,Ortahisar,Sürmene,Şalpazarı,Tonya,Vakfıkebir,Yomra;Tunceli:Çemişgezek,Hozat,Mazgirt,Merkez,Nazımiye,Ovacık,Pertek,Pülümür;Uşak:Banaz,Eşme,Karahallı,Merkez,Sivaslı,Ulubey;Van:Bahçesaray,Başkale,Çaldıran,Çatak,Edremit,Erciş,Gevaş,Gürpınar,İpekyolu,Muradiye,Özalp,Saray,Tuşba;Yalova:Altınova,Armutlu,Çınarcık,Çiftlikköy,Merkez,Termal;Yozgat:Akdağmadeni,Aydıncık,Boğazlıyan,Çandır,Çayıralan,Çekerek,Kadışehri,Merkez,Saraykent,Sarıkaya,Sorgun,Şefaatli,Yenifakılı,Yerköy;Zonguldak:Alaplı,Çaycuma,Devrek,Ereğli,Gökçebey,Kilimli,Kozlu,Merkez'.split(';').map(p=>{const [il,l]=p.split(':');return [il,l.split(',')]}));
+const secenekler = (bos,liste) => `<option value="">${bos}</option>`+liste.map(x=>`<option>${x}</option>`).join('');
+document.addEventListener('change',e=>{
+  if(!e.target.matches('[data-form="adres"] [name="il"]')) return;
+  const ilce=e.target.form.elements.ilce, l=IL_ILCE[e.target.value];
+  ilce.innerHTML=secenekler(l?'İlçe seçin':'Önce il seçin',l||[]); ilce.disabled=!l;
+});
+
+/* örnek siparişler: takip ekranının görünümü için; gerçek sipariş ve kargo verisi gelince değişecek */
+const ADIMLAR = ['Sipariş alındı','Hazırlanıyor','Kargoya verildi','Dağıtımda','Teslim edildi'];
+const ORNEK_SIPARIS = [
+  {no:'FLK-1042',tarih:'17 Aralık 2026',durum:'Kargoda',not:'Tahmini teslimat 21 Aralık',adim:2,zaman:['17 Aralık, 14.20','17 Aralık, 17.05','18 Aralık, 10.40'],urun:[['geleneksel',0,2],['cips',0,1]]},
+  {no:'FLK-0987',tarih:'2 Aralık 2026',durum:'Teslim edildi',not:'5 Aralık günü teslim edildi',adim:4,zaman:['2 Aralık, 11.10','2 Aralık, 15.30','3 Aralık, 09.45','5 Aralık, 08.50','5 Aralık, 13.15'],urun:[['biberli',0,1],['bol-yogurtlu',0,1]]}
+];
+function siparisKart(s,i,adres){
+  const toplam=s.urun.reduce((t,[id,sec,a])=>t+BUL(id).sec[sec][1]*a,0);
+  return `<details class="sip"${i?'':' open'}>
+    <summary><span class="sip-bas"><b>Sipariş ${s.no}</b><small>${s.tarih} · ${TL(toplam)}</small></span><span class="sip-durum${s.adim<4?' yolda':''}">${s.durum}</span></summary>
+    <div class="sip-ic">
+      <p class="sip-not">${s.not}</p>
+      <ol class="takip">${ADIMLAR.map((ad,n)=>`<li class="${n<=s.adim?'tamam':''}${n===s.adim?' simdi':''}"${n===s.adim?' aria-current="step"':''}><i></i><span><b>${ad}</b><small>${s.zaman[n]||'Bekleniyor'}</small></span></li>`).join('')}</ol>
+      <div class="sip-kargo"><p><small>Kargo firması</small><b>Örnek Kargo</b></p><p><small>Takip numarası</small><b>0000 0000 0000</b></p><button type="button" data-takip="0000 0000 0000">Numarayı kopyala</button></div>
+      <ul class="sip-urunler">${s.urun.map(([id,sec,a])=>{const u=BUL(id);return `<li><a href="#/urun/${id}"><span class="sip-gor${u.kesik?' kesik':''}">${u.src?`<img src="${u.src}" alt="">`:''}</span><span><b>${u.ad}</b><small>${u.sec[sec][0]} · ${a} adet</small></span></a><b>${TL(u.sec[sec][1]*a)}</b></li>`}).join('')}</ul>
+      <div class="sip-adres"><small>Teslimat adresi</small><p>${adres}</p></div>
+      <div class="sip-btn"><button type="button" class="btn btn-ink" data-tekrar="${i}">Tekrar sipariş ver</button><a class="btn btn-cizgi" href="https://wa.me/905421704600" target="_blank" rel="noopener">WhatsApp'tan sorun</a></div>
+    </div>
+  </details>`;
+}
+function siparisler(adresler){
+  const a=adresler[0];
+  const adres=a?esc([a.adres,[a.ilce,a.il].filter(Boolean).join(' / ')].filter(Boolean).join(', ')):'Örnek adres, Onikişubat / Kahramanmaraş';
+  return `<h2 class="d">Siparişlerim</h2><p class="sip-ornek">Aşağıdakiler örnek sipariştir</p>${ORNEK_SIPARIS.map((s,i)=>siparisKart(s,i,adres)).join('')}`;
+}
+function girisSayfa(yeni){return `<section class="giris">
+  <h1 class="gizli-baslik">${yeni?'Üye ol':'Giriş yap'}</h1>
+  <nav class="giris-sekme" aria-label="Giriş veya üyelik"><a href="#/giris"${yeni?'':' aria-current="page"'}>Giriş yap</a><a href="#/uye-ol"${yeni?' aria-current="page"':''}>Üye ol</a></nav>
+  <p>Siparişlerinizi ve adreslerinizi tek yerde tutun</p>
+  <form class="form" data-form="${yeni?'uye':'giris'}" novalidate>
+    ${yeni?alan('ad','Ad soyad','type="text" autocomplete="name"'):''}
+    ${alan('eposta','E-posta',EPOSTA)}
+    ${yeni?alan('tel','Telefon',TEL):''}
+    ${alan('sifre','Şifre',`type="password" autocomplete="${yeni?'new':'current'}-password"`)}
+    <button class="btn btn-ink" type="submit">${yeni?'Üye ol':'Giriş yap'}</button>
+  </form>
+  <div class="veya">veya</div>
+  <button class="btn btn-cizgi gmail" type="button" data-google>${GOOGLE}Google ile ${yeni?'üye ol':'giriş yap'}</button>
+</section>`}
+function hesapSayfa(b){
+  const k=uye(), adresler=oku('filikler-adres',[]), sekme=['adresler','bilgiler'].includes(b)?b:'siparisler';
+  const panel = sekme==='siparisler' ? siparisler(adresler)
+  : sekme==='bilgiler' ? `<h2 class="d">Bilgilerim</h2><form class="form" data-form="bilgi" novalidate>${alan('ad','Ad soyad','type="text" autocomplete="name"',k.ad)}${alan('eposta','E-posta',EPOSTA,k.eposta)}${alan('tel','Telefon',TEL,k.tel)}<button class="btn btn-ink" type="submit">Kaydet</button></form>`
+  : `<h2 class="d">Adreslerim</h2>${adresler.length?adresler.map((a,i)=>`<div class="adres"><div><b>${esc(a.baslik||'Adres')}</b><br>${esc(a.adres)}<br>${esc([a.ilce,a.il].filter(Boolean).join(' / '))}</div><button type="button" data-adres-sil="${i}">Sil</button></div>`).join(''):'<p>Kayıtlı adresiniz yok</p>'}
+    <h3 class="d">Yeni adres</h3><form class="form" data-form="adres" novalidate>${alan('baslik','Adres adı','type="text" placeholder="Ev, iş"')}<label>Açık adres<textarea name="adres" autocomplete="street-address"></textarea></label><label>İl<select name="il">${secenekler('İl seçin',Object.keys(IL_ILCE))}</select></label><label>İlçe<select name="ilce" disabled>${secenekler('Önce il seçin',[])}</select></label><button class="btn btn-ink" type="submit">Adresi kaydet</button></form>`;
+  return `<section class="hesabim"><div class="kap">
+    <div class="hesabim-bas"><h1 class="d">Hesabım</h1><p>Hoş geldin ${esc(ilkAd(k))}</p></div>
+    <div class="hesabim-ic">
+      <nav class="hesap-nav" aria-label="Hesap menüsü">${[['siparisler','Siparişlerim'],['adresler','Adreslerim'],['bilgiler','Bilgilerim']].map(([id,ad])=>`<a href="#/hesap/${id}"${id===sekme?' class="aktif" aria-current="page"':''}>${ad}</a>`).join('')}<button type="button" data-cikis>Çıkış yap</button></nav>
+      <div class="hesap-panel">${panel}</div>
+    </div>
+  </div></section>`;
+}
+const git = h => location.hash===h ? yonlendir() : (location.hash=h);
+function iceri(){dep('filikler-giris','1');git('#/hesap')}
+document.addEventListener('submit',e=>{
+  const tur=e.target.dataset.form; if(!tur) return;
+  e.preventDefault();
+  const v=Object.fromEntries([...new FormData(e.target)].filter(([k])=>k!=='sifre').map(([k,x])=>[k,x.trim()]));
+  if(tur==='giris'){if(v.eposta && v.eposta!==uye().eposta) dep('filikler-uye',JSON.stringify({eposta:v.eposta}));iceri()}
+  else if(tur==='uye'){dep('filikler-uye',JSON.stringify(v));iceri()}
+  else if(tur==='iletisim'){toast('Form prototipte gönderilmiyor')}
+  else if(tur==='bilgi'){dep('filikler-uye',JSON.stringify(v));yonlendir();toast('Bilgileriniz kaydedildi')}
+  else if(tur==='adres'){if(!v.adres){toast('Açık adresi yazın');return}if(!v.il){toast('İl seçin');return}if(!v.ilce){toast('İlçe seçin');return}dep('filikler-adres',JSON.stringify([...oku('filikler-adres',[]),v]));yonlendir();toast('Adres kaydedildi')}
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-google],[data-cikis],[data-adres-sil],[data-takip],[data-tekrar]'); if(!t) return;
+  if('google' in t.dataset) iceri();
+  else if('takip' in t.dataset){const oldu=()=>toast('Takip numarası kopyalandı'), yedek=()=>{const a=document.createElement('textarea');a.value=t.dataset.takip;a.readOnly=true;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();ok?oldu():toast('Numara kopyalanamadı')};navigator.clipboard?navigator.clipboard.writeText(t.dataset.takip).then(oldu,yedek):yedek()}
+  else if('tekrar' in t.dataset){ORNEK_SIPARIS[t.dataset.tekrar].urun.forEach(([id,s,a])=>{const k=sepet.find(x=>x.id===id&&x.s===s);k?k.a+=a:sepet.push({id,s,a})});sonEklenen='';kaydet();ac('sepet')}
+  else if('cikis' in t.dataset){dep('filikler-giris','');git('#/giris')}
+  else{const l=oku('filikler-adres',[]);l.splice(+t.dataset.adresSil,1);dep('filikler-adres',JSON.stringify(l));yonlendir()}
+});
+
 /* ---------- yönlendirme ---------- */
-let bekleyenFiltre = null;
+const ANA_BASLIK = document.title;
+/* yazının meta başlığı ve açıklaması; canlı sitede sunucudan basılmalı */
+function sayfaBilgisi(y){
+  document.title = y && y.baslik || ANA_BASLIK;
+  let m = document.querySelector('meta[name="description"]');
+  if(y && y.aciklama){ if(!m){m=document.createElement('meta');m.name='description';document.head.append(m)} m.content=y.aciklama }
+  else if(m) m.remove();
+}
 function yonlendir(){
   const [, a, b] = location.hash.replace(/^#/,'').split('/');
   const m = document.getElementById('sayfa');
   sesDurdur();
-  m.innerHTML = !a ? anasayfa() : a==='kategori' ? kategori(b) : a==='urun' ? urun(b) : a==='hikayemiz' ? hikaye() : a==='rehber' ? rehber() : yakinda();
+  m.innerHTML = !a ? anasayfa() : a==='kategori' ? kategori(b) : a==='urun' ? urun(b) : a==='hikayemiz' ? hikaye() : a==='rehber' ? rehber() : a==='blog' ? blog(b) : a==='iletisim' ? iletisim(b) : ['hesap','giris','uye-ol'].includes(a) ? (girisli() ? hesapSayfa(b) : girisSayfa(a==='uye-ol')) : yakinda();
   document.body.classList.toggle('pdp-acik', a==='urun');
-  document.querySelectorAll('.kat-bar a').forEach(x=>x.classList.toggle('aktif', location.hash===x.getAttribute('href')));
-  kapatHepsi(); document.getElementById('ustSonuc').classList.remove('acik'); document.getElementById('ustAra').value=''; window.scrollTo({top:0,behavior:'instant'}); slaytKur(); gozle(); dongeKur(); pdpAdet=1;
-  if(bekleyenFiltre){filtrele(bekleyenFiltre);bekleyenFiltre=null}
+  sayfaBilgisi(a==='iletisim' ? {baslik:'İletişim · '+ANA_BASLIK,aciklama:'Sipariş, kargo, yurtdışı gönderimi ve bayilik için iletişim bilgileri ve form'} : a==='blog' && YAZILAR.find(x=>x.id===b));
+  document.querySelectorAll('.kat-bar a').forEach(x=>x.classList.toggle('aktif', location.hash===x.getAttribute('href') || (a==='blog' && x.getAttribute('href')==='#/blog')));
+  kapatHepsi(); document.getElementById('ustSonuc').classList.remove('acik'); document.getElementById('ustAra').value=''; window.scrollTo({top:0,behavior:'instant'}); slaytKur(); gozle(); dongeKur(); siraKur(); faydaKur(); icindeKur(); filtreKur(); pdpAdet=1;
 }
-addEventListener('hashchange', yonlendir);
+addEventListener('hashchange',()=>{yonlendir();document.getElementById('sayfa').focus({preventScroll:true})});
 
-function filtrele(f){
-  document.querySelectorAll('.sekme').forEach(x=>x.classList.toggle('aktif',x.dataset.sekme===f));
-  const iz = document.getElementById('seciciIzgara')||document.getElementById('katIzgara');
-  const l = U.filter(u=>u.kat==='tarhana' && (f==='hepsi'||u.kul.includes(f)));
-  iz.innerHTML = l.map(kart).join(''); sirala();
-}
-function sirala(){
-  const sel=document.getElementById('sirala'), iz=document.getElementById('katIzgara'); if(!sel||!iz||!sel.value) return;
-  const ids=[...iz.querySelectorAll('.uk')].map(b=>BUL(b.dataset.id));
-  ids.sort((x,y)=>{const a=x.sec[0][1],b=y.sec[0][1];return sel.value==='artan'?a-b:b-a});
-  iz.innerHTML=ids.map(kart).join('');
-}
 
 /* ---------- etkileşim ---------- */
 /* çıtırtı sesi (geçici; gerçek kayıt gelince yalnız dosya değişecek) */
@@ -992,9 +1639,19 @@ function sesDurdur(){citirtiSes.pause();citirtiSes.currentTime=0;calDurum(false)
 citirtiSes.addEventListener('ended',()=>calDurum(false));
 let pdpAdet=1;
 const perde=document.getElementById('perde');
-function ac(id){kapatHepsi();document.getElementById(id).classList.add('acik');if(id!=='arama')perde.classList.add('acik');if(id==='arama'){setTimeout(()=>document.getElementById('aramaInput').focus(),200);ara('')}}
-function kapatHepsi(){document.querySelectorAll('.cekmece,.arama').forEach(x=>x.classList.remove('acik'));perde.classList.remove('acik')}
-let tz; function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('acik');clearTimeout(tz);tz=setTimeout(()=>e.classList.remove('acik'),1800)}
+let sonOdak=null;
+const ARKA=()=>[...document.body.children].filter(x=>!x.matches('aside.cekmece,.arama,.perde,.toast,.sr-only,script,dialog,style'));
+function ac(id){if(id==='filtre')filtreYer();const once=document.activeElement;kapatHepsi();sonOdak=once&&once!==document.body?once:sonOdak;const k=document.getElementById(id);k.classList.add('acik');document.body.classList.toggle('kilit',id!=='arama');if(id!=='arama')perde.classList.add('acik');ARKA().forEach(x=>x.inert=true);
+  if(id==='arama'){setTimeout(()=>document.getElementById('aramaInput').focus(),200);ara('')}
+  else setTimeout(()=>{const f=k.querySelector('[data-kapat]');f&&f.focus()},60)}
+function kapatHepsi(odakDon){const acikti=document.querySelector('.cekmece.acik,.arama.acik');document.querySelectorAll('.cekmece,.arama').forEach(x=>x.classList.remove('acik'));perde.classList.remove('acik');document.body.classList.remove('kilit');document.querySelectorAll('[inert]').forEach(x=>x.inert=false);
+  if(odakDon===true&&acikti&&sonOdak&&document.contains(sonOdak))sonOdak.focus({preventScroll:true})}
+let tz; function toast(t,eylem,fn){const e=document.getElementById('toast');e.textContent=t;
+  const sr=document.getElementById('srCanli');sr.textContent='';setTimeout(()=>{sr.textContent=eylem?t+'. '+eylem+' düğmesi birkaç saniye görünür':t},60);
+  if(eylem){const b=document.createElement('button');b.type='button';b.textContent=eylem;b.onclick=()=>{e.classList.remove('acik');fn()};e.append(b)}
+  e.classList.toggle('eylemli',!!eylem);
+  const alt=document.getElementById('sepetAlt');e.style.bottom=document.getElementById('sepet').classList.contains('acik')&&alt.offsetHeight?alt.offsetHeight+12+'px':'';
+  e.classList.add('acik');clearTimeout(tz);tz=setTimeout(()=>e.classList.remove('acik'),eylem?4500:1800)}
 const HIZLI_BAG=[['Maraş Tarhanası','#/kategori/tarhana'],['Maraş Yöreselleri','#/kategori/yoresel'],['Taptaze Kuruyemişler','#/kategori/kuruyemis'],['Tanışma Paketi','#/urun/tanisma']];
 function ara(q){
   q=q.toLocaleLowerCase('tr');
@@ -1003,22 +1660,30 @@ function ara(q){
   document.getElementById('aramaSonuc').innerHTML = l.length ? l.map(u=>`<a href="#/urun/${u.id}">${u.ad}</a>`).join('') : '<span>Sonuç bulunamadı</span>';
 }
 document.getElementById('aramaInput').addEventListener('input',e=>ara(e.target.value));
-perde.addEventListener('click',kapatHepsi);
-addEventListener('keydown',e=>{if(e.key==='Escape')kapatHepsi()});
-document.addEventListener('change',e=>{if(e.target.id==='sirala'){const f=document.querySelector('.sekme.aktif');f?filtrele(f.dataset.sekme):(yonlendirKat())}});
+perde.addEventListener('click',()=>kapatHepsi(true));
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){kapatHepsi(true);return}
+  if(e.key==='Tab'){const k=document.querySelector('.cekmece.acik,.arama.acik');if(!k)return;
+    const f=[...k.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null||x===document.activeElement);
+    if(!f.length)return;const ilk=f[0],son=f[f.length-1];
+    if(!k.contains(document.activeElement)){e.preventDefault();ilk.focus()}
+    else if(e.shiftKey&&document.activeElement===ilk){e.preventDefault();son.focus()}
+    else if(!e.shiftKey&&document.activeElement===son){e.preventDefault();ilk.focus()}}
+});
+document.addEventListener('change',e=>{if(e.target.id==='sirala')katCiz()});
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a'); if(!t) return;
   const d=t.dataset;
-  if(d.ac){ac(d.ac);return}
-  if('kapat' in d){kapatHepsi();return}
+  if(d.ac){if(d.ac==='sepet'){sonEklenen='';cizSepet()}ac(d.ac);return}
+  if('atla' in d){e.preventDefault();const m=document.getElementById('sayfa');m.focus();m.scrollIntoView({block:'start'});return}
+  if('kapat' in d){kapatHepsi(true);return}
   if(d.kay){e.preventDefault();document.getElementById(d.kay).scrollIntoView({behavior:'smooth'});return}
   if(d.hizli){const u=BUL(d.hizli);if(u.sec.length<2){ekle(u.id);return}
     const g=t.parentElement,ac_=!g.classList.contains('secili');hizliKapat();g.classList.toggle('secili',ac_);t.setAttribute('aria-expanded',ac_);return}
   if(d.hsec){hizliKapat();ekle(d.hsec,+d.i);return}
   if(d.slayt){slaytGit(aktifSlayt()+ +d.slayt);return}
   if('cal' in d){if(citirtiSes.paused){citirtiSes.play().then(()=>calDurum(true)).catch(()=>toast('Ses çalınamadı'))}else sesDurdur();return}
-  if(d.filtre){bekleyenFiltre=d.filtre;if(location.hash==='#/kategori/tarhana'){e.preventDefault();filtrele(d.filtre);bekleyenFiltre=null}return}
-  if(d.sekme){filtrele(d.sekme);return}
+  if('filtreSil' in d){filtreKur();katCiz();return}
   if(d.sec!==undefined && d.i!==undefined){
     secim[d.sec]=+d.i; const u=BUL(d.sec);
     t.parentElement.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('aktif',i===+d.i));
@@ -1028,8 +1693,8 @@ document.addEventListener('click',e=>{
   }
   if(d.ekle){ekle(d.ekle,secim[d.ekle]||0,'pdp' in d?pdpAdet:1);return}
   if(d.pa){pdpAdet=Math.max(1,pdpAdet+ +d.pa);document.getElementById('pdpAdet').textContent=pdpAdet;return}
-  if(d.sa!==undefined){const x=sepet[+d.sa];x.a+= +d.d;if(x.a<1)sepet.splice(+d.sa,1);kaydet();return}
-  if(d.sil!==undefined){sepet.splice(+d.sil,1);kaydet();return}
+  if(d.sa!==undefined){const x=sepet[+d.sa];if(x.a+ +d.d<1)cikar(+d.sa);else{x.a+= +d.d;kaydet()}return}
+  if(d.sil!==undefined){cikar(+d.sil);return}
   if(d.gal){document.querySelector('#galeri img').src=d.gal;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('aktif',b===t));return}
 });
 function hizliKapat(){document.querySelectorAll('.uk-g.secili').forEach(g=>{g.classList.remove('secili');g.querySelector('.hizli').setAttribute('aria-expanded',false)})}
@@ -1037,15 +1702,22 @@ function dongeOk(){document.querySelectorAll('.donge').forEach(d=>{const k=d.que
 function dongePr(sc){const b=sc.parentElement.querySelector('.dg-pr span');if(!b)return;const p=(sc.scrollWidth+parseFloat(getComputedStyle(sc).columnGap||0))/3;b.style.left=((((sc.scrollLeft%p)+p)%p)/p*72)+'%'}
 function dongeKur(){document.querySelectorAll('.donge-i').forEach(sc=>{const w=(sc.scrollWidth+parseFloat(getComputedStyle(sc).columnGap||0))/3;sc.style.scrollBehavior='auto';sc.scrollLeft=w;sc.style.scrollBehavior='';dongePr(sc)});dongeOk()}
 addEventListener('resize',dongeOk);
+matchMedia('(max-width:1080px)').addEventListener('change',dongeKur);
+/* ürün sırasının altındaki çubuk: kaydırmayı gösterir, sürükleyince sırayı kaydırır */
+function siraPr(sc){const p=sc.nextElementSibling;if(!p||!p.matches('.sira-pr'))return;p.hidden=sc.scrollWidth-sc.clientWidth<4;const s=p.firstElementChild;s.style.width=sc.clientWidth/sc.scrollWidth*100+'%';s.style.left=Math.max(0,sc.scrollLeft)/sc.scrollWidth*100+'%'}
+function siraKur(){document.querySelectorAll('.sira').forEach(siraPr)}
+addEventListener('resize',siraKur);
+document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('sira'))siraPr(e.target)},true);
+document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('.sira-pr');if(!p)return;
+  const sc=p.previousElementSibling,git=x=>{const r=p.getBoundingClientRect();sc.scrollLeft=(x.clientX-r.left)/r.width*sc.scrollWidth-sc.clientWidth/2};
+  const birak=()=>{p.removeEventListener('pointermove',git);sc.style.scrollSnapType=''};
+  p.setPointerCapture(e.pointerId);sc.style.scrollSnapType='none';git(e);p.addEventListener('pointermove',git);
+  p.addEventListener('pointerup',birak,{once:true});p.addEventListener('pointercancel',birak,{once:true})});
 function dongeOrtala(sc){const w=(sc.scrollWidth+parseFloat(getComputedStyle(sc).columnGap||0))/3;if(sc.scrollLeft<w*.5||sc.scrollLeft>w*1.5){sc.style.scrollBehavior='auto';sc.scrollLeft+=sc.scrollLeft<w?w:-w;sc.style.scrollBehavior=''}}
 let dongeZ;
 document.addEventListener('click',e=>{const dg=e.target.closest('.dg-ok');if(dg){const sc=dg.parentElement.querySelector('.donge-i'),k=sc.firstElementChild,adim=k.getBoundingClientRect().width+parseFloat(getComputedStyle(sc).columnGap||20);sc.scrollBy({left:dg.classList.contains('sol')?-adim:adim});return}});
 document.addEventListener('scroll',e=>{const sc=e.target;if(sc.classList&&sc.classList.contains('donge-i')){dongePr(sc);clearTimeout(dongeZ);dongeZ=setTimeout(()=>dongeOrtala(sc),140)}},true);
 document.addEventListener('click',e=>{if(!e.target.closest('.uk-g'))hizliKapat();if(!e.target.closest('.ara-kutu')||e.target.closest('.ust-sonuc a'))document.getElementById('ustSonuc').classList.remove('acik')});
-/* kategori sıralaması: "önerilen"e dönünce ilk sıra geri gelir */
-function yonlendirKat(){const iz=document.getElementById('katIzgara'),k=iz.dataset.kat,s=document.getElementById('sirala').value;
-  const l=U.filter(u=>k==='hediye'?u.kul.includes('hediye'):k==='corbalik'?u.kul.includes('corba'):u.kat===k);
-  if(s)l.sort((a,b)=>s==='artan'?a.sec[0][1]-b.sec[0][1]:b.sec[0][1]-a.sec[0][1]);iz.innerHTML=l.map(kart).join('')}
 /* açılış slider */
 const slaytEl=()=>document.getElementById('slaytlar');
 function aktifSlayt(){const e=slaytEl();return Math.round(e.scrollLeft/e.clientWidth)}
@@ -1057,10 +1729,19 @@ function ustBul(q){q=q.trim().toLocaleLowerCase('tr');return q?U.filter(u=>u.ad.
 function ustCiz(){const q=ustAra.value.trim(),bag=!q&&matchMedia('(max-width:1080px)').matches;ustSonuc.classList.toggle('bag',bag);if(bag){ustSonuc.innerHTML=HIZLI_BAG.map(([a,h])=>`<a href="${h}">${a}</a>`).join('');ustSonuc.classList.add('acik');return}const l=ustBul(q);ustSonuc.innerHTML=l.length?l.map(u=>`<a href="#/urun/${u.id}">${mini(u)}<span>${u.ad}</span><span>${TL(u.sec[0][1])}</span></a>`).join(''):'<p>Sonuç bulunamadı. Başka bir ürün adı deneyin.</p>';ustSonuc.classList.toggle('acik',!!q)}
 ustAra.addEventListener('input',ustCiz);ustAra.addEventListener('focus',ustCiz);
 document.getElementById('ustAraForm').addEventListener('submit',e=>{e.preventDefault();const l=ustBul(ustAra.value);if(l.length)location.hash='#/urun/'+l[0].id});
+/* açılış efekti: bölümler ekrana girince yumuşakça belirir; hareket azaltma açıksa uygulanmaz */
+let acilisIo, sonRota;
 function gozle(){
-  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('goster');io.unobserve(x.target)}}),{threshold:.12});
-  document.querySelectorAll('.gorunur').forEach(x=>io.observe(x));
+  const [,a='',b='']=location.hash.replace(/^#/,'').split('/');
+  const rota=a==='hesap'?a:a+'/'+b;
+  if(rota===sonRota) return;
+  const ilk=sonRota===undefined; sonRota=rota;
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  acilisIo=acilisIo||new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;acilisIo.unobserve(e);e.classList.add('goster');setTimeout(()=>e.classList.remove('acilir','goster','sade'),900)}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll(ilk?'#sayfa > *, footer > .kap':'#sayfa > *').forEach(e=>{if(e.id==='faydalar'||e.id==='icinde'||e.matches('#icinde + *'))return;e.classList.add('acilir');if(e.querySelector('.mobil-al'))e.classList.add('sade');acilisIo.observe(e)});
 }
+/* iOS'ta :active durumunun görünmesi için */
+document.addEventListener('touchstart',()=>{},{passive:true});
 cizSepet(); yonlendir();
 </script>
 <script>
