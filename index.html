@@ -40,6 +40,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn-cizgi:hover{background:var(--karo)}
 .btn-gunes{background:var(--gunes);color:var(--ink)}
 .bolum{padding:clamp(56px,9vw,120px) 0}
+.bolum.hk-sunu{padding-top:clamp(28px,4.5vw,60px)}.bolum:has(+ .hk-sunu){padding-bottom:clamp(28px,4.5vw,60px)}
 .bolum-baslik{font-size:clamp(39.1px,5.98vw,73.6px);margin-bottom:16px}
 .bolum-alt{color:var(--ink2);max-width:560px;font-size:18px}
 
@@ -56,11 +57,11 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .ust > .kap{display:flex;align-items:center;gap:32px;height:92px}
 .logo{flex:none}.logo img{height:68px;width:auto}
 .ara-kutu{position:relative;flex:1;max-width:620px;margin:0 auto}
-.ara-kutu input{width:100%;height:50px;border:0;border-radius:5px;background:var(--karo);padding:0 120px 0 24px;font:inherit;font-size:15px;color:var(--ink)}
+.ara-kutu input{width:100%;height:50px;border:0;border-radius:99px;background:var(--karo);padding:0 120px 0 24px;font:inherit;font-size:15px;color:var(--ink)}
 .ara-kutu input::placeholder{color:var(--ink2)}
 .ara-kutu input:focus{outline:2px solid var(--ink)}
 .ara-kutu > button{position:absolute;right:5px;top:5px;height:40px;padding:0 24px;border-radius:99px;background:var(--gunes);color:var(--ink);font-weight:700;font-size:14px}
-.ust-sonuc{position:absolute;left:0;right:0;top:58px;background:var(--beyaz);border-radius:5px;box-shadow:0 18px 50px rgba(17,17,17,.18);padding:8px;display:none;max-height:60vh;overflow:auto}
+.ust-sonuc{position:absolute;left:0;right:0;top:58px;background:var(--beyaz);border-radius:20px;box-shadow:0 18px 50px rgba(17,17,17,.18);padding:8px;display:none;max-height:60vh;overflow:auto}
 .ust-sonuc.acik{display:block}
 .ust-sonuc a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:8px;border-radius:5px;font-size:14px;font-weight:600}
 .ust-sonuc a:hover{background:var(--karo)}
@@ -87,10 +88,15 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .ikon svg{width:23px;height:23px}
 .sepet-say{position:absolute;top:2px;right:1px;min-width:20px;height:20px;border-radius:99px;background:var(--gunes);color:var(--ink);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
 .menu-btn,.ara-btn{display:none}
-.wa{position:fixed;left:20px;bottom:20px;z-index:45;display:flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 14px;border-radius:99px;background:#25d366;color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(17,17,17,.22);transition:transform .2s,box-shadow .2s}
-.wa svg{width:32px;height:32px;flex:none}
-@media(hover:hover){.wa:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(17,17,17,.28)}}
-@media(max-width:620px){.wa{left:12px;bottom:12px;height:50px;padding:0 16px 0 10px;font-size:14px}.wa svg{width:28px;height:28px}}
+/* kapalıyken yalnız ikon; üstüne gelince ikon sağa yuvarlanır, yazı arkasından açılır */
+.wa{--cap:56px;--wa-t:.8s cubic-bezier(.33,1,.68,1);position:fixed;left:20px;bottom:20px;z-index:45;display:flex;align-items:center;height:var(--cap);border-radius:99px;background:#25d366;color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(17,17,17,.22)}
+.wa-y{display:grid;grid-template-columns:0fr;transition:grid-template-columns var(--wa-t)}
+.wa-y>span{min-width:0;overflow:hidden;white-space:nowrap}
+.wa-y>span>span{display:block;padding-left:24px}
+.wa svg{width:32px;height:32px;flex:none;margin:0 calc((var(--cap) - 32px)/2);transition:transform var(--wa-t)}
+.wa:focus-visible .wa-y{grid-template-columns:1fr}.wa:focus-visible svg{transform:rotate(360deg)}
+@media(hover:hover){.wa:hover .wa-y{grid-template-columns:1fr}.wa:hover svg{transform:rotate(360deg)}.wa:hover{box-shadow:0 12px 28px rgba(17,17,17,.28)}}
+@media(max-width:620px){.wa{--cap:52px;left:12px;bottom:12px;font-size:14px}}
 :focus-visible{outline:3px solid var(--kobalt);outline-offset:2px}
 @media(max-width:1080px){.kat-bar,.ust-bilgi{display:none}.menu-btn{display:grid}.ust > .kap{gap:12px;height:76px}.logo img{height:56px}}
 @media(max-width:1080px){.ust > .kap{flex-wrap:wrap;height:auto;row-gap:0;padding-bottom:12px}.ust > .kap > :not(.ara-kutu){align-self:center}.ust .menu-btn,.ust .logo,.ust .firsat,.ust .ikonlar{margin-block:20px 10px}.ara-kutu{order:9;flex:0 0 100%;max-width:none;margin:0}.ara-kutu input{height:46px;font-size:16px}.ara-kutu > button{height:36px}.ust-sonuc{top:52px}.firsat{margin-left:auto}
@@ -99,17 +105,20 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 @media(max-width:420px){.ust > .kap{gap:4px}.logo img{height:46px}.ikon{width:40px;height:40px}.ikonlar{gap:0}}
 
 /* çekmece menü + sepet */
-.perde{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.perde{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;pointer-events:none;touch-action:none;transition:opacity .25s}
 .perde.acik{opacity:1;pointer-events:auto}
 .cekmece{position:fixed;top:0;bottom:0;z-index:70;background:var(--beyaz);width:min(420px,92vw);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;display:flex;flex-direction:column}
 .cekmece.sag{right:0;transform:translateX(100%)}
 .cekmece.sol{left:0;transform:translateX(-100%)}
 .cekmece.acik{transform:none;visibility:visible;transition-delay:0s}
-.cek-bas{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #eee}
+.cek-bas{flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #eee}
 .cek-bas h3{font-size:24px;font-weight:700}
+.mob-nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
 .mob-nav a{display:block;padding:16px 20px;font-family:var(--display);font-weight:700;font-size:26px;border-bottom:1px solid #f0f0f0}
 .mob-nav small{display:block;padding:20px;color:var(--ink2);font-size:14px}
-#sepet{width:min(440px,100%)}
+#sepet{--yan:30px;width:min(440px,calc(100% - var(--yan)*2));right:var(--yan);top:30px;bottom:max(30px,env(safe-area-inset-bottom));border-radius:20px;overflow:hidden}
+#sepet:not(.acik){transform:translateX(calc(100% + var(--yan)))}
+@media(max-width:620px){#sepet{--yan:0px;top:0;bottom:0;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}}
 #sepet [hidden]{display:none}
 #sepet .cek-bas{border-bottom:0;padding:14px 16px 10px}
 #sepet .cek-bas h3{display:flex;align-items:center;gap:8px;font-size:26px}
@@ -123,8 +132,8 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .bar i{display:block;height:100%;background:var(--ink);border-radius:5px;transition:width .4s}
 .sepet-liste{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 16px}
 .s-urun{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;padding:16px 0;border-bottom:1px solid #f0f0f0}
-.s-gor{width:88px;height:88px;border-radius:5px;display:grid;place-items:center;overflow:hidden;background:var(--karo)}
-.s-gor img{width:100%;height:100%;object-fit:cover}.s-gor.kesik img{object-fit:contain;padding:6px}
+.s-gor{position:relative;width:88px;height:88px;border-radius:5px;overflow:hidden;background:var(--karo)}
+.s-gor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.s-gor.kesik img{object-fit:contain;padding:6px}
 .s-orta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
 .s-ad{padding:3px 0;font-weight:700;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .s-tur{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
@@ -140,7 +149,7 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .s-sag b{font-size:15px;white-space:nowrap}
 .s-sil{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;color:var(--ink2)}
 .s-sil svg{width:20px;height:20px}
-.sepet-alt{padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #ececec}
+.sepet-alt{padding:14px 16px;border-top:1px solid #ececec}
 .sepet-alt:empty{display:none}
 .sepet-alt .satir{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px}
 .sepet-alt .satir > :last-child{margin-left:auto}
@@ -159,11 +168,14 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .bos-one{border-top:1px solid #ececec;padding:20px 0}
 .bos-one h4{font-size:16px;margin-bottom:12px}
 .bos-one > div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.bos-one a{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;line-height:1.3}
+.bos-kart{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bos-one a{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;line-height:1.3}
 .bos-one a span{aspect-ratio:1;border-radius:5px;background:var(--karo);overflow:hidden}
 .bos-one img{width:100%;height:100%;object-fit:contain;padding:8px}
 .bos-one b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bos-one small{font-weight:700;font-size:13px}
+.bos-one small{margin-top:auto;font-weight:700;font-size:13px}
+.bos-one .btn{width:100%;height:44px;padding:0}
+.bos-one .btn svg{width:20px;height:20px}
 body.kilit{overflow:hidden}
 @media(max-height:560px){#sepet{overflow-y:auto}#sepet .sepet-liste{flex:1 0 auto;overflow:visible}}
 .toast.eylemli{display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 32px);white-space:normal;border-radius:5px;padding:6px 8px 6px 18px;font-size:14px}
@@ -219,22 +231,22 @@ body.kilit{overflow:hidden}
 
 /* ürün kartı: çerçevesiz karo, altında ad ve fiyat */
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:32px 20px}
-.sira{display:grid;grid-template-columns:repeat(5,1fr);gap:24px 20px}
 .uk{min-width:0;display:flex;flex-direction:column}
 .uk-g{position:relative;aspect-ratio:328/352;border-radius:5px;background:var(--karo);overflow:hidden}
 .uk-g > a{position:absolute;inset:0;display:grid;place-items:center}
 .uk-g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s,transform .5s}
 .uk-g.kesik img{inset:9%;width:82%;height:82%;object-fit:contain}
 .uk-g .ikinci{opacity:0}
+img[src*="set-mackolik"]{object-position:50% 0} /* paketin tepesi kadrajın üstünde */
 @media(hover:hover){.uk:hover .uk-g img{transform:scale(1.04)}.uk:hover .cift .birinci{opacity:0}.uk:hover .cift .ikinci{opacity:1}}
-.hizli{position:absolute;right:12px;bottom:12px;z-index:3;width:44px;height:44px;border-radius:50%;background:var(--beyaz);display:grid;place-items:center;box-shadow:0 2px 10px rgba(17,17,17,.12);transition:background .15s,transform .2s}
-.hizli:hover{background:var(--gunes)}
+.hizli{--hz:44px;position:absolute;right:12px;bottom:12px;z-index:3;display:flex;height:var(--hz);border-radius:99px;background:var(--beyaz);box-shadow:0 2px 10px rgba(17,17,17,.12)}
+/* sepette yokken yalnız +; eklenince eksi ve sayı sola doğru açılır */
+.hizli button{flex:none;width:var(--hz);height:var(--hz);border-radius:50%;display:grid;place-items:center;transition:background .15s}
+.hizli button:hover{background:var(--gunes)}
 .hizli svg{width:18px;height:18px}
-.uk-g.secili .hizli{transform:rotate(45deg)}
-.hizli-sec{position:absolute;left:12px;right:64px;bottom:12px;z-index:3;display:none;flex-wrap:wrap;gap:6px}
-.uk-g.secili .hizli-sec{display:flex}
-.hizli-sec button{background:var(--beyaz);border-radius:99px;min-height:36px;padding:0 13px;font-size:13px;font-weight:700;box-shadow:0 2px 10px rgba(17,17,17,.12)}
-.hizli-sec button:hover{background:var(--gunes)}
+.hizli-ac{display:flex;align-items:center;width:0;overflow:hidden;visibility:hidden;transition:width .3s cubic-bezier(.33,1,.68,1),visibility .3s}
+.hizli.dolu .hizli-ac{width:calc(var(--hz) + 26px);visibility:visible}
+.hizli-ac span{flex:none;width:26px;text-align:center;font-weight:700;font-size:15px}
 .uk-ad{display:block;font-weight:700;font-size:15px;line-height:1.35;margin:8px 2px 0;padding:4px 0 6px;min-height:28px}
 .uk-ad:hover{text-decoration:underline}
 .uk-alt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px;font-size:15px}
@@ -242,8 +254,7 @@ body.kilit{overflow:hidden}
 .uk-alt span{color:var(--ink2);font-size:13px;text-align:right}
 .paket-yer{text-align:center;padding:16px;color:var(--ink2);font-size:13px}
 .paket-yer b{display:block;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;color:var(--ink);margin-bottom:6px}
-@media(max-width:1080px){.sira{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(200px,30%);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scroll-padding:var(--pad)}.sira::-webkit-scrollbar{display:none}.sira > *{scroll-snap-align:start}}
-@media(max-width:620px){.izgara{grid-template-columns:1fr 1fr;gap:24px 12px}.sira{grid-auto-columns:46%;gap:12px}.uk-g{border-radius:5px}.uk-ad{font-size:14px}.hizli{right:8px;bottom:8px}.hizli-sec{left:8px;right:58px;bottom:8px}.hizli-sec button{padding:0 10px;font-size:12px}}
+@media(max-width:620px){.izgara{grid-template-columns:1fr 1fr;gap:24px 12px}.uk-g{border-radius:5px}.uk-ad{font-size:14px}.hizli{right:8px;bottom:8px}}
 
 /* vitrin: solda büyük görsel, sağda 2x2 ürün */
 .vitrin{display:flex;align-items:flex-start;gap:24px}
@@ -264,7 +275,7 @@ body.kilit{overflow:hidden}
 .donge.v2 .donge-i{gap:24px}
 .donge.v2 .donge-i > .uk{flex-basis:calc(50% - 1px)}
 .donge.v2 .uk-g{aspect-ratio:1}
-.donge.v2 .hizli{width:40px;height:40px}
+.donge.v2 .hizli{--hz:40px}
 .donge.v2 .dg-ok{top:var(--dg-y);width:44px;height:44px;left:auto;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 .donge.v2 .dg-ok.sol{left:12px}.donge.v2 .dg-ok.sag{right:12px}
 .dg-pr{display:none;position:relative;width:100%;max-width:220px;height:3px;margin:20px auto 0;border-radius:99px;background:#e6e6e6;overflow:hidden}
@@ -273,26 +284,37 @@ body.kilit{overflow:hidden}
 .dg-ok.sol svg{transform:scaleX(-1)}
 @media(max-width:1080px){.donge-i > .uk{flex-basis:calc((100% - 40px)/3)}}
 @media(max-width:620px){.donge-i{gap:12px}.donge-i > .uk,.donge.v2 .donge-i > .uk{flex-basis:calc((100% - 12px)/2)}.dg-ok{width:40px;height:40px}.dg-ok.sol{left:6px}.dg-ok.sag{right:6px}}
-.dg-pr.sira-pr{overflow:visible;margin-top:24px;cursor:pointer;touch-action:pan-y}
-.sira-pr::after{content:"";position:absolute;inset:-18px 0}
-@media(max-width:1080px){.dg-pr.sira-pr:not([hidden]){display:block}}
+.donge .dg-pr{overflow:visible;cursor:pointer;touch-action:pan-y}
+.donge .dg-pr::after{content:"";position:absolute;inset:-18px 0}
 @media(max-width:1023px){.donge.v2 .dg-ok{display:none}.donge.v2 .dg-pr{display:block}}
-@media(max-width:767px){.vitrin{flex-direction:column;align-items:stretch;gap:20px}.vitrin-b{flex:none;max-width:none;width:100%}.vitrin .donge{flex:none;width:100%}.donge.v2 .donge-i{gap:16px}.donge.v2 .donge-i > .uk{flex-basis:calc((100% - 16px)/2)}.donge.v2 .hizli{width:34px;height:34px;right:8px;bottom:8px}.donge.v2 .uk-ad{font-size:14px}.donge.v2 .uk-g{border-radius:5px}}
+@media(max-width:767px){.vitrin{flex-direction:column;align-items:stretch;gap:20px}.vitrin-b{flex:none;max-width:none;width:100%}.vitrin .donge{flex:none;width:100%}.donge.v2 .donge-i{gap:16px}.donge.v2 .donge-i > .uk{flex-basis:calc((100% - 16px)/2)}.donge.v2 .hizli{right:8px;bottom:8px}.donge.v2 .uk-ad{font-size:14px}.donge.v2 .uk-g{border-radius:5px}}
 
 /* çorba tarifi */
-.tarifli{display:grid;grid-template-columns:calc(60% - 8px) 1fr;gap:20px}
-/* altı ürün geniş ekrana sığar, sabit durur; dar ekranda sonsuz döner */
-@media(min-width:1081px){.donge.alti .donge-i{gap:16px}.donge.alti .donge-i > .uk{flex:1 1 0;min-width:0}.donge.alti .uk:nth-child(n+7),.donge.alti .dg-ok,.donge.alti .dg-pr{display:none}}
-@media(min-width:621px) and (max-width:1080px){.donge.alti .donge-i > .uk{flex-basis:calc((100% - 48px)/3)}}
-.tarifli .sira{grid-template-columns:repeat(3,1fr)}
-.tarif{background:var(--ink);color:var(--beyaz);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:.8fr 1fr}
-.tarif img{width:100%;height:100%;object-fit:cover}
-.tarif > div{padding:26px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.tarif h3{font-family:var(--display);font-weight:700;font-size:29.9px;line-height:1.08;color:var(--gunes)}
-.tarif ol{margin:16px 0 20px;padding-left:20px;font-size:15px;line-height:1.45;display:grid;gap:6px}
-.tarif .btn{height:44px;padding:0 20px;font-size:14px}
-@media(max-width:1080px){.tarifli{display:block}.tarifli .sira{grid-template-columns:none}.tarif{margin-top:24px}}
-@media(max-width:620px){.tarif{grid-template-columns:1fr;grid-template-rows:170px 1fr}.tarif > div{padding:18px}.tarif h3{font-size:25.3px}.tarif ol{margin:10px 0 14px;font-size:14px}}
+.corba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+/* geniş ekranda dört ürün, sonsuz döner; alttaki çubuk sürüklenir */
+@media(min-width:1081px){.donge.dort .donge-i > .uk{flex-basis:calc((100% - 72px)/4)}.donge.dort .dg-pr{display:block}}
+@media(min-width:621px) and (max-width:1080px){.donge.dort .donge-i > .uk{flex-basis:calc((100% - 48px)/3)}}
+/* tarif adımları: üstte fotoğraf, altta adım düğmeleri; seçili adım açılır */
+.tarif{--n:48px;align-self:start;border-radius:5px;overflow:hidden;container-type:inline-size}
+.tarif-foto{position:relative;aspect-ratio:500/344;cursor:pointer}
+.tarif-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.tarif-foto img.aktif{opacity:1}
+/* düğmeler fotoğrafın üstüne 5px biner, yuvarlak köşelerden fotoğraf görünür */
+.tarif-adim{position:relative;display:flex;margin-top:-5px;background:linear-gradient(#febc3e,#febc3e) 0 5px/100% 100% no-repeat}
+.tarif-adim button{position:relative;flex:0 0 var(--n);height:59px;overflow:hidden;border-radius:5px 5px 0 0;background:#febc3e;color:#fff;text-align:left;transition:flex-grow .35s cubic-bezier(.33,1,.68,1),background .25s}
+.tarif-adim [aria-selected=false] + [aria-selected=false]{box-shadow:inset 1px 0 rgba(17,17,17,.1)}
+.tarif-adim button[aria-selected=true]{flex-grow:1;background:var(--yaprak)}
+.tarif-adim i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:17px;font-weight:600;transition:opacity .15s}
+.tarif-adim span{position:absolute;inset:0 auto 0 0;width:calc(100cqw - 3*var(--n));padding:0 10px 0 14px;display:flex;align-items:center;font-size:16px;font-weight:500;line-height:1.2;opacity:0;transition:opacity .15s}
+.tarif-adim [aria-selected=true] i{opacity:0}.tarif-adim [aria-selected=true] span{opacity:1;transition:opacity .25s .12s}
+.tarif-adim button:focus-visible{outline-offset:-4px;outline-color:#fff}
+@media(hover:hover){.tarif-adim [aria-selected=false]:hover{background:#f5ab1f}}
+@media(max-width:620px){.tarif{--n:44px}.tarif-adim span{font-size:15px;padding-left:12px}}
+@container (max-width:430px){.tarif-adim button{height:69px}.tarif-adim span{font-size:14px}}
+@container (max-width:350px){.tarif-adim span{font-size:13px;padding:0 6px 0 10px}}
+@media(min-width:1081px){.tarif{align-self:stretch;display:flex;flex-direction:column}.tarif-foto{flex:1;aspect-ratio:auto}}
+@media(max-width:1080px){.corba-grid{grid-template-columns:1fr 1fr;gap:24px 20px}.tarif{grid-column:1/-1}}
+@media(max-width:620px){.corba-grid{gap:24px 12px}}
 
 /* ana sayfa bantları: ölçüler 1440'lık artboard'lardan, --u = 1 artboard pikseli */
 .ab{--u:min(1px,calc(100vw/1440));margin:clamp(20px,2.6vw,36px) 0}
@@ -337,9 +359,8 @@ body.kilit{overflow:hidden}
 .fy-kelime{display:block;white-space:nowrap}
 .fy-harf{display:inline-block;overflow:hidden;overflow:clip;padding:.16em 0 .14em;margin:-.16em 0 -.14em}
 .fy-harf > span{display:inline-block}
-.fy-rozet{display:inline-block;margin:14px 0 22px;padding:10px 18px;border-radius:5px;background:var(--toprak);color:var(--gunes);font-weight:600;font-size:16px;line-height:1.2;transform:rotate(-3deg)}
 .fy-sol p,.fy-ic p{text-wrap:pretty}
-.fy-sol p{max-width:360px;font-size:18px;line-height:1.4}
+.fy-sol p{margin-top:18px;max-width:360px;font-size:18px;line-height:1.4}
 .fy-sol .ab-btn{height:48px;margin-top:22px;padding:0 24px;font-size:17px;background:var(--beyaz);border:2px solid var(--ink)} /* zemin sarı olduğu için ikincil */
 .fy-sol .ab-btn:hover{background:var(--karo)}
 .fy-kartlar{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
@@ -356,8 +377,6 @@ body.kilit{overflow:hidden}
 .canli .fy-kart{position:absolute;inset:0 auto auto 0;pointer-events:auto;will-change:transform}
 .canli .fy-harf > span{transform:translateY(125%)}
 .canli.girdi .fy-harf > span{transform:none;transition:transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n)*28ms)}
-.canli .fy-rozet{transform:rotate(-14deg) scale(0)}
-.canli.girdi .fy-rozet{transform:rotate(-3deg);transition:transform .55s cubic-bezier(.3,1.7,.5,1) .55s}
 .canli .fy-sol p,.canli .fy-sol .ab-btn{opacity:0}
 .canli.girdi .fy-sol p,.canli.girdi .fy-sol .ab-btn{opacity:1;transition:opacity .6s .5s,background .15s}
 .canli .fy-bas img{transform:rotate(-16deg) scale(.86);transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
@@ -389,7 +408,7 @@ body.kilit{overflow:hidden}
   .canli .fy-bas img{transition:transform .5s cubic-bezier(.3,1.8,.5,1),opacity .2s}
   .canli .onde .fy-bas img{opacity:0}
   /* kartlar altta sekme olarak dizilirken WhatsApp düğmesi başlıkları örtmesin */
-  .wa{transition:transform .2s,box-shadow .2s,opacity .2s,visibility .2s}
+  .wa{transition:box-shadow .2s,opacity .2s,visibility .2s}
   body.fayda-acik .wa,body.icinde-acik .wa{opacity:0;visibility:hidden}
 }
 
@@ -496,11 +515,11 @@ footer h2{color:var(--gunes);font-family:var(--display);font-weight:700;font-siz
 footer ul{list-style:none;display:flex;flex-direction:column;gap:2px;font-size:14px}
 footer ul a{display:inline-block;padding:5px 0;min-height:28px}
 footer a:hover{color:var(--gunes)}
-.f-alt{border-top:1px solid #333;margin-top:48px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#9c9384}
+.f-alt{border-top:1px solid #333;margin-top:20px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#9c9384}
 @media(max-width:860px){.f-ust{grid-template-columns:1fr 1fr}.f-ust > div:first-child{grid-column:1/-1}}
-.butem{display:flex;justify-content:center;margin-top:36px}
+.butem{display:flex;justify-content:flex-end;margin-top:28px}
 .butem img{width:170px;height:auto}
-@media(max-width:760px){.butem{margin-bottom:64px}}
+@media(max-width:760px){.f-alt{padding-bottom:64px}}
 
 /* hikâyemiz */
 .hk-soz{text-align:center;padding:clamp(24px,4vw,48px) 0 clamp(48px,7vw,96px)}
@@ -527,7 +546,7 @@ footer a:hover{color:var(--gunes)}
 .rh-bolum p{font-size:17px;max-width:640px}
 .rh-bolum p + p{margin-top:14px}
 .rh-ikili{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
-.rh-ikili > img{width:100%;max-width:400px;height:auto;aspect-ratio:900/1030;object-fit:contain;justify-self:center}
+.rh-ikili > img{width:100%;max-width:400px;height:auto;aspect-ratio:1000/1210;object-fit:contain;justify-self:center}
 #rh-nedir{padding:clamp(24px,4vw,56px) 0}
 .rh-yol h3,.rh-kutu h3{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.1;margin-bottom:8px}
 .rh-yol p{font-size:15px;color:var(--ink2)}
@@ -553,13 +572,13 @@ footer a:hover{color:var(--gunes)}
 
 /* içinde ne var: eğri kayan şerit, yanlarda kâseler, alttan üst üste gelen kartlar
    .canli yokken (hareket azaltma, yatay telefon) kartlar düz liste olarak durur */
-.icinde{--ust-h:0px;--ic-h:calc(100svh - var(--ust-h));--serit:36vw;position:relative;margin-bottom:0;background:#0098bd;color:#fff}
+.icinde{--ust-h:0px;--ic-h:calc(100svh - var(--ust-h));--serit:36vw;position:relative;margin-bottom:0;background:var(--beyaz);color:var(--ink)}
 .ic-sabit{position:relative;overflow:hidden;overflow:clip}
 .ic-serit{position:relative;height:var(--serit)}
 .ic-serit > svg{position:absolute;left:0;top:3vw;width:100%;height:auto;overflow:visible}
 .ic-serit path.bant{fill:none;stroke:var(--gunes);stroke-width:160}
 .ic-serit text{font-family:var(--display);font-weight:800;font-size:128px;fill:var(--biber)}
-.ic-kase{position:absolute;z-index:2;width:22vw;height:auto;max-width:none;filter:drop-shadow(0 10px 14px rgba(0,40,60,.28))}
+.ic-kase{position:absolute;z-index:2;width:22vw;height:auto;max-width:none;filter:drop-shadow(0 10px 14px rgba(17,17,17,.24))}
 .ic-kase.sol{left:-5vw;top:1vw;transform:rotate(14deg)}
 .ic-kase.sag{right:-5vw;bottom:-5vw;width:20vw;transform:rotate(-14deg)}
 .ic-sahne{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px var(--pad) 48px}
@@ -665,8 +684,15 @@ footer a:hover{color:var(--gunes)}
 .pdp .kisa{font-size:19px;color:var(--ink2)}
 .pdp-fiyat{font-size:34px;font-weight:700;margin:20px 0 4px}
 .pdp-fiyat small{font-size:14px;font-weight:500;color:var(--ink2);margin-left:8px}
+.pdp-fiyat.indirimli{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}.pdp-fiyat.indirimli small{margin-left:0}
+.pdp-fiyat.indirimli > s{font-size:22px;font-weight:500;color:var(--ink2);text-decoration-thickness:2px}.pdp-fiyat.indirimli > [data-fiyat]{color:var(--indirim)}
 .etk{font-weight:700;font-size:14px;margin:22px 0 10px}
 .pdp .secenek button{font-size:14px;padding:11px 18px}
+.set-ici{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.set-ici li > *{display:flex;align-items:center;gap:12px;min-height:60px;padding:4px 0}
+.set-ici .mini{flex:none}.set-ici b{display:block;font-size:14px;line-height:1.3}.set-ici small{color:var(--ink2);font-size:13px}
+.set-ici a:hover b{text-decoration:underline}
+@media(max-width:480px){.set-ici{grid-template-columns:1fr}}
 .al{display:flex;gap:12px;margin-top:26px}
 .al .adet{margin:0;height:56px;border-width:2px;border-color:var(--ink)}
 .al .adet button{width:44px;height:52px}
@@ -690,8 +716,8 @@ footer a:hover{color:var(--gunes)}
 @media(max-width:860px){
   .pdp{grid-template-columns:1fr;gap:24px;padding-top:16px}
   .galeri-ana{position:relative;top:0}
-  .al .btn{display:none}
-  .mobil-al{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--beyaz);box-shadow:0 -4px 20px rgba(17,17,17,.1);padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center}
+  .mobil-al{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--beyaz);box-shadow:0 -4px 20px rgba(17,17,17,.1);padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center;transition:transform .25s ease-out,visibility .25s}
+  .mobil-al.gizli{visibility:hidden;transform:translateY(110%)}
   .mobil-al .fiyat{flex:none}
   .mobil-al .btn{flex:1;height:50px}
   body.pdp-acik footer{padding-bottom:160px}
@@ -870,7 +896,7 @@ main:focus{outline:none}
       <input id="ustAra" type="search" placeholder="Tarhana, pekmez, ceviz ara" aria-label="Ürün ara" autocomplete="off">
       <button>Ara</button><div class="ust-sonuc" id="ustSonuc"></div>
     </form>
-    <a class="firsat" href="#/urun/biberli"><img src="assets/urun/on-biberli.png" alt=""><span><small>Günün Fırsatı</small><span><b>Biberli</b> 000,00₺</span></span></a>
+    <a class="firsat" href="#/urun/biberli"><img src="assets/urun/on-biberli.png" alt=""><span><small>Günün Fırsatı</small><span><b>Biberli</b> <span id="firsatFiyat"></span></span></span></a>
     <div class="ikonlar">
       <button class="ikon ara-btn" data-ac="arama" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <a class="ikon hesap-btn" href="#/hesap" aria-label="Hesabım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
@@ -893,13 +919,13 @@ main:focus{outline:none}
       </div>
       <div><h2>Ürünler</h2><ul><li><a href="#/kategori/tarhana">Maraş Tarhanası</a></li><li><a href="#/kategori/yoresel">Maraş Yöreselleri</a></li><li><a href="#/kategori/kuruyemis">Taptaze Kuruyemişler</a></li><li><a href="#/kategori/hediye">Setler ve Hediyelikler</a></li></ul></div>
       <div><h2>Yardım</h2><ul><li><a href="#/blog">Blog</a></li><li><a href="#/hesap/siparisler">Sipariş takibi</a></li><li><a href="#/sozlesme">Teslimat koşulları</a></li><li><a href="#/sozlesme">Garanti ve iade</a></li><li><a href="#/sozlesme">Gizlilik ve güvenlik</a></li><li><a href="#/sozlesme">Satış sözleşmesi</a></li></ul></div>
-      <div><h2>Bize ulaşın</h2><ul><li>+90 344 212 10 59</li><li>WhatsApp +90 542 170 46 00</li><li>lezzet@filikler.com</li><li><b>Filikler Shop</b><br>Yenişehir Mh. Cahit Zarifoğlu Cd. No 15/46, Dulkadiroğlu</li><li><a href="https://www.instagram.com/filiklertarhanasi" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><h2>Bize ulaşın</h2><ul><li>+90 344 212 10 59</li><li>WhatsApp +90 542 170 46 00</li><li>lezzet@filikler.com</li><li><b>Filikler</b><br>Yenişehir Mh. Cahit Zarifoğlu Cd. No 15/46, Dulkadiroğlu</li><li><a href="https://www.instagram.com/filiklertarhanasi" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     </div>
-    <div class="f-alt"><span>© 2026 Filikler Maraş Tarhanası</span><span>Güvenli ödeme · 256 bit SSL · Visa · Mastercard · Troy</span></div>
     <div class="butem"><img src="assets/butem-beyaz.png?v=2" alt="Bütem Creative" width="1002" height="215" loading="lazy"></div>
+    <div class="f-alt"><span>© 2026 Filikler Maraş Tarhanası</span><span>Güvenli ödeme · 256 bit SSL · Visa · Mastercard · Troy</span></div>
   </div>
 </footer>
-<a class="wa" href="https://wa.me/905421704600" target="_blank" rel="noopener" aria-label="WhatsApp'tan siparişinizi birlikte hazırlayalım"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.55 1.74 6.53L3 29l6.6-1.73a13 13 0 0 0 6.44 1.64c7.2 0 13.04-5.83 13.04-13.02S23.24 3 16.04 3Zm0 23.7c-1.95 0-3.86-.52-5.53-1.5l-.4-.23-3.92 1.03 1.05-3.82-.26-.4a10.6 10.6 0 0 1-1.63-5.76c0-5.88 4.8-10.66 10.69-10.66 5.9 0 10.7 4.78 10.7 10.66 0 5.88-4.8 10.68-10.7 10.68Zm5.86-8c-.32-.16-1.9-.94-2.2-1.04-.3-.1-.5-.16-.72.16-.22.32-.84 1.04-1.03 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.58-1.6-.96-.85-1.6-1.9-1.8-2.22-.18-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.22-.32.32-.54.1-.22.05-.4-.03-.57-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.12 1.32 3.33.16.22 2.27 3.46 5.5 4.85.77.33 1.37.53 1.84.68.77.24 1.48.2 2.04.12.62-.1 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37Z"/></svg><span>Siparişinizi birlikte hazırlayalım</span></a>
+<a class="wa" href="https://wa.me/905421704600" target="_blank" rel="noopener" aria-label="WhatsApp'tan siparişinizi birlikte hazırlayalım"><span class="wa-y"><span><span>Siparişinizi birlikte hazırlayalım</span></span></span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.55 1.74 6.53L3 29l6.6-1.73a13 13 0 0 0 6.44 1.64c7.2 0 13.04-5.83 13.04-13.02S23.24 3 16.04 3Zm0 23.7c-1.95 0-3.86-.52-5.53-1.5l-.4-.23-3.92 1.03 1.05-3.82-.26-.4a10.6 10.6 0 0 1-1.63-5.76c0-5.88 4.8-10.66 10.69-10.66 5.9 0 10.7 4.78 10.7 10.66 0 5.88-4.8 10.68-10.7 10.68Zm5.86-8c-.32-.16-1.9-.94-2.2-1.04-.3-.1-.5-.16-.72.16-.22.32-.84 1.04-1.03 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.58-1.6-.96-.85-1.6-1.9-1.8-2.22-.18-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.22-.32.32-.54.1-.22.05-.4-.03-.57-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.12 1.32 3.33.16.22 2.27 3.46 5.5 4.85.77.33 1.37.53 1.84.68.77.24 1.48.2 2.04.12.62-.1 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37Z"/></svg></a>
 
 <!-- çekmeceler -->
 <div class="perde" id="perde"></div>
@@ -939,9 +965,9 @@ main:focus{outline:none}
 <div class="toast" id="toast"></div>
 <div class="sr-only" id="srCanli" role="status" aria-live="polite" aria-atomic="true"></div>
 
-<dialog class="pop" id="pop" aria-label="İlk Yemeğim Seti">
+<dialog class="pop" id="pop" aria-label="Bebek Seti">
   <button class="pop-kapat" data-pop-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-  <a class="pop-kart" href="#/kategori/corbalik" data-pop-kapat>
+  <a class="pop-kart" href="#/urun/bebek-seti" data-pop-kapat>
     <img src="assets/anasayfa/popup-ilk-yemegim.webp" srcset="assets/anasayfa/popup-ilk-yemegim-mobil.webp 800w, assets/anasayfa/popup-ilk-yemegim.webp 1500w" sizes="(max-width:532px) calc(100vw - 32px), 500px" width="1500" height="2083" decoding="async" alt="İlk Yemeğim Seti, 2 adet Filikler Çorbalık Tarhana ve 2 adet Filikler Sıkma Tarhana, 500 ₺ yerine 300 ₺">
   </a>
 </dialog>
@@ -954,17 +980,30 @@ const U = [
   {id:'mangalda',kat:'tarhana',ad:'Mangalda Kızarmış Maraş Tarhanası',kisa:'Közde kızarır, paketten hazır çıkar',c:'#5b3524',img:['on-mangalda'],kul:['citir'],tip:'Doypack',sec:[['200 gr',400],['470 gr',820]]},
   {id:'biberli',kat:'tarhana',ad:'Biberli Maraş Tarhanası',kisa:'Maraş biberiyle, kendi karakterinde',c:'#e0262a',img:['on-biberli'],kul:['citir'],tip:'Doypack',sec:[['470 gr',400],['900 gr',760]]},
   {id:'bol-yogurtlu',kat:'tarhana',ad:'Bol Yoğurtlu Maraş Tarhanası',kisa:'Bol yoğurtla, sabırla hazırlanır',c:'#1f3fe0',img:['kutu-bol-yogurtlu'],kul:['citir','hediye'],rozet:'Hediyelik kutu',tip:'Kutu',sec:[['500 gr',500]]},
-  {id:'bademli',kat:'tarhana',ad:'Bademli Maraş Tarhanası',kisa:'Tarhananın içinde badem taneleri',c:'#ffcc01',img:['kutu-bademli.webp'],kul:['citir','hediye'],rozet:'Hediyelik kutu',tip:'Kutu',sec:[['500 gr',500]]}, // GEÇİCİ: fiyat ve gramaj Bol Yoğurtlu'dan alındı, teslimden önce doğrulanacak
+  {id:'bademli',kat:'tarhana',ad:'Bademli Maraş Tarhanası',kisa:'Tarhananın içinde badem taneleri',c:'#ffcc01',img:['kutu-bademli.webp'],kul:['citir','hediye'],rozet:'Hediyelik kutu',tip:'Kutu',sec:[['500 gr',350]]}, // satış 500, indirimli 350
   {id:'corbalik',kat:'tarhana',ad:'Bol Yoğurtlu Çorbalık Maraş Tarhanası',kisa:'Çorbası için; kaynar suda kolayca açılır',c:'#f3e3b5',img:[],kul:['corba'],tip:'Paket',sec:[['2 × 500 gr',400]]},
-  {id:'sikma',kat:'tarhana',ad:'Sıkma Çorbalık Maraş Tarhanası',kisa:'Kış sofrasının sıcak çorbası için',c:'#f8e7a8',img:[],kul:['corba'],tip:'Paket',sec:[['1 kg',550]]},
+  {id:'sikma',kat:'tarhana',ad:'Sıkma Çorbalık Maraş Tarhanası',kisa:'Kış sofrasının sıcak çorbası için',c:'#f8e7a8',img:[],kul:['corba'],tip:'Paket',sec:[['1 kg',315]]}, // satış 450, indirimli 315
   {id:'tanisma',kat:'tarhana',ad:'Tarhana ile Tanışma Paketi',kisa:'Tarhanayı ilk kez deneyecekler için seçki',c:'#111111',img:[],kul:['hediye'],rozet:'Set',tip:'Set',sec:[['Set',700]]},
-  ...[['Bulgur','2 kg',125],['Döğme','1 kg',55],['Domates Salçası','1 kg',525],['Biber Salçası','1 kg',560],['Pekmez','700 gr',595],['Nar Ekşisi','600 gr',1120],['Kuru Biber','1 bağ',315],['Kuru Patlıcan','1 bağ',315],['Kuru Kabak','1 bağ',420],['Sucuk','500 gr',1540],['Samsa','500 gr',1540],['Ekmek',"10'lu",280]]
+  ...[['Bulgur','2 kg',125],['Döğme','1 kg',55],['Domates Salçası','1 kg',525],['Biber Salçası','1 kg',560],['Pekmez','700 gr',595],['Nar Ekşisi','600 gr',1120],['Kuru Biber','1 bağ',315],['Kuru Patlıcan','1 bağ',315],['Kuru Kabak','1 bağ',420],['Sucuk','500 gr',1540],['Samsa','500 gr',1540],['Ekmek',"10'lu",280],['Sumak','250 gr',140]] // GEÇİCİ: Sumak fiyatı tahmini
     .map(([a,g,f],i)=>({id:'y'+i,kat:'yoresel',ad:a,kisa:'Maraş usulü, ev yapımı',c:['#f3e3b5','#fbe3a0','#f6d3b8'][i%3],img:[],kul:[],tip:'Paket',sec:[[g,f]]})),
-  ...[['Yöresel Antep Fıstığı','',1400],['Ceviz','1000 adet',4200],['Badem','Tuzlu',1120,'Tuzsuz',1200],['Fındık','Tuzlu',910,'Tuzsuz',910],['Yer Fıstığı','Tuzlu',315,'Tuzsuz',315],['Leblebi','Tuzlu',280,'Tuzsuz',280],['Ay Çekirdeği','Tuzlu',175,'Tuzsuz',175]]
-    .map(([a,g1,f1,g2,f2],i)=>({id:'k'+i,kat:'kuruyemis',ad:a,kisa:'Taze kavrulmuş',c:['#e9dcc0','#f3e3b5','#ead2b0'][i%3],img:[],kul:[],tip:'Paket',sec:g2?[[g1,f1],[g2,f2]]:[[g1||'Paket',f1]]}))
+  ...[['Yöresel Antep Fıstığı','',1400],['Ceviz','1000 adet',4200],['Badem','Tuzlu',1120,'Tuzsuz',1200],['Fındık','Tuzlu',910,'Tuzsuz',910],['Yer Fıstığı','Tuzlu',315,'Tuzsuz',315],['Leblebi','Tuzlu',280,'Tuzsuz',280],['Ay Çekirdeği','Tuzlu',175,'Tuzsuz',175],['Kuru Üzüm','500 gr',210],['Ceviz İçi','500 gr',560]] // GEÇİCİ: Kuru Üzüm ve Ceviz İçi fiyatları tahmini
+    .map(([a,g1,f1,g2,f2],i)=>({id:'k'+i,kat:'kuruyemis',ad:a,kisa:{'Kuru Üzüm':'Yarım kiloluk pakette','Ceviz İçi':'Yarım kiloluk pakette, kabuksuz'}[a]||'Taze kavrulmuş',c:['#e9dcc0','#f3e3b5','#ead2b0'][i%3],img:[],kul:[],tip:'Paket',sec:g2?[[g1,f1],[g2,f2]]:[[g1||'Paket',f1]]}))
 ];
+/* ---------- setler: [ürün, miktar, [sitedeki indirimli fiyat, liste fiyatı]]; set fiyatı toplamın %10 altı, 10 ₺'ye yuvarlanır ----------
+   GEÇİCİ: fiyatlar onay bekliyor. Kuru Üzüm, Ceviz İçi ve Sumak fiyatları tahminidir, filikler.com'da bu ürünler henüz yok.
+   Fiyatlar filikler.com'daki indirimli fiyatlardır; kuruyemiş paketi 500 gr, tarhana tek paket. */
+const SETLER = [
+  ['bebek-seti','Bebek Seti','Bebeğinizin ilk çorbaları için iki kutu çorbalık, iki paket sıkma tarhana','#cbbae2',[['Bol Yoğurtlu Çorbalık Maraş Tarhanası','2 × 500 gr',[400,400]],['Sıkma Çorbalık Maraş Tarhanası','2 × 500 gr',[315,450]]],[300,500]], // fiyat pop-up görselindeki gibi, 500 yerine 300
+  ['mackolik','Maçkolik Seti','Maç boyunca elden ele dolaşacak tuzlu ve acılı atıştırmalıklar','#e0262a',[['Biberli Maraş Tarhanası','470 gr',[200,290]],['Cips Maraş Tarhanası','225 gr',[100,145]],['Ay Çekirdeği','Tuzlu, 500 gr',[175,250]],['Yer Fıstığı','Tuzlu, 500 gr',[315,450]]]],
+  ['sinema-gecesi','Sinema Gecesi Seti','Film başlamadan açılacak çıtır tarhana, çekirdek ve kuruyemiş','#5b2a86',[['Cips Maraş Tarhanası','225 gr',[100,145]],['Mangalda Kızarmış Maraş Tarhanası','200 gr',[100,145]],['Fındık','Tuzlu, 500 gr',[910,1300]],['Ay Çekirdeği','Tuzlu, 500 gr',[175,250]],['Kuru Üzüm','500 gr',[210,300]]]],
+  ['super-seyahat','Süper Seyahat Seti','Yolda paketi açıp yiyebileceğiniz tarhana, kuruyemiş ve cevizli sucuk','#1f3fe0',[['Geleneksel Maraş Tarhanası','225 gr',[77,110]],['Cevizli Sucuk','250 gr',[770,1100],'Sucuk'],['Badem','Tuzsuz, 500 gr',[1200,1600]],['Leblebi','Tuzsuz, 500 gr',[280,400]]]],
+  ['sinava-kasanlar','Sınava Kasanlar Seti','Test çözerken masada duracak ceviz, badem, fındık ve kuru üzüm','#2e7d3a',[['Ceviz İçi','500 gr',[560,800]],['Badem','Tuzsuz, 500 gr',[1200,1600]],['Fındık','Tuzsuz, 500 gr',[910,1300]],['Kuru Üzüm','500 gr',[210,300]],['Geleneksel Maraş Tarhanası','225 gr',[77,110]],['Pekmez','700 gr',[595,850]]]],
+  ['memleket-hasreti','Memleket Hasreti Çekenler Seti','Tarhanası, salçası, sumağı ve kuru dolmalığıyla Maraş kileri','#ffcc01',[['Geleneksel Maraş Tarhanası','470 gr',[150,215]],['Bol Yoğurtlu Çorbalık Maraş Tarhanası','500 gr',[200,200]],['Biber Salçası','1 kg',[560,800]],['Domates Salçası','1 kg',[525,750]],['Sumak','250 gr',[140,200]],['Nar Ekşisi','600 gr',[1120,1600]],['Kuru Patlıcan','1 bağ',[315,450]],['Kuru Biber','1 bağ',[315,450]],['Cevizli Sucuk','500 gr',[1540,2200],'Sucuk']]]
+];
+U.push(...SETLER.map(([id,ad,kisa,c,icerik,elle])=>({id,kat:'hediye',ad,kisa,c,img:[],kul:['hediye'],rozet:'Set',tip:'Set',icerik,liste:elle?elle[1]:icerik.reduce((t,x)=>t+x[2][1],0),sec:[[icerik.length+' ürün',elle?elle[0]:Math.round(icerik.reduce((t,x)=>t+x[2][0],0)*.09)*10]]})));
 const BUL = id => U.find(u=>u.id===id);
 const KAT = {
+  tum:{ad:'Tüm Ürünler',alt:'Maraş tarhanası, yöreseller, kuruyemişler ve setler bir arada'},
   tarhana:{ad:'Maraş Tarhanası',alt:'Damlarda, güneşte ve rüzgârda kurur. Çıtır çıtır yenir, çorbası da yapılır.'},
   corbalik:{ad:'Çorbalık Tarhana',alt:'Kış sofrasının sıcak çorbası için'},
   yoresel:{ad:'Maraş Yöreselleri',alt:'Salçadan pekmeze, kurutmadan sucuğa; Maraş mutfağının kilerinden'},
@@ -973,10 +1012,10 @@ const KAT = {
 };
 const KUL = {citir:'Çıtır çıtır',corba:'Çorbalık',hediye:'Hediyelik'};
 const secim = {}; // ürün id -> seçenek indeksi
-const FOTO = {'Bulgur':'bulgur','Döğme':'dogme','Domates Salçası':'domates-salcasi','Biber Salçası':'biber-salcasi','Pekmez':'pekmez','Nar Ekşisi':'nar-eksisi','Kuru Patlıcan':'kuru-patlican','Kuru Biber':'kuru-biber','Kuru Kabak':'kuru-kabak','Ekmek':'yufka-ekmek','Badem':'badem-poset','Fındık':'findik-poset','Leblebi':'leblebi-poset','Sucuk':'sucuk','Samsa':'samsa','Yer Fıstığı':'yer-fistigi-poset',corbalik:'corbalik-kutu',sikma:'sikma',tanisma:'tanisma'};
+const FOTO = {'Bulgur':'bulgur','Döğme':'dogme','Domates Salçası':'domates-salcasi','Biber Salçası':'biber-salcasi','Pekmez':'pekmez','Nar Ekşisi':'nar-eksisi','Kuru Patlıcan':'kuru-patlican','Kuru Biber':'kuru-biber','Kuru Kabak':'kuru-kabak','Ekmek':'yufka-ekmek','Badem':'badem-poset','Fındık':'findik-poset','Leblebi':'leblebi-poset','Sucuk':'sucuk','Samsa':'samsa','Yer Fıstığı':'yer-fistigi-poset','Kuru Üzüm':'kuru-uzum-poset','Ceviz İçi':'ceviz-ici-poset','Sumak':'sumak-poset',corbalik:'corbalik-kutu',sikma:'sikma',tanisma:'tanisma','bebek-seti':'bebek-seti',mackolik:'set-mackolik','sinema-gecesi':'set-sinema-gecesi','super-seyahat':'set-super-seyahat','sinava-kasanlar':'set-sinava-kasanlar','memleket-hasreti':'set-memleket-hasreti'};
 const KESIK = {'Yöresel Antep Fıstığı':'antep-fistigi','Ceviz':'ceviz','Ay Çekirdeği':'aycekirdegi'}; // zeminsiz ürün görselleri
 U.forEach(u=>{const f=FOTO[u.id]||FOTO[u.ad],k=KESIK[u.ad];
-  u.gorseller = u.img.length ? u.img.map(g=>`assets/urun/${g.includes('.')?g:g+'.png'}`) : [].concat(f||k||[]).map(g=>`assets/foto/${g}.webp?v=2`);
+  u.gorseller = u.img.length ? u.img.map(g=>`assets/urun/${g.includes('.')?g:g+'.png'}`) : [].concat(f||k||[]).map(g=>`assets/foto/${g}.webp?v=3`);
   u.src = u.gorseller[0]||'';
   u.kesik = !!(u.img.length||k);});
 const ADLA = ad => U.find(u=>u.ad===ad);
@@ -991,6 +1030,15 @@ const ESIK = 5000;
 function kaydet(){dep('filikler-sepet',JSON.stringify(sepet));cizSepet()}
 let sonEklenen='';
 function ekle(id,s=0,a=1){const k=sepet.find(x=>x.id===id&&x.s===s);k?k.a+=a:sepet.push({id,s,a});sonEklenen=id+'|'+s;kaydet();ac('sepet')}
+const sepetAdet=(id,s)=>{const k=sepet.find(x=>x.id===id&&x.s===s);return k?k.a:0};
+const secAd=(u,s)=>u.tip==='Set'?'':u.sec[s][0]; // setlerde "4 ürün" yazmaz
+/* karttaki + ve −: sepeti açmaz, sayı kartın üstünde değişir */
+function kartAdet(id,s,f){const i=sepet.findIndex(x=>x.id===id&&x.s===s),u=BUL(id);
+  if(i<0){if(f<0)return;sepet.push({id,s,a:1});toast(`${u.ad}${secAd(u,s)?' '+secAd(u,s):''} sepete eklendi`)}
+  else if(sepet[i].a+f<1){sepet.splice(i,1);toast(`${u.ad} sepetten çıkarıldı`)}
+  else{sepet[i].a+=f;const sr=document.getElementById('srCanli');sr.textContent=`${u.ad}, ${sepet[i].a} adet`}
+  kaydet()}
+function kartSay(){document.querySelectorAll('.hizli').forEach(h=>{const n=sepetAdet(h.dataset.kid,+h.dataset.ks);h.classList.toggle('dolu',n>0);if(n)h.querySelector('span').textContent=n})}
 function cikar(i){const [x]=sepet.splice(i,1);kaydet();toast(`${BUL(x.id).ad} kaldırıldı`,'Geri al',()=>{const k=sepet.find(y=>y.id===x.id&&y.s===x.s);k?k.a+=x.a:sepet.splice(Math.min(i,sepet.length),0,x);kaydet()})}
 const IK_KARGO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8" fill="#fff"/><circle cx="17.5" cy="17.5" r="1.8" fill="#fff"/></svg>';
 const IK_SIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
@@ -998,17 +1046,17 @@ const IK_CANTA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function cizSepet(){
   const top = sepet.reduce((t,x)=>t+BUL(x.id).sec[x.s][1]*x.a,0);
   const adet = sepet.reduce((t,x)=>t+x.a,0);
-  document.getElementById('sepetSay').textContent = adet;
+  document.getElementById('sepetSay').textContent = adet; kartSay();
   const kalan = Math.max(0,ESIK-top);
   const bs = document.getElementById('sepetBaslikSay'); bs.textContent = adet; bs.hidden = !adet;
   const kb = document.getElementById('kargoBar'); kb.hidden = !sepet.length;
   kb.innerHTML = `<div class="kargo-satir">${IK_KARGO}<span>${kalan>0?`Ücretsiz kargoya <b>${TL(kalan)}</b> kaldı`:'<b>Kargonuz ücretsiz</b>'}</span><small>${ESIK.toLocaleString('tr-TR')} ₺</small></div><div class="bar"><i style="width:${Math.min(100,top/ESIK*100)}%"></i></div>`;
   document.getElementById('sepetListe').innerHTML = sepet.length ? sepet.map((x,i)=>{const u=BUL(x.id);return `
     <div class="s-urun"><a href="#/urun/${u.id}" class="s-gor${u.kesik?' kesik':''}" tabindex="-1" aria-hidden="true">${u.src?`<img src="${u.src}" alt="">`:''}</a>
-    <div class="s-orta"><a class="s-ad" href="#/urun/${u.id}">${u.ad}</a><div class="s-tur"><span>${u.sec[x.s][0]}</span>${sonEklenen===x.id+'|'+x.s?'<em>✓ Eklendi</em>':''}</div><span class="adet"><button data-sa="${i}" data-d="-1" aria-label="Azalt">−</button><span>${x.a}</span><button data-sa="${i}" data-d="1" aria-label="Artır">+</button></span></div>
+    <div class="s-orta"><a class="s-ad" href="#/urun/${u.id}">${u.ad}</a><div class="s-tur">${secAd(u,x.s)?`<span>${secAd(u,x.s)}</span>`:''}${sonEklenen===x.id+'|'+x.s?'<em>✓ Eklendi</em>':''}</div><span class="adet"><button data-sa="${i}" data-d="-1" aria-label="Azalt">−</button><span>${x.a}</span><button data-sa="${i}" data-d="1" aria-label="Artır">+</button></span></div>
     <div class="s-sag"><b>${TL(u.sec[x.s][1]*x.a)}</b><button class="s-sil" data-sil="${i}" aria-label="${u.ad} ürününü kaldır">${IK_SIL}</button></div></div>`}).join('')
     : `<div class="bos-sepet"><span class="bos-daire">${IK_CANTA}</span><p class="bos-baslik">Sepetiniz şimdilik boş</p><p>Tarhanalara göz atarak başlayabilirsiniz</p><a href="#/kategori/tarhana" class="btn btn-ink" data-kapat>Alışverişe başla →</a></div>
-    <div class="bos-one"><h4>Öne çıkanlar</h4><div>${['geleneksel','cips','mangalda'].map(id=>{const u=BUL(id);return `<a href="#/urun/${id}" data-kapat><span><img src="${u.src}" alt=""></span><b>${u.ad}</b><small>${TL(u.sec[0][1])}</small></a>`}).join('')}</div></div>`;
+    <div class="bos-one"><h4>Öne çıkanlar</h4><div>${['geleneksel','cips','mangalda'].map(id=>{const u=BUL(id);return `<div class="bos-kart"><a href="#/urun/${id}" data-kapat><span><img src="${u.src}" alt=""></span><b>${u.ad}</b><small>${TL(u.sec[0][1])}</small></a><button type="button" class="btn btn-cizgi" data-ekle="${id}" data-ilk aria-label="${u.ad} sepete ekle">${ARTI}</button></div>`}).join('')}</div></div>`;
   document.getElementById('sepetAlt').innerHTML = sepet.length ? `
     <div class="satir ara"><span>Ara toplam</span><span>${TL(top)}</span></div>
     <div class="satir">${IK_KARGO}<span>Kargo</span><b>${kalan?'Ödeme adımında':'Ücretsiz'}</b></div>
@@ -1018,6 +1066,7 @@ function cizSepet(){
 
 /* ---------- kart ---------- */
 const ISARET = [['cografi','Tescilli coğrafi işaret'],['helal','Helal'],['katkisiz','Koruyucu ve katkı maddesi içermez'],['protein','Protein ve lif kaynağı']];
+const EKSI = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h12"/></svg>';
 const ARTI = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>';
 const UZUN_OK = '<svg class="uzun-ok" viewBox="0 0 56 18" aria-hidden="true"><path d="M2 7h34V1l19 8-19 8v-6H2a2 2 0 0 1 0-4z"/></svg>';
 const yolculuk = id => `
@@ -1031,12 +1080,11 @@ const sofranizIcin = () => `<section class="bolum hk-sunu"><div class="kap"><h2 
 /* goster: filtreye uyan seçeneğin sırası; verilirse kartta onun fiyatı ve miktarı yazar */
 const kart = u => kartSecili(u);
 function kartSecili(u,goster){
-  const cok = u.sec.length>1;
+  const cok = u.sec.length>1, s = goster||0, n = sepetAdet(u.id,s);
   return `<article class="uk" data-id="${u.id}">
     <div class="uk-g${u.kesik?' kesik':''}${u.gorseller[1]?' cift':''}">
       <a href="#/urun/${u.id}" tabindex="-1" aria-hidden="true">${gorsel(u)}</a>
-      ${cok?`<div class="hizli-sec">${u.sec.map((x,i)=>`<button data-hsec="${u.id}" data-i="${i}">${x[0]}</button>`).join('')}</div>`:''}
-      <button class="hizli" data-hizli="${u.id}" aria-label="${u.ad} ${cok?'seçenek seç ve sepete ekle':'sepete ekle'}"${cok?' aria-expanded="false"':''}>${ARTI}</button>
+      <div class="hizli${n?' dolu':''}" data-kid="${u.id}" data-ks="${s}" role="group" aria-label="${u.ad} ${u.sec[s][0]}"><div class="hizli-ac"><button type="button" data-hizli="-1" aria-label="Azalt">${EKSI}</button><span>${n||1}</span></div><button type="button" data-hizli="1" aria-label="Sepete ekle">${ARTI}</button></div>
     </div>
     <a class="uk-ad" href="#/urun/${u.id}">${u.ad}</a>
     <div class="uk-alt"><b>${TL(u.sec[goster||0][1])}</b><span>${cok&&goster===undefined?`${u.sec.length} seçenek`:u.sec[goster||0][0]}</span></div>
@@ -1094,7 +1142,7 @@ function anasayfa(){
 
   <section class="blk"><div class="kap">
     <div class="sb"><h2 class="d">Çıtır tarhanalar</h2><a href="#/kategori/tarhana">Tümünü incele</a></div>
-    ${donge(U.filter(u=>u.kul.includes('citir')),'v2 alti')}
+    ${donge(U.filter(u=>u.kul.includes('citir')),'v2 dort')}
   </div></section>
 
   <section class="ab nasil" id="nedir">
@@ -1103,10 +1151,13 @@ function anasayfa(){
   </section>
 
   <section class="blk"><div class="kap">
-    <div class="sb"><h2 class="d">Çorbalık ve hediyelik</h2><a href="#/kategori/corbalik">Tümünü incele</a></div>
-    <div class="tarifli"><div class="sira">${['corbalik','sikma','tanisma'].map(i=>kart(BUL(i))).join('')}</div><div class="dg-pr sira-pr" aria-hidden="true" hidden><span></span></div>
-      <div class="tarif"><img src="assets/foto/corba-tarif.webp" alt="Tabakta tarhana çorbası" loading="lazy"><div><h3>Tarhana çorbası nasıl yapılır?</h3><ol><li>Suyu tencerede kaynatın</li><li>Tarhanayı ekleyip karıştırın</li><li>Kısık ateşte pişirin, sıcak servis edin</li></ol><a href="#/urun/corbalik" class="btn btn-gunes">Çorbalığı inceleyin</a></div></div>
-    </div>
+    <div class="sb"><h2 class="d">Çorbalıklar</h2><a href="#/kategori/corbalik">Tümünü incele</a></div>
+    <div class="corba-grid">${['corbalik','sikma'].map(i=>kart(BUL(i))).join('')}${tarifKarti()}</div>
+  </div></section>
+
+  <section class="blk"><div class="kap">
+    <div class="sb"><h2 class="d">Hediyelikler ve setler</h2><a href="#/kategori/hediye">Tümünü incele</a></div>
+    ${donge(['tanisma',...SETLER.map(x=>x[0])].map(BUL),'v2 dort')}
   </div></section>
 
   <section class="ab citirti">
@@ -1153,7 +1204,6 @@ function fayda(){
   return `
   <section class="ab fayda" id="faydalar"><div class="fy-sahne">
     <div class="fy-sol"><h2 class="d" aria-label="${baslik.join(' ')}">${baslik.map(k=>`<span class="fy-kelime" aria-hidden="true">${[...k].map(h=>`<span class="fy-harf"><span style="--n:${n++}">${h}</span></span>`).join('')}</span>`).join('')}</h2>
-      <span class="fy-rozet">500 yıllık usul</span>
       <p>Az malzeme, bol güneş ve sabır. Maraş tarhanasının sofranıza kattıkları buradan gelir.</p>
       <a class="ab-btn" href="#/blog/maras-tarhanasi-besin-degeri">Besin değerlerini gör ${UZUN_OK}</a></div>
     <ul class="fy-kartlar">${FAYDA.map(([g,b,m,z,y])=>`<li class="fy-kart" style="--zemin:${z};--yazi:${y}"><div class="fy-ic"><div class="fy-bas"><h3>${b}</h3><img src="assets/fayda/${g}.svg" width="120" height="120" alt=""></div><p>${m}</p><img class="fy-buyuk" src="assets/fayda/${g}.svg" width="120" height="120" alt=""></div></li>`).join('')}</ul>
@@ -1288,7 +1338,44 @@ function sss(){
    .map(([s,c],i)=>`<details${i?'':' open'}><summary>${s}</summary><p>${c}</p></details>`).join('');
 }
 
-const katListe = k => k==='hediye' ? U.filter(u=>u.kul.includes('hediye')) : k==='corbalik' ? U.filter(u=>u.kul.includes('corba')) : U.filter(u=>u.kat===k);
+/* çorba tarifi: [düğme metni, görsel açıklaması] */
+const TARIF = [
+  ['Filikler Çorbalık Maraş Tarhanası’nı kaynayan suya koyun','Kâsedeki çorbalık tarhana kaynayan suya dökülüyor'],
+  ['Tarhana yumuşayana kadar kaynatın','Yumuşayan tarhana tencerede tahta kaşıkla karıştırılıyor'],
+  ['Blenderdan geçirin','Pişen tarhana tencerede blenderdan geçiriliyor'],
+  ['Arzunuza göre üzerine yağ yakabilirsiniz, afiyet olsun','Tabaktaki tarhana çorbasının üzerine kızdırılmış yağ dökülüyor']
+];
+const tarifKarti = () => `<div class="tarif"><h3 class="gizli-baslik">Tarhana çorbası nasıl yapılır?</h3>
+  <div class="tarif-foto" id="tarifFoto">${TARIF.map(([,alt],i)=>`<picture><source media="(min-width:1081px)" srcset="assets/foto/tarif-adim-${i+1}-dik.webp"><img class="${i?'':'aktif'}" src="assets/foto/tarif-adim-${i+1}.webp" srcset="assets/foto/tarif-adim-${i+1}-800.webp 800w, assets/foto/tarif-adim-${i+1}.webp 1400w" sizes="(max-width:1080px) 92vw, 500px" width="1400" height="963" alt="${alt}"${i?' aria-hidden="true"':''} loading="lazy"></picture>`).join('')}</div>
+  <div class="tarif-adim" role="tablist" aria-label="Tarif adımları">${TARIF.map(([m],i)=>`<button type="button" role="tab" aria-controls="tarifFoto" aria-selected="${!i}" tabindex="${i?-1:0}" aria-label="${i+1}. ${m}"><i>${i+1}</i><span>${i+1}. ${m}</span></button>`).join('')}</div></div>`;
+let tarifSon = 0;
+const tarifAdim = (kart,n) => {
+  tarifSon = performance.now();
+  kart.querySelectorAll('.tarif-foto img').forEach((g,i)=>{g.classList.toggle('aktif',i===n);i===n?g.removeAttribute('aria-hidden'):g.setAttribute('aria-hidden','true')});
+  kart.querySelectorAll('[role=tab]').forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});
+};
+const tarifSecili = kart => [...kart.querySelectorAll('[role=tab]')].findIndex(b=>b.getAttribute('aria-selected')==='true');
+/* 4 saniyede bir sıradaki adım; ekranda değilken, klavyeyle gezilirken ve hareket azaltma açıkken bekler, dokununca süre baştan başlar */
+setInterval(()=>{
+  const kart=document.querySelector('.tarif'),simdi=performance.now();if(!kart)return;
+  const r=kart.getBoundingClientRect(),orta=r.top+r.height/2;
+  if(document.hidden||orta<0||orta>innerHeight||document.querySelector('dialog[open]')||kart.querySelector(':focus-visible')||matchMedia('(prefers-reduced-motion:reduce)').matches){tarifSon=simdi;return}
+  if(simdi-tarifSon>=3950)tarifAdim(kart,(tarifSecili(kart)+1)%TARIF.length);
+},100);
+/* düğme o adımı açar, fotoğrafa dokununca sıradaki adıma geçer */
+document.addEventListener('click',e=>{
+  const kart=e.target.closest('.tarif');if(!kart)return;
+  const b=e.target.closest('[role=tab]');
+  if(b)tarifAdim(kart,[...b.parentElement.children].indexOf(b));
+  else if(e.target.closest('.tarif-foto'))tarifAdim(kart,(tarifSecili(kart)+1)%TARIF.length);
+});
+document.addEventListener('keydown',e=>{
+  const b=e.target.closest&&e.target.closest('.tarif [role=tab]'),y={ArrowRight:1,ArrowLeft:-1}[e.key];if(!b||!y)return;
+  e.preventDefault();const kart=b.closest('.tarif'),n=(tarifSecili(kart)+y+TARIF.length)%TARIF.length;
+  tarifAdim(kart,n);kart.querySelectorAll('[role=tab]')[n].focus();
+});
+
+const katListe = k => k==='tum' ? U : k==='hediye' ? U.filter(u=>u.kul.includes('hediye')).sort((a,b)=>!!b.icerik-!!a.icerik) : k==='corbalik' ? U.filter(u=>u.kul.includes('corba')) : U.filter(u=>u.kat===k);
 function kategori(k){
   const kt = KAT[k]; if(!kt) return yakinda();
   return `
@@ -1327,7 +1414,7 @@ function filtreKur(){
   const grup=(ad,ic)=>`<details open><summary>${ad}</summary><div>${ic}</div></details>`;
   const f=document.createElement('form'); f.className='filtre'; f.id='filtreForm'; f.setAttribute('aria-label','Ürün filtresi');
   f.innerHTML=grup('Kategori',Object.entries(KAT).map(([id,x])=>`<a href="#/kategori/${id}"${id===k?' aria-current="page"':''}>${x.ad}<small>${katListe(id).length}</small></a>`).join(''))
-    +(mik.length>1?grup(k==='kuruyemis'?'Çeşit':'Miktar',mik.map(m=>`<label><input type="checkbox" name="mik" value="${m}">${m}<small>${say(x=>x[0]===m)}</small></label>`).join('')):'')
+    +(k!=='tum'&&mik.length>1?grup(k==='kuruyemis'?'Çeşit':'Miktar',mik.map(m=>`<label><input type="checkbox" name="mik" value="${m}">${m}<small>${say(x=>x[0]===m)}</small></label>`).join('')):'')
     +grup('Fiyat aralığı',`<div class="filtre-fiyat"><input name="enaz" inputmode="numeric" autocomplete="off" placeholder="${enaz}" aria-label="En az fiyat, ₺"><span>–</span><input name="encok" inputmode="numeric" autocomplete="off" placeholder="${encok}" aria-label="En çok fiyat, ₺"></div>`
       +(r.length>1?r.map(([a,b])=>`<label><input type="radio" name="aralik" value="${a}-${b}">${a.toLocaleString('tr')} – ${b.toLocaleString('tr')} ₺<small>${say(x=>x[1]>=a&&x[1]<=b)}</small></label>`).join(''):''))
     +`<button type="button" class="filtre-sil" data-filtre-sil hidden>Filtreyi temizle</button>`;
@@ -1362,6 +1449,7 @@ function katCiz(){
   filtreDurum(l.length);
 }
 
+const setIci = u => `<h2 class="etk">Setin içinde</h2><ul class="set-ici">${u.icerik.map(([ad,m,,asil])=>{const x=ADLA(asil||ad),ic=`${x?mini(x):'<span class="mini"></span>'}<span><b>${ad}</b><small>${m}</small></span>`;return `<li>${x?`<a href="#/urun/${x.id}">${ic}</a>`:`<div>${ic}</div>`}</li>`}).join('')}</ul>`;
 function urun(id){
   const u = BUL(id); if(!u) return yakinda();
   const s = secim[u.id]||0;
@@ -1379,16 +1467,16 @@ function urun(id){
         <h1 class="d">${u.ad}</h1>
         <p class="kisa">${u.kisa}</p>
         ${ad?`<div class="pdp-isaret">${ISARET.map(([k,a])=>`<img src="assets/isaret/${k}.png" alt="${a}" title="${a}">`).join('')}</div>`:''}
-        <div class="pdp-fiyat"><span data-fiyat="${u.id}">${TL(u.sec[s][1])}</span><small>KDV dahil</small></div>
-        <div class="etk">Gramaj</div>
-        <div class="secenek">${u.sec.map((x,i)=>`<button class="${i===s?'aktif':''}" data-sec="${u.id}" data-i="${i}">${x[0]}</button>`).join('')}</div>
+        <div class="pdp-fiyat${u.liste?' indirimli':''}">${u.liste?`<s><span class="gizli-baslik">Liste fiyatı </span>${TL(u.liste)}</s>`:''}<span data-fiyat="${u.id}">${TL(u.sec[s][1])}</span><small>KDV dahil</small></div>
+        ${u.icerik?setIci(u):`<div class="etk">Gramaj</div>
+        <div class="secenek">${u.sec.map((x,i)=>`<button class="${i===s?'aktif':''}" data-sec="${u.id}" data-i="${i}">${x[0]}</button>`).join('')}</div>`}
         <div class="al"><span class="adet"><button data-pa="-1" aria-label="Azalt">−</button><span id="pdpAdet">1</span><button data-pa="1" aria-label="Artır">+</button></span><button class="btn btn-ink" data-ekle="${u.id}" data-pdp>Sepete ekle</button></div>
         <div class="teslim">
           <div>${ikon.kargo}<span>Özenle paketlenir, kargoya verilir. <b>5.000 ₺ üzeri ücretsiz kargo.</b></span></div>
           <div>${ikon.kalkan}<span>256 bit SSL ile güvenli ödeme</span></div>
         </div>
         <div class="akordeon">
-          <details open><summary>Ürün hakkında</summary><div class="ic">${ad?`${u.kisa}. Maraş'ta yoğurt ve buğdayla hazırlanır, ince açılır ve damlarda güneşte kurutulur. Katkı maddesi ve koruyucu içermez.`:'Maraş usulüyle hazırlanır'}</div></details>
+          <details open><summary>Ürün hakkında</summary><div class="ic">${ad?`${u.kisa}. Maraş'ta yoğurt ve buğdayla hazırlanır, ince açılır ve damlarda güneşte kurutulur. Katkı maddesi ve koruyucu içermez.`:u.icerik?u.kisa:'Maraş usulüyle hazırlanır'}</div></details>
           <details><summary>İçindekiler</summary><div class="ic"><span class="yer-tutucu">Ambalaj etiketindeki içerik listesi buraya eklenecek</span></div></details>
           ${ad?`<details><summary>Nasıl tüketilir?</summary><div class="ic">${u.kul.includes('corba')?'Bir tencerede suyu kaynatın, tarhanayı ekleyip karıştırarak pişirin. Tereyağında Maraş biberi kızdırıp üzerine gezdirebilirsiniz.':'Paketten çıktığı gibi çıtır çıtır yiyebilirsiniz. Dilerseniz kırıp kaynar suda çorbasını da yapabilirsiniz.'}</div></details>
           <details><summary>Besin değerleri (100 g)</summary><div class="ic"><table><tr><td>Enerji</td><td><span class="yer-tutucu">— kcal</span></td></tr><tr><td>Yağ</td><td><span class="yer-tutucu">— g</span></td></tr><tr><td>Karbonhidrat</td><td><span class="yer-tutucu">— g</span></td></tr><tr><td>Protein</td><td><span class="yer-tutucu">— g</span></td></tr><tr><td>Tuz</td><td><span class="yer-tutucu">— g</span></td></tr></table></div></details>`:''}
@@ -1417,13 +1505,13 @@ function hikaye(){
 }
 function rehber(){
   const bolum=[['rh-nedir','Nedir?'],['rh-fark','Farkı ne?'],['rh-yapilis','Nasıl yapılır?'],['rh-yeme','Nasıl yenir?'],['rh-tescil','Coğrafi işaret'],['rh-sorular','Sorular']];
-  const fark=[['Biçimi','İnce, çıtır yaprak','Çoğunlukla toz'],['Ana malzeme','Dövme buğday ve yoğurt','Çoğunlukla un ve yoğurt'],['Yoğurt','Buğday pişip soğuduktan sonra eklenir','Yöreye göre değişir, çoğu kez pişer'],['Nasıl yenir?','Olduğu gibi yenir, çorbası da yapılır','Çorbası yapılır']];
+  const fark=[['Biçimi','İnce, çıtır yaprak','Çoğunlukla toz'],['Ana malzeme','Dövme buğday ve yoğurt','Çoğunlukla un ve yoğurt'],['Yoğurt','Buğday pişip soğuduktan sonra eklenir','Yöreye göre değişir, çoğu kez pişer'],['Nasıl yenir?','Olduğu gibi yenir, çorbası da yapılır','Sadece çorbası yapılır']];
   const yol=[['Olduğu gibi','Paketi açın, çayın yanında çıtır çıtır yiyin. En sade hâli budur.','#/urun/cips','Cips tarhana'],['Sacda ya da közde','Kuru ve sıcak sacda kısa süre çevirin; daha kıtır olur. Gözünüz üzerinde olsun, çabuk kızarır.','#/urun/mangalda','Mangalda kızarmış'],['Fırında','Yaprakları tepsiye dizip kısa süre ısıtın','#/urun/geleneksel','Geleneksel tarhana'],['Yağda','Az yağda kızartın. Dilerseniz önce suda ıslatıp soğanla kavurun.','#/urun/biberli','Biberli tarhana'],['Et suyunda','Sıcak et suyunda bekletip yumuşatın','#/urun/bol-yogurtlu','Bol yoğurtlu'],['Çorba','<ol><li>Suyu tencerede kaynatın</li><li>Tarhanayı ekleyip karıştırın</li><li>Kısık ateşte pişirin, sıcak servis edin</li></ol>','#/urun/corbalik','Çorbalık tarhana']];
   return `
   <section class="kat-bas"><div class="kap"><div class="yol"><a href="#/">Anasayfa</a> / Tarhana Rehberi</div><h1 class="d">Tarhana Rehberi</h1><p>Maraş tarhanası nedir, nasıl yapılır ve nasıl yenir. Hepsi tek sayfada.</p><div class="rh-icindekiler">${bolum.map(([i,a])=>`<button type="button" onclick="document.getElementById('${i}').scrollIntoView({behavior:'smooth'})">${a}</button>`).join('')}</div></div></section>
 
   <section class="rh-bolum" id="rh-nedir"><div class="kap">
-    <div class="rh-ikili"><div><h2 class="d">Maraş tarhanası nedir?</h2><p>Maraş tarhanası, dövme buğday, yoğurt, tuz ve kekikle hazırlanan mayalı bir yiyecektir. Karışım ince ince serilir ve güneşte kurutulur.</p><p>Anadolu'nun diğer tarhanalarından en belirgin farkı, toz değil yaprak hâlinde olmasıdır. Çorba malzemesi olmanın ötesinde, paketten çıktığı gibi tek başına da yenir. Kahramanmaraş'ta yazın yapılır, yıl boyunca tüketilir.</p><p>Filikler, Kahramanmaraş'ta geleneksel, cips, mangalda kızarmış, biberli ve bol yoğurtlu çeşitleriyle tarhana üretir. Çorbalık tarhana, Maraş yöreselleri ve kuruyemişler de aynı sepette yer alır. Siparişler Türkiye'nin her yerine ve yurt dışına gönderilir.</p></div><img src="assets/foto/maras-tarhanasi-nedir.webp" width="900" height="1030" alt="Elde tutulan Maraş tarhanası yaprağı: 2 mm ince, kekik taneli, açık krem renkli, ekşimsi" loading="lazy"></div>
+    <div class="rh-ikili"><div><h2 class="d">Maraş tarhanası nedir?</h2><p>Maraş tarhanası, dövme buğday, yoğurt, tuz ve kekikle hazırlanan mayalı bir yiyecektir. Karışım ince ince serilir ve güneşte kurutulur.</p><p>Anadolu'nun diğer tarhanalarından en belirgin farkı, toz değil yaprak hâlinde olmasıdır. Çorba malzemesi olmanın ötesinde, paketten çıktığı gibi tek başına da yenir. Kahramanmaraş'ta yazın yapılır, yıl boyunca tüketilir.</p><p>Filikler, Kahramanmaraş'ta geleneksel, cips, mangalda kızarmış, biberli ve bol yoğurtlu çeşitleriyle tarhana üretir. Çorbalık tarhana, Maraş yöreselleri ve kuruyemişler de aynı sepette yer alır. Siparişler Türkiye'nin her yerine ve yurt dışına gönderilir.</p></div><img src="assets/foto/maras-tarhanasi-nedir.webp?v=2" width="1000" height="1210" alt="Elde tutulan Maraş tarhanası yaprağı: 2 mm ince, kekik taneli, açık krem renkli, ekşimsi" loading="lazy"></div>
   </div></section>
 
   ${icindeNeVar()}
@@ -1449,11 +1537,11 @@ function rehber(){
 }
 const YAZILAR = [
  {"id": "maras-tarhanasi-corbasi-tarifi", "ad": "Maraş tarhanası çorbası tarifi", "oz": "Akşamdan ıslatma, kısık ateş ve tereyağlı nane", "img": "assets/foto/corba-tarif.webp", "alt": "Kahverengi tabakta nane ve baharat serpilmiş tarhana çorbası", "baslik": "Maraş Tarhanası Çorbası Tarifi ve Püf Noktaları | Filikler", "aciklama": "Maraş tarhanası çorbası nasıl yapılır, neden akşamdan ıslatılır, ne kadar pişer. Dört kişilik ölçüler, tereyağlı nane sosu ve kıvam ayarı bu tarifte", "link": ["#/urun/bol-yogurtlu", "Çorbalık tarhanayı inceleyin"], "ic": "<p>Maraş tarhanasını toz tarhanadan ayıran şey, içindeki buğdayın un değil dövme olmasıdır. Bu yüzden çorbası paket toz çorba gibi birkaç dakikada olmaz, önceden ıslatmak ve sabırla pişirmek ister.</p>\n  <p>4 kâse, bir gece ıslatma, ocakta yaklaşık bir saat</p>\n  <h2>Malzemeler</h2>\n  <ul><li>150 g <a href=\"#/urun/bol-yogurtlu\">çorbalık Maraş tarhanası</a></li><li>1,2 litre su ya da yarı su yarı et suyu</li><li>2 yemek kaşığı tereyağı</li><li>1 tatlı kaşığı kuru nane</li><li>Yarım çay kaşığı pul biber</li><li>İsterseniz 1 diş ezilmiş sarımsak</li><li>Tuz, en sonda tadına göre</li></ul>\n  <h2>Yapılışı</h2>\n  <ol><li>Akşamdan tarhanayı tencereye alın, suyun yarım litresini üzerine dökün ve kapağını kapatıp buzdolabına koyun.</li><li>Ertesi gün yumuşayan tarhanayı tahta kaşıkla iyice ezin.</li><li>Tereyağının yarısını ekleyin, kısık ateşte karıştırarak 10 dakika pişirin.</li><li>Kalan suyu ilave edin. Ara sıra dibinden karıştırarak yaklaşık 45 dakika daha pişirin.</li><li>Pürüzsüz bir çorba isterseniz el blenderından geçirin, sarımsağı ekleyin.</li><li>Tadına bakın, gerekiyorsa tuz atın. Tarhananın içinde zaten tuz olduğunu unutmayın.</li><li>Kalan tereyağını küçük bir tavada eritin, nane ve pul biberi ekleyip ocaktan hemen alın. Yağı çorbanın üzerine gezdirip sıcak servis edin.</li></ol>\n  <h2>Neden akşamdan ıslatılır</h2>\n  <p>Kurutulmuş tarhanadaki buğday taneleri suyu yavaş çeker. Bir gece bekleyen tarhana kaşıkla kolayca ezilir, tencerede topak ve sert tane kalma ihtimali azalır.</p>\n  <h2>Kıvam ayarı</h2>\n  <p>Süreye değil buğdaya bakın, taneler yumuşadığında çorba olmuştur. Tarhana ocaktan alındıktan sonra da su çekmeye devam eder. Koyulaşırsa azar azar sıcak su ekleyin.</p>\n  <h2>Nohutlu ya da şalgamlı</h2>\n  <p>Daha doyurucu bir kâse için küp doğranmış şalgamı kalan suyla birlikte, önceden pişmiş nohudu son 10 dakikada ekleyebilirsiniz. Blender kullanacaksanız ikisini de geçirdikten sonra koyun ve şalgam yumuşayana kadar pişirin.</p>\n  <h2>Sofrada yanına</h2>\n  <p>Kahramanmaraş'ta tarhana yalnız çorbalık değildir, yaprak hâli çerez gibi de yenir. Kâsenin yanına birkaç parça <a href=\"#/urun/cips\">cips Maraş tarhanası</a> koyup çorbaya batırabilirsiniz. Üzerine ceviz kırmak da yakışır.</p>\n  <h2>Sık sorulanlar</h2>\n  <h3>Tarhana çorbası kaç dakikada pişer</h3>\n  <p>Akşamdan ıslatılmış tarhana bu tarifte yaklaşık bir saatte pişiyor. Kalınlığına göre süre değişebildiği için buğday tanelerinin yumuşamasını esas alın.</p>\n  <h3>Et suyu şart mı</h3>\n  <p>Şart değil. Suyla yapılan çorbada yoğurdun ekşiliği daha belirgin olur, et suyu tadı yumuşatır.</p>\n  <h3>Artan çorba saklanır mı</h3>\n  <p>Soğuyunca kapalı kapta buzdolabına kaldırın ve bir iki gün içinde tüketin</p>\n  <p>Ocakta vaktiniz varsa <a href=\"#/blog/tarhana-kavurmasi-tarifi\">tarhana kavurmasını</a> da deneyin. Tarhana bu kez ana yemeğe dönüşür.</p>"},
- {"id": "tarhana-kavurmasi-tarifi", "ad": "Tarhana kavurması tarifi", "oz": "Yaprak tarhana soğan ve salçayla ana yemek oluyor", "img": "assets/foto/sikma.webp", "alt": "Ahşap kâsede tarhana parçaları, yanında baharat kâseleri", "baslik": "Tarhana Kavurması Tarifi, Soğanlı Maraş Usulü | Filikler", "aciklama": "Yaprak tarhanayı ıslatıp soğan ve biber salçasıyla kavurun. Islatma süresi, su ölçüsü ve hamur olmaması için dikkat edilecekler adım adım anlatıldı", "link": ["#/urun/geleneksel", "Geleneksel tarhanayı inceleyin"], "ic": "<p>Tarhanayı yalnız çorbadan tanıyanlar için bu tarif biraz şaşırtıcı gelebilir. Maraş'ta ince yapraklar hâlinde kurutulan tarhana ıslatılıp yağda soğanla kavrulur. Ortaya ekşimsi, buğdayı ağza gelen, pilav yerine geçebilecek bir sıcak yemek çıkar.</p>\n  <p>3 kişilik, 10 dakika bekletme, ocakta yaklaşık 12 dakika</p>\n  <h2>Malzemeler</h2>\n  <ul><li>200 g <a href=\"#/urun/geleneksel\">Geleneksel Maraş Tarhanası</a></li><li>150 ile 250 ml sıcak su ya da et suyu</li><li>1 büyük kuru soğan</li><li>2 yemek kaşığı tereyağı veya zeytinyağı</li><li>1 tatlı kaşığı biber salçası</li><li>Yarım çay kaşığı pul biber</li><li>İsterseniz bir avuç iri kırılmış ceviz</li></ul>\n  <h2>Yapılışı</h2>\n  <ol><li>Tarhana yapraklarını elinizle lokmalık parçalara kırın ve geniş bir kaba alın.</li><li>Üzerine 150 ml sıcak suyu gezdirerek dökün, bir kez alt üst edin.</li><li>On dakika bekletin. Parçalar bükülebilmeli ama dağılmamalı. Sert kalan yerler varsa biraz daha su serpin.</li><li>Soğanı yemeklik doğrayın, yağda orta ateşte yumuşayıp pembeleşene kadar 6 ile 7 dakika çevirin.</li><li>Salça ve pul biberi ekleyip bir dakika kavurun.</li><li>Tarhanayı tavaya alın, ezmeden karıştırarak 4 ile 5 dakika pişirin.</li><li>Cevizi ekleyip hemen servis edin.</li></ol>\n  <h2>Hamur olmasın</h2>\n  <p>Bu yemekte en sık yapılan hata suyu fazla koymaktır. Tarhana suyu hızlı çeker, fazlası tavada lapaya döner. Suyu parça parça ekleyin. Kalın yapraklar incelerden daha geç yumuşadığı için süreye değil dokuya bakın.</p>\n  <h2>Küçük değişiklikler</h2>\n  <ul><li>Et suyuyla ıslatırsanız daha dolgun bir tat alırsınız</li><li><a href=\"#/urun/biberli\">Biberli Maraş Tarhanası</a> kullanacaksanız pul biberi azaltın</li><li>Yanına ayran ya da söğüş yeşillik iyi gider</li></ul>\n  <p>Tuz eklemeden önce tadına bakın, tarhana ve salça zaten tuzludur</p>\n  <h2>Sık sorulanlar</h2>\n  <h3>Toz tarhanayla yapılır mı</h3>\n  <p>Yapılmaz. Bu tarif yaprak hâlindeki Maraş tarhanası içindir, toz tarhana ıslanınca hamura döner.</p>\n  <h3>Önceden ıslatıp bekletebilir miyim</h3>\n  <p>Uzun beklerse dağılır. Soğanı kavurmaya başlamadan hemen önce ıslatmak en rahatıdır.</p>\n  <p>Akşam daha hafif bir şey arıyorsanız <a href=\"#/blog/maras-tarhanasi-corbasi-tarifi\">Maraş tarhanası çorbasına</a> bakabilirsiniz</p>"},
- {"id": "bebeklere-tarhana-corbasi-ne-zaman-verilir", "ad": "Bebeklere tarhana çorbası ne zaman verilir?", "oz": "Tuz, gluten, süt proteini ve tuzsuz bir tarif", "img": "assets/anasayfa/nasil.webp", "alt": "Kâsede yaprak tarhana, yoğurt ve buğday taneleri", "baslik": "Bebeklere Tarhana Çorbası Ne Zaman Verilir? | Filikler", "aciklama": "Ek gıdaya yeni başlayan bebeğe tarhana verilir mi, kaçıncı ayda denenir? Tuz, gluten ve süt proteini hakkında bilmeniz gerekenler ve tuzsuz bir tarif", "link": ["#/blog/maras-tarhanasi-besin-degeri", "Besin değerlerini okuyun"], "ic": "<p>Satın aldığınız Maraş tarhanasının içinde tuz vardır, bu yüzden bir yaşından önce bebeğinize vermeyin. Bizim tarhanamız da buna dahildir.</p>\n  <p>Bir yaşından sonra ise aile sofrasındaki çorbadan küçük bir porsiyonla başlayabilirsiniz</p>\n  <h2>Neden bir yaş</h2>\n  <p>Dünya Sağlık Örgütü, ek gıdaya anne sütü sürerken altıncı ayda başlanmasını ve küçük çocuklara tuzu yüksek yiyecekler verilmemesini öneriyor. İngiltere Ulusal Sağlık Servisi de bebeklerin böbrekleri için fazla tuzun uygun olmadığını, mamaya ve pişirme suyuna tuz eklenmemesi gerektiğini belirtiyor.</p>\n  <p>Çorbalık tarhanamızın 100 gramında 3,5 gram tuz bulunur. Bu, yetişkin sofrası için hazırlanmış bir ürünün tuzudur.</p>\n  <h2>Bir yaşından sonra tuz hâlâ sınırlı</h2>\n  <p>NHS, 1-3 yaş arasındaki çocuklar için günde en fazla 2 gram tuz öneriyor. Bizim çorbalık tarhanamızla pişen bir yetişkin kâsesinde, yaklaşık 38 gram tarhana hesabıyla 1,3 gram tuz bulunur. Bu yüzden çocuğunuza küçük bir porsiyon verin ve o gün yediği diğer tuzlu yiyecekleri de hesaba katın.</p>\n  <h2>Gluten ve süt proteini</h2>\n  <p>Tarhananın iki ana malzemesi buğday ve yoğurttur. Biri gluten, diğeri süt proteini içerir. İkisini de bebeğiniz daha önce ayrı ayrı, az miktarda denemiş olsun. Böylece bir tepki görürseniz hangisinden geldiğini anlayabilirsiniz.</p>\n  <p>Ciltte kızarıklık, kusma, ishal ya da hırıltı fark ederseniz vermeyi bırakıp doktorunuzu arayın. Dudak ve yüzde şişme veya nefes almakta zorlanma acil durumdur, 112'yi arayın.</p>\n  <p>Ailede alerji öyküsü varsa ya da bebeğinizde egzama varsa denemeden önce çocuk doktorunuzla konuşun</p>\n  <h2>Bir yaşından sonra ilk deneme</h2>\n  <ul><li>Tencereye tuz atmadan önce bebeğin porsiyonunu ayırın</li><li>Pul biberli yağı bebeğin kâsesine koymayın</li><li>İlk gün birkaç kaşıkla yetinin</li><li>Çorbayı ılık verin ve sıcaklığını bileğinizin içinde kontrol edin</li><li>Yeni bir yiyeceği akşam yerine gündüz deneyin, tepkiyi izlemek kolaylaşır</li></ul>\n  <h2>Bir yaşından önce ne pişirebilirsiniz</h2>\n  <p>Tarhana için bir yaşını beklerken aynı iki malzemeden tuzsuz bir çorba yapabilirsiniz</p>\n  <p>2 yemek kaşığı dövme buğdayı yıkayıp iyice yumuşayana kadar suda pişirin. Bu yaklaşık bir saat sürer. Ezin ya da blenderdan geçirin. Ocaktan alıp biraz soğuduktan sonra 2 yemek kaşığı ev yoğurdu karıştırın. Tuz koymayın.</p>\n  <p>Kıvamı bebeğinizin alıştığı dokuya göre suyla açın. Buğday ve yoğurt ilk kez deneniyorsa bu tarifi ikisini ayrı ayrı tanıttıktan sonra yapın.</p>\n  <p>Bal da bir yaşından önce verilmez, tatlandırmak için kullanmayın</p>\n  <h2>Sık sorulanlar</h2>\n  <h3>8 aylık bebek tarhana çorbası içebilir mi</h3>\n  <p>Tuzlu tarhanadan yapılmışsa içmemeli. Evde hiç tuz katılmadan hazırlanmış tarhana için doktorunuza danışın.</p>\n  <h3>Tarhanayı suda bekletince tuzu gider mi</h3>\n  <p>Ne kadarının gittiğini ölçmeden bilemeyiz. Bu yöntemi bebek için güvenli saymayın.</p>\n  <h3>Az miktarda verirsem olur mu</h3>\n  <p>Bir yaşından önce tuzlu yiyecekleri tadımlık olarak da alışkanlığa çevirmemek daha doğrudur</p>\n  <p>Bu yazı genel bilgi verir, muayenenin yerini tutmaz. Ek gıdaya başlarken bebeğinizi takip eden doktorun önerisi önceliklidir.</p>\n  <h2>Kaynaklar</h2>\n  <ul><li><a href=\"https://www.who.int/publications/i/item/9789240081864\" target=\"_blank\" rel=\"noopener\">Dünya Sağlık Örgütü, 6–23 aylık çocuklarda tamamlayıcı beslenme kılavuzu (2023)</a></li><li><a href=\"https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/\" target=\"_blank\" rel=\"noopener\">NHS, bebeklere ve küçük çocuklara verilmemesi gereken yiyecekler</a></li><li><a href=\"https://www.nhs.uk/live-well/eat-well/food-types/salt-in-your-diet/\" target=\"_blank\" rel=\"noopener\">NHS, yaşa göre günlük tuz sınırları</a></li></ul>"},
+ {"id": "tarhana-kavurmasi-tarifi", "ad": "Tarhana kavurması tarifi", "oz": "Yaprak tarhana soğan ve salçayla ana yemek oluyor", "img": "assets/foto/blog-kavurma.webp", "alt": "Beyaz tabakta soğanlı ve cevizli tarhana kavurması, yanında pul biber ve nane", "baslik": "Tarhana Kavurması Tarifi, Soğanlı Maraş Usulü | Filikler", "aciklama": "Yaprak tarhanayı ıslatıp soğan ve biber salçasıyla kavurun. Islatma süresi, su ölçüsü ve hamur olmaması için dikkat edilecekler adım adım anlatıldı", "link": ["#/urun/geleneksel", "Geleneksel tarhanayı inceleyin"], "ic": "<p>Tarhanayı yalnız çorbadan tanıyanlar için bu tarif biraz şaşırtıcı gelebilir. Maraş'ta ince yapraklar hâlinde kurutulan tarhana ıslatılıp yağda soğanla kavrulur. Ortaya ekşimsi, buğdayı ağza gelen, pilav yerine geçebilecek bir sıcak yemek çıkar.</p>\n  <p>3 kişilik, 10 dakika bekletme, ocakta yaklaşık 12 dakika</p>\n  <h2>Malzemeler</h2>\n  <ul><li>200 g <a href=\"#/urun/geleneksel\">Geleneksel Maraş Tarhanası</a></li><li>150 ile 250 ml sıcak su ya da et suyu</li><li>1 büyük kuru soğan</li><li>2 yemek kaşığı tereyağı veya zeytinyağı</li><li>1 tatlı kaşığı biber salçası</li><li>Yarım çay kaşığı pul biber</li><li>İsterseniz bir avuç iri kırılmış ceviz</li></ul>\n  <h2>Yapılışı</h2>\n  <ol><li>Tarhana yapraklarını elinizle lokmalık parçalara kırın ve geniş bir kaba alın.</li><li>Üzerine 150 ml sıcak suyu gezdirerek dökün, bir kez alt üst edin.</li><li>On dakika bekletin. Parçalar bükülebilmeli ama dağılmamalı. Sert kalan yerler varsa biraz daha su serpin.</li><li>Soğanı yemeklik doğrayın, yağda orta ateşte yumuşayıp pembeleşene kadar 6 ile 7 dakika çevirin.</li><li>Salça ve pul biberi ekleyip bir dakika kavurun.</li><li>Tarhanayı tavaya alın, ezmeden karıştırarak 4 ile 5 dakika pişirin.</li><li>Cevizi ekleyip hemen servis edin.</li></ol>\n  <h2>Hamur olmasın</h2>\n  <p>Bu yemekte en sık yapılan hata suyu fazla koymaktır. Tarhana suyu hızlı çeker, fazlası tavada lapaya döner. Suyu parça parça ekleyin. Kalın yapraklar incelerden daha geç yumuşadığı için süreye değil dokuya bakın.</p>\n  <h2>Küçük değişiklikler</h2>\n  <ul><li>Et suyuyla ıslatırsanız daha dolgun bir tat alırsınız</li><li><a href=\"#/urun/biberli\">Biberli Maraş Tarhanası</a> kullanacaksanız pul biberi azaltın</li><li>Yanına ayran ya da söğüş yeşillik iyi gider</li></ul>\n  <p>Tuz eklemeden önce tadına bakın, tarhana ve salça zaten tuzludur</p>\n  <h2>Sık sorulanlar</h2>\n  <h3>Toz tarhanayla yapılır mı</h3>\n  <p>Yapılmaz. Bu tarif yaprak hâlindeki Maraş tarhanası içindir, toz tarhana ıslanınca hamura döner.</p>\n  <h3>Önceden ıslatıp bekletebilir miyim</h3>\n  <p>Uzun beklerse dağılır. Soğanı kavurmaya başlamadan hemen önce ıslatmak en rahatıdır.</p>\n  <p>Akşam daha hafif bir şey arıyorsanız <a href=\"#/blog/maras-tarhanasi-corbasi-tarifi\">Maraş tarhanası çorbasına</a> bakabilirsiniz</p>"},
+ {"id": "bebeklere-tarhana-corbasi-ne-zaman-verilir", "ad": "Bebeklere tarhana çorbası ne zaman verilir?", "oz": "Tuz, gluten, süt proteini ve tuzsuz bir tarif", "img": "assets/foto/blog-bebek-corba.webp", "alt": "Sarı bebek kâsesinde tarhana çorbası, yanında bebek kaşığı ve yaprak tarhana", "baslik": "Bebeklere Tarhana Çorbası Ne Zaman Verilir? | Filikler", "aciklama": "Ek gıdaya yeni başlayan bebeğe tarhana verilir mi, kaçıncı ayda denenir? Tuz, gluten ve süt proteini hakkında bilmeniz gerekenler ve tuzsuz bir tarif", "link": ["#/blog/maras-tarhanasi-besin-degeri", "Besin değerlerini okuyun"], "ic": "<p>Satın aldığınız Maraş tarhanasının içinde tuz vardır, bu yüzden bir yaşından önce bebeğinize vermeyin. Bizim tarhanamız da buna dahildir.</p>\n  <p>Bir yaşından sonra ise aile sofrasındaki çorbadan küçük bir porsiyonla başlayabilirsiniz</p>\n  <h2>Neden bir yaş</h2>\n  <p>Dünya Sağlık Örgütü, ek gıdaya anne sütü sürerken altıncı ayda başlanmasını ve küçük çocuklara tuzu yüksek yiyecekler verilmemesini öneriyor. İngiltere Ulusal Sağlık Servisi de bebeklerin böbrekleri için fazla tuzun uygun olmadığını, mamaya ve pişirme suyuna tuz eklenmemesi gerektiğini belirtiyor.</p>\n  <p>Çorbalık tarhanamızın 100 gramında 3,5 gram tuz bulunur. Bu, yetişkin sofrası için hazırlanmış bir ürünün tuzudur.</p>\n  <h2>Bir yaşından sonra tuz hâlâ sınırlı</h2>\n  <p>NHS, 1-3 yaş arasındaki çocuklar için günde en fazla 2 gram tuz öneriyor. Bizim çorbalık tarhanamızla pişen bir yetişkin kâsesinde, yaklaşık 38 gram tarhana hesabıyla 1,3 gram tuz bulunur. Bu yüzden çocuğunuza küçük bir porsiyon verin ve o gün yediği diğer tuzlu yiyecekleri de hesaba katın.</p>\n  <h2>Gluten ve süt proteini</h2>\n  <p>Tarhananın iki ana malzemesi buğday ve yoğurttur. Biri gluten, diğeri süt proteini içerir. İkisini de bebeğiniz daha önce ayrı ayrı, az miktarda denemiş olsun. Böylece bir tepki görürseniz hangisinden geldiğini anlayabilirsiniz.</p>\n  <p>Ciltte kızarıklık, kusma, ishal ya da hırıltı fark ederseniz vermeyi bırakıp doktorunuzu arayın. Dudak ve yüzde şişme veya nefes almakta zorlanma acil durumdur, 112'yi arayın.</p>\n  <p>Ailede alerji öyküsü varsa ya da bebeğinizde egzama varsa denemeden önce çocuk doktorunuzla konuşun</p>\n  <h2>Bir yaşından sonra ilk deneme</h2>\n  <ul><li>Tencereye tuz atmadan önce bebeğin porsiyonunu ayırın</li><li>Pul biberli yağı bebeğin kâsesine koymayın</li><li>İlk gün birkaç kaşıkla yetinin</li><li>Çorbayı ılık verin ve sıcaklığını bileğinizin içinde kontrol edin</li><li>Yeni bir yiyeceği akşam yerine gündüz deneyin, tepkiyi izlemek kolaylaşır</li></ul>\n  <h2>Bir yaşından önce ne pişirebilirsiniz</h2>\n  <p>Tarhana için bir yaşını beklerken aynı iki malzemeden tuzsuz bir çorba yapabilirsiniz</p>\n  <p>2 yemek kaşığı dövme buğdayı yıkayıp iyice yumuşayana kadar suda pişirin. Bu yaklaşık bir saat sürer. Ezin ya da blenderdan geçirin. Ocaktan alıp biraz soğuduktan sonra 2 yemek kaşığı ev yoğurdu karıştırın. Tuz koymayın.</p>\n  <p>Kıvamı bebeğinizin alıştığı dokuya göre suyla açın. Buğday ve yoğurt ilk kez deneniyorsa bu tarifi ikisini ayrı ayrı tanıttıktan sonra yapın.</p>\n  <p>Bal da bir yaşından önce verilmez, tatlandırmak için kullanmayın</p>\n  <h2>Sık sorulanlar</h2>\n  <h3>8 aylık bebek tarhana çorbası içebilir mi</h3>\n  <p>Tuzlu tarhanadan yapılmışsa içmemeli. Evde hiç tuz katılmadan hazırlanmış tarhana için doktorunuza danışın.</p>\n  <h3>Tarhanayı suda bekletince tuzu gider mi</h3>\n  <p>Ne kadarının gittiğini ölçmeden bilemeyiz. Bu yöntemi bebek için güvenli saymayın.</p>\n  <h3>Az miktarda verirsem olur mu</h3>\n  <p>Bir yaşından önce tuzlu yiyecekleri tadımlık olarak da alışkanlığa çevirmemek daha doğrudur</p>\n  <p>Bu yazı genel bilgi verir, muayenenin yerini tutmaz. Ek gıdaya başlarken bebeğinizi takip eden doktorun önerisi önceliklidir.</p>\n  <h2>Kaynaklar</h2>\n  <ul><li><a href=\"https://www.who.int/publications/i/item/9789240081864\" target=\"_blank\" rel=\"noopener\">Dünya Sağlık Örgütü, 6–23 aylık çocuklarda tamamlayıcı beslenme kılavuzu (2023)</a></li><li><a href=\"https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/\" target=\"_blank\" rel=\"noopener\">NHS, bebeklere ve küçük çocuklara verilmemesi gereken yiyecekler</a></li><li><a href=\"https://www.nhs.uk/live-well/eat-well/food-types/salt-in-your-diet/\" target=\"_blank\" rel=\"noopener\">NHS, yaşa göre günlük tuz sınırları</a></li></ul>"},
  {"id": "maras-tarhanasi-besin-degeri", "ad": "Maraş tarhanası besin değeri ve kalorisi", "oz": "Etiket değerleri ve bir üniversite analizi", "img": "assets/foto/corbalik.webp", "alt": "Çorbalık tarhana kutusu ve bir tabak tarhana çorbası", "baslik": "Maraş Tarhanası Besin Değeri, Kalori ve Protein | Filikler", "aciklama": "Maraş tarhanasında ne kadar protein, kalori, selüloz ve tuz var? Kahramanmaraş'ta 13 örnekle yapılan analiz ve çorbalık tarhanamızın etiket değerleri", "link": ["#/urun/bol-yogurtlu", "Çorbalık tarhanayı inceleyin"], "ic": "<p><a href=\"#/urun/bol-yogurtlu\">Bol yoğurtlu çorbalık tarhanamızın</a> 100 gramında 390 kcal enerji ve 11,1 g protein bulunur. Etiketin tamamı aşağıda, ardından Maraş tarhanası üzerine yayımlanmış bir üniversite analizi geliyor.</p>\n  <h2>Çorbalık tarhanamızın etiketi</h2>\n  <table><thead><tr><th>100 g üründe</th><th>Değer</th></tr></thead><tbody><tr><td>Enerji</td><td>390 kcal</td></tr><tr><td>Protein</td><td>11,1 g</td></tr><tr><td>Karbonhidrat</td><td>77,5 g</td></tr><tr><td>Şeker</td><td>5 g</td></tr><tr><td>Yağ</td><td>3,7 g</td></tr><tr><td>Doymuş yağ</td><td>1,3 g</td></tr><tr><td>Tuz</td><td>3,5 g</td></tr></tbody></table>\n  <p>Proteini yoğurt ve buğdaydan gelir. İçinde pirinç, kekik ve tuz da var.</p>\n  <h2>Araştırma ne ölçtü</h2>\n  <p>2016 yılında Tarık Yörükoğlu ve Kenan Sinan Dayısoylu, Kahramanmaraş'ta satılan 13 farklı Maraş tarhanasını inceledi. Değerler kuru madde üzerinden hesaplandı, yani ürünün içindeki az miktardaki su çıkarıldı.</p>\n  <table><thead><tr><th>100 g kuru maddede</th><th>Ortalama</th><th>En düşük ve en yüksek</th></tr></thead><tbody><tr><td>Enerji</td><td>398 kcal</td><td>388 ile 410</td></tr><tr><td>Protein</td><td>15,7 g</td><td>14,5 ile 18,1</td></tr><tr><td>Karbonhidrat</td><td>75,2 g</td><td>72,7 ile 78,6</td></tr><tr><td>Yağ</td><td>3,9 g</td><td>1,9 ile 5,9</td></tr><tr><td>Ham selüloz</td><td>4,4 g</td><td>3,4 ile 5,7</td></tr><tr><td>Tuz</td><td>4,2 g</td><td>3,3 ile 5,6</td></tr></tbody></table>\n  <p>Ham selüloz, besindeki lifin yalnız bir bölümünü gösterir. Araştırmacılar Maraş tarhanasında bu değerin yüksek çıkmasını, buğdayın un yerine dövme olarak kullanılmasına bağlıyor.</p>\n  <p>Bu rakamlar etiketimizdekilerden yüksek, ama ikisi aynı ölçüyle verilmiyor. Kuru madde hesabında su çıkarıldığı için 100 gramdaki her besinin payı artar. Ayrıca araştırmadaki tarhanalar farklı üreticilerin yaprak tarhanaları, bizimki ise pirinç de içeren çorbalık bir ürün. İki tabloyu bu yüzden birebir karşılaştırmayın.</p>\n  <h2>Bir kâsede ne kadar</h2>\n  <p><a href=\"#/blog/maras-tarhanasi-corbasi-tarifi\">Çorba tarifimizde</a> dört kişiye 150 g tarhana kullanılıyor. Kişi başına yaklaşık 38 g düşer. Bu da tereyağı ve et suyu hariç aşağı yukarı 146 kcal, 4 g protein ve 1,3 g tuz eder.</p>\n  <h2>Dikkat edilmesi gerekenler</h2>\n  <p>Tarhananın tuzu az değildir. Dünya Sağlık Örgütü yetişkinler için günde 5 gramın altında tuz öneriyor. Bir kâse çorba bunun yaklaşık dörtte birini karşılar, çorbaya ayrıca tuz atarsanız pay büyür. Tansiyon ya da böbrek hastalığınız varsa miktarı doktorunuzla konuşun.</p>\n  <p>Buğday gluten, yoğurt laktoz ve süt proteini içerir. Çölyak hastaları ile süt alerjisi olanlar tarhana tüketmemelidir.</p>\n  <h2>Sık sorulanlar</h2>\n  <h3>Tarhana kilo aldırır mı</h3>\n  <p>Kilo, gün içinde aldığınız toplam enerjiye bağlıdır. Kuru tarhananın 100 gramı yaklaşık 390 kcal verdiği için paketten atıştırırken porsiyonu önceden ayırmak işinizi kolaylaştırır.</p>\n  <h3>Tarhana glutensiz mi</h3>\n  <p>Değil. Maraş tarhanası buğdayla yapılır.</p>\n  <p>Fermantasyonun buğdayda neyi değiştirdiğini merak ediyorsanız <a href=\"#/blog/tarhana-probiyotik-mi\">tarhana probiyotik mi</a> yazısını okuyun</p>\n  <h2>Kaynaklar</h2>\n  <ul><li><a href=\"https://dergipark.org.tr/en/download/article-file/278068\" target=\"_blank\" rel=\"noopener\">Yörükoğlu T., Dayısoylu K. S. (2016). Yöresel Maraş Tarhanasının Fonksiyonel ve Kimyasal Bazı Özellikleri. Atatürk Üniv. Ziraat Fak. Derg., 47. cilt 1. sayı, s. 53–63</a></li><li><a href=\"https://www.who.int/news-room/fact-sheets/detail/salt-reduction\" target=\"_blank\" rel=\"noopener\">Dünya Sağlık Örgütü, tuz azaltımı bilgi notu</a></li></ul>"},
  {"id": "tarhana-probiyotik-mi", "ad": "Tarhana probiyotik mi?", "oz": "Fermantasyon hakkında araştırmalar ne söylüyor", "img": "assets/dam.jpg", "alt": "Damda güneşe serilip kurutulan tarhana", "baslik": "Tarhana Probiyotik mi? Fermantasyon Ne Sağlar | Filikler", "aciklama": "Tarhana fermente bir gıdadır, peki probiyotik sayılır mı? Laktik asit bakterileri, fitik asit ve mineraller üzerine yapılan araştırmalar ne söylüyor", "link": ["#/kategori/tarhana", "Tarhanaları inceleyin"], "ic": "<p>Tarhana fermente bir gıdadır, bu kesin. Probiyotik olup olmadığı ise ayrı bir soru ve cevabı internette sık okuduğunuz kadar net değil.</p>\n  <h2>Fermantasyon ne zaman oluyor</h2>\n  <p>Maraş tarhanasında dövme buğday önce suda uzun uzun pişirilir. Yoğurt, pişen buğday soğuduktan sonra tuz ve kekikle birlikte eklenir. Karışım birkaç saat dinlenip ekşir, ardından ince ince serilip güneşte ve rüzgârda kurutulur.</p>\n  <p>Yoğurdun kaynar tencereye girmemesi önemli bir ayrıntıdır. Bakteriler pişirme sıcaklığıyla karşılaşmadan ekşime aşamasına geçer.</p>\n  <h2>Hamurda hangi bakteriler var</h2>\n  <p>2009 yılında yayımlanan bir çalışmada Türkiye'nin sekiz farklı bölgesinden tarhana örnekleri incelendi ve 226 bakteri izolatı tanımlandı. En sık görülenler <em>Pediococcus acidilactici</em>, <em>Streptococcus thermophilus</em> ve <em>Lactobacillus fermentum</em> oldu. Araştırmacılar bunların başlıca kaynağının yoğurt olduğunu belirtti.</p>\n  <p>2017 tarihli başka bir çalışma ise ev yapımı ve ticari tarhana hamurlarında bakteri çeşitliliğinin farklı olduğunu gösterdi. Yani her tarhana aynı mikroorganizmaları taşımaz.</p>\n  <h2>Peki probiyotik denebilir mi</h2>\n  <p>Bilimde bir mikroorganizmaya probiyotik demek için canlı olması, yeterli miktarda alınması ve sağlığa yararının gösterilmiş olması gerekir. Fermente her gıda bu koşulları karşılamaz.</p>\n  <p>Maraş tarhanasını inceleyen Yörükoğlu ve Dayısoylu, yoğurt ısıl işlem görmediği için laktik asit bakterilerinin canlı kaldığını yazıyor. Aynı çalışmada ise bakteri sayımı yapılmamış, yani bu bir ölçüm sonucu değil. Kurutulmuş üründe kaç canlı bakteri kaldığını ve bunların insanda ne yaptığını söyleyebilmek için ayrıca ölçüm gerekir. Çorbada bir de pişirme var. Aşağıdaki kaynaklarda pişmiş çorbaya ait bir canlı bakteri sayımına rastlamadık.</p>\n  <p>Bu yüzden biz tarhanamız için \"probiyotik\" demiyoruz, fermente diyoruz. Tarhana bir tedavi ya da takviye değildir, dengeli bir sofranın yemeklerinden biridir.</p>\n  <h2>Fitik asit ve mineraller</h2>\n  <p>Fermantasyonun daha iyi ölçülmüş bir etkisi buğdaydaki fitik asitle ilgili. Fitik asit, kalsiyum, çinko ve magnezyum gibi minerallere bağlanıp emilimlerini zorlaştırır.</p>\n  <p>Bilgiçli ve arkadaşlarının 2006 tarihli laboratuvar çalışmasında hamura maya, malt unu ve fitaz enzimi eklemenin etkisi denendi. Tarhana yapımında fitik asidin kullanılan una göre yüzde 95'e varan oranda azaldığı, minerallerin çözünürlüğünün ve proteinin sindirilebilirliğinin arttığı bildirildi. Bu çalışma unla ve ek katkılarla yapılan tarhana üzerinedir, sindirim ölçümleri de deney tüpünde yapılmıştır. Maraş tarhanasında ya da insan vücudunda aynı oranı beklemek doğru olmaz.</p>\n  <p>Kalori, protein ve tuz miktarlarını <a href=\"#/blog/maras-tarhanasi-besin-degeri\">Maraş tarhanası besin değeri</a> yazısında bulabilirsiniz</p>\n  <h2>Kaynaklar</h2>\n  <ul><li><a href=\"https://doi.org/10.1016/j.ijfoodmicro.2009.07.033\" target=\"_blank\" rel=\"noopener\">Şengün İ. Y. ve ark. (2009). Identification of lactic acid bacteria isolated from Tarhana, a traditional Turkish fermented food. International Journal of Food Microbiology, 135. cilt 2. sayı, s. 105–111</a></li><li><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC6049490\" target=\"_blank\" rel=\"noopener\">Şimşek Ö., Özel S., Çon A. H. (2017). Comparison of lactic acid bacteria diversity during the fermentation of Tarhana produced at home and on a commercial scale. Food Science and Biotechnology, 26. cilt 1. sayı, s. 181–187</a></li><li><a href=\"https://doi.org/10.1016/j.foodchem.2005.05.078\" target=\"_blank\" rel=\"noopener\">Bilgiçli N., Elgün A., Türker S. (2006). Effects of various phytase sources on phytic acid content, mineral extractability and protein digestibility of tarhana. Food Chemistry, 98. cilt, s. 329–337</a></li><li><a href=\"https://doi.org/10.1038/nrgastro.2014.66\" target=\"_blank\" rel=\"noopener\">Hill C. ve ark. (2014). The International Scientific Association for Probiotics and Prebiotics consensus statement on the scope and appropriate use of the term probiotic. Nature Reviews Gastroenterology &amp; Hepatology, 11. cilt, s. 506–514</a></li><li><a href=\"https://dergipark.org.tr/en/download/article-file/278068\" target=\"_blank\" rel=\"noopener\">Yörükoğlu T., Dayısoylu K. S. (2016). Yöresel Maraş Tarhanasının Fonksiyonel ve Kimyasal Bazı Özellikleri. Atatürk Üniv. Ziraat Fak. Derg., 47. cilt 1. sayı, s. 53–63</a></li></ul>"},
- {id:'toz-tarhanadan-farki',ad:'Maraş tarhanasını toz tarhanadan ne ayırır?',oz:'Biçimi, ana malzemesi ve yoğurdun eklendiği an',img:'assets/anasayfa/citirti.webp',link:['#/kategori/tarhana','Tarhanaları inceleyin'],
+ {id:'toz-tarhanadan-farki',ad:'Maraş tarhanasını toz tarhanadan ne ayırır?',oz:'Biçimi, ana malzemesi ve yoğurdun eklendiği an',img:'assets/foto/blog-yaprak-toz.webp',alt:'Solda yaprak Maraş tarhanası, sağda toz tarhana',link:['#/kategori/tarhana','Tarhanaları inceleyin'],
   ic:`<p>Maraş tarhanası paketten toz olarak değil, ince ve çıtır yapraklar hâlinde çıkar. Yaprağın kalınlığı 1 ile 3 mm arasındadır.</p>
   <h2>Ana malzeme buğday</h2><p>Tarifin temelinde dövme buğday, yoğurt, tuz ve kekik var. Toz tarhanada ise ana malzeme çoğunlukla un ve yoğurttur.</p>
   <h2>Yoğurt sonradan girer</h2><p>Buğday önce pişer ve soğur, yoğurt ardından eklenir. Toz tarhanada bu sıra yöreye göre değişir ve yoğurt çoğu kez pişer.</p>
@@ -1471,7 +1559,7 @@ const YAZILAR = [
   <h2>Damak tadına göre</h2><p>Çörek otu, baharatlar, ceviz ve badem de eklenebilir</p>
   <h2>Güneşte kurur</h2><p>Yoğurtla buğday uzun uzun karıştırılır, çiğlere ince ince serilir ve güneşte kurutulur. Çıtırtı bu aşamada ortaya çıkar.</p>
   <h2>Katkı maddesi yok</h2><p>Tarhanalarımız katkı maddesi ve koruyucu içermez</p>`},
- {id:'nasil-saklanir',ad:'Tarhana nasıl saklanır?',oz:'Serin yer, kuru yer ve kapalı paket',img:'assets/anasayfa/kalite.webp',link:['#/kategori/tarhana','Tarhanaları inceleyin'],
+ {id:'nasil-saklanir',ad:'Tarhana nasıl saklanır?',oz:'Serin yer, kuru yer ve kapalı paket',img:'assets/foto/blog-saklama.webp',alt:'Göl kenarında elde tutulan kilitli Filikler Cips Maraş Tarhanası paketi',link:['#/kategori/tarhana','Tarhanaları inceleyin'],
   ic:`<p>Tarhanayı ağzı kapalı olarak serin ve kuru bir yerde tutun</p>
   <h2>Açtıktan sonra</h2><p>Paketin kilidini kapatmanız yeterli</p>
   <h2>Ne kadar dayanır?</h2><p>Uygun koşulda bir yıla kadar saklanabilir. Paketin üzerindeki tavsiye edilen tüketim tarihini esas alın.</p>`}
@@ -1494,7 +1582,7 @@ function iletisim(konu){
       <div><small>Firma adı</small><b>Filikler Maraş Tarhanası</b></div>
       <div><small>Adres</small>
         <address><b>Fabrika</b>Ayaklıcaoluk Mh. Üç Tut Blv. No 32, Dulkadiroğlu / Kahramanmaraş</address>
-        <address><b>Filikler Shop</b>Yenişehir Mh. Cahit Zarifoğlu Cd. (Milli Eğitim Cd.) No 15/46, Dulkadiroğlu / Kahramanmaraş</address></div>
+        <address><b>Filikler</b>Yenişehir Mh. Cahit Zarifoğlu Cd. (Milli Eğitim Cd.) No 15/46, Dulkadiroğlu / Kahramanmaraş</address></div>
       <div><small>Telefon</small><a href="tel:+903442121059">+90 344 212 10 59</a></div>
       <div><small>WhatsApp</small><a href="https://wa.me/905421704600" target="_blank" rel="noopener">+90 542 170 46 00</a></div>
       <div><small>E-posta</small><a href="mailto:lezzet@filikler.com">lezzet@filikler.com</a></div>
@@ -1626,7 +1714,7 @@ function yonlendir(){
   document.body.classList.toggle('pdp-acik', a==='urun');
   sayfaBilgisi(a==='iletisim' ? {baslik:'İletişim · '+ANA_BASLIK,aciklama:'Sipariş, kargo, yurtdışı gönderimi ve bayilik için iletişim bilgileri ve form'} : a==='blog' && YAZILAR.find(x=>x.id===b));
   document.querySelectorAll('.kat-bar a').forEach(x=>x.classList.toggle('aktif', location.hash===x.getAttribute('href') || (a==='blog' && x.getAttribute('href')==='#/blog')));
-  kapatHepsi(); document.getElementById('ustSonuc').classList.remove('acik'); document.getElementById('ustAra').value=''; window.scrollTo({top:0,behavior:'instant'}); slaytKur(); gozle(); dongeKur(); siraKur(); faydaKur(); icindeKur(); filtreKur(); pdpAdet=1;
+  kapatHepsi(); document.getElementById('ustSonuc').classList.remove('acik'); document.getElementById('ustAra').value=''; window.scrollTo({top:0,behavior:'instant'}); slaytKur(); gozle(); dongeKur(); faydaKur(); icindeKur(); filtreKur(); mobilAlKur(); pdpAdet=1;
 }
 addEventListener('hashchange',()=>{yonlendir();document.getElementById('sayfa').focus({preventScroll:true})});
 
@@ -1650,7 +1738,7 @@ let tz; function toast(t,eylem,fn){const e=document.getElementById('toast');e.te
   const sr=document.getElementById('srCanli');sr.textContent='';setTimeout(()=>{sr.textContent=eylem?t+'. '+eylem+' düğmesi birkaç saniye görünür':t},60);
   if(eylem){const b=document.createElement('button');b.type='button';b.textContent=eylem;b.onclick=()=>{e.classList.remove('acik');fn()};e.append(b)}
   e.classList.toggle('eylemli',!!eylem);
-  const alt=document.getElementById('sepetAlt');e.style.bottom=document.getElementById('sepet').classList.contains('acik')&&alt.offsetHeight?alt.offsetHeight+12+'px':'';
+  const alt=document.getElementById('sepetAlt');e.style.bottom=document.getElementById('sepet').classList.contains('acik')&&alt.offsetHeight?innerHeight-alt.getBoundingClientRect().top+12+'px':'';
   e.classList.add('acik');clearTimeout(tz);tz=setTimeout(()=>e.classList.remove('acik'),eylem?4500:1800)}
 const HIZLI_BAG=[['Maraş Tarhanası','#/kategori/tarhana'],['Maraş Yöreselleri','#/kategori/yoresel'],['Taptaze Kuruyemişler','#/kategori/kuruyemis'],['Tanışma Paketi','#/urun/tanisma']];
 function ara(q){
@@ -1678,9 +1766,7 @@ document.addEventListener('click',e=>{
   if('atla' in d){e.preventDefault();const m=document.getElementById('sayfa');m.focus();m.scrollIntoView({block:'start'});return}
   if('kapat' in d){kapatHepsi(true);return}
   if(d.kay){e.preventDefault();document.getElementById(d.kay).scrollIntoView({behavior:'smooth'});return}
-  if(d.hizli){const u=BUL(d.hizli);if(u.sec.length<2){ekle(u.id);return}
-    const g=t.parentElement,ac_=!g.classList.contains('secili');hizliKapat();g.classList.toggle('secili',ac_);t.setAttribute('aria-expanded',ac_);return}
-  if(d.hsec){hizliKapat();ekle(d.hsec,+d.i);return}
+  if(d.hizli){const h=t.closest('.hizli');kartAdet(h.dataset.kid,+h.dataset.ks,+d.hizli);if(!h.classList.contains('dolu'))h.lastElementChild.focus({preventScroll:true});return}
   if(d.slayt){slaytGit(aktifSlayt()+ +d.slayt);return}
   if('cal' in d){if(citirtiSes.paused){citirtiSes.play().then(()=>calDurum(true)).catch(()=>toast('Ses çalınamadı'))}else sesDurdur();return}
   if('filtreSil' in d){filtreKur();katCiz();return}
@@ -1691,33 +1777,34 @@ document.addEventListener('click',e=>{
     document.querySelectorAll(`[data-sec="${d.sec}"]`).forEach(b=>b.classList.toggle('aktif',+b.dataset.i===+d.i));
     return;
   }
-  if(d.ekle){ekle(d.ekle,secim[d.ekle]||0,'pdp' in d?pdpAdet:1);return}
+  if(d.ekle){ekle(d.ekle,'ilk' in d?0:secim[d.ekle]||0,'pdp' in d?pdpAdet:1);return}
   if(d.pa){pdpAdet=Math.max(1,pdpAdet+ +d.pa);document.getElementById('pdpAdet').textContent=pdpAdet;return}
   if(d.sa!==undefined){const x=sepet[+d.sa];if(x.a+ +d.d<1)cikar(+d.sa);else{x.a+= +d.d;kaydet()}return}
   if(d.sil!==undefined){cikar(+d.sil);return}
   if(d.gal){document.querySelector('#galeri img').src=d.gal;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('aktif',b===t));return}
 });
-function hizliKapat(){document.querySelectorAll('.uk-g.secili').forEach(g=>{g.classList.remove('secili');g.querySelector('.hizli').setAttribute('aria-expanded',false)})}
+/* ürün sayfası, dar ekran: sayacın yanındaki buton görünürken alttaki sabit çubuk saklanır */
+let mobilAlIo;
+function mobilAlKur(){if(mobilAlIo){mobilAlIo.disconnect();mobilAlIo=null}
+  const al=document.querySelector('.al'),m=document.querySelector('.mobil-al');if(!al||!m||!('IntersectionObserver' in window))return;
+  mobilAlIo=new IntersectionObserver(([x])=>m.classList.toggle('gizli',x.isIntersecting),{rootMargin:'-120px 0px 0px 0px',threshold:.9});mobilAlIo.observe(al)}
 function dongeOk(){document.querySelectorAll('.donge').forEach(d=>{const k=d.querySelector('.uk');if(k)d.style.setProperty('--dg-y',(k.getBoundingClientRect().width*(d.classList.contains('v2')?1/2:352/328/2)-(d.classList.contains('v2')?22:24))+'px')})}
 function dongePr(sc){const b=sc.parentElement.querySelector('.dg-pr span');if(!b)return;const p=(sc.scrollWidth+parseFloat(getComputedStyle(sc).columnGap||0))/3;b.style.left=((((sc.scrollLeft%p)+p)%p)/p*72)+'%'}
 function dongeKur(){document.querySelectorAll('.donge-i').forEach(sc=>{const w=(sc.scrollWidth+parseFloat(getComputedStyle(sc).columnGap||0))/3;sc.style.scrollBehavior='auto';sc.scrollLeft=w;sc.style.scrollBehavior='';dongePr(sc)});dongeOk()}
 addEventListener('resize',dongeOk);
 matchMedia('(max-width:1080px)').addEventListener('change',dongeKur);
-/* ürün sırasının altındaki çubuk: kaydırmayı gösterir, sürükleyince sırayı kaydırır */
-function siraPr(sc){const p=sc.nextElementSibling;if(!p||!p.matches('.sira-pr'))return;p.hidden=sc.scrollWidth-sc.clientWidth<4;const s=p.firstElementChild;s.style.width=sc.clientWidth/sc.scrollWidth*100+'%';s.style.left=Math.max(0,sc.scrollLeft)/sc.scrollWidth*100+'%'}
-function siraKur(){document.querySelectorAll('.sira').forEach(siraPr)}
-addEventListener('resize',siraKur);
-document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('sira'))siraPr(e.target)},true);
-document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('.sira-pr');if(!p)return;
-  const sc=p.previousElementSibling,git=x=>{const r=p.getBoundingClientRect();sc.scrollLeft=(x.clientX-r.left)/r.width*sc.scrollWidth-sc.clientWidth/2};
-  const birak=()=>{p.removeEventListener('pointermove',git);sc.style.scrollSnapType=''};
-  p.setPointerCapture(e.pointerId);sc.style.scrollSnapType='none';git(e);p.addEventListener('pointermove',git);
+/* sliderın altındaki çubuk: konumu gösterir, sürükleyince ürünleri kaydırır */
+document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('.donge .dg-pr');if(!p)return;
+  const sc=p.parentElement.querySelector('.donge-i'),w=(sc.scrollWidth+parseFloat(getComputedStyle(sc).columnGap||0))/3;
+  const git=x=>{const r=p.getBoundingClientRect();sc.scrollLeft=w*(1+Math.min(.999,Math.max(0,((x.clientX-r.left)/r.width-.14)/.72)))};
+  const birak=()=>{p.removeEventListener('pointermove',git);sc.style.scrollBehavior=''};
+  p.setPointerCapture(e.pointerId);sc.style.scrollBehavior='auto';git(e);p.addEventListener('pointermove',git);
   p.addEventListener('pointerup',birak,{once:true});p.addEventListener('pointercancel',birak,{once:true})});
 function dongeOrtala(sc){const w=(sc.scrollWidth+parseFloat(getComputedStyle(sc).columnGap||0))/3;if(sc.scrollLeft<w*.5||sc.scrollLeft>w*1.5){sc.style.scrollBehavior='auto';sc.scrollLeft+=sc.scrollLeft<w?w:-w;sc.style.scrollBehavior=''}}
 let dongeZ;
 document.addEventListener('click',e=>{const dg=e.target.closest('.dg-ok');if(dg){const sc=dg.parentElement.querySelector('.donge-i'),k=sc.firstElementChild,adim=k.getBoundingClientRect().width+parseFloat(getComputedStyle(sc).columnGap||20);sc.scrollBy({left:dg.classList.contains('sol')?-adim:adim});return}});
 document.addEventListener('scroll',e=>{const sc=e.target;if(sc.classList&&sc.classList.contains('donge-i')){dongePr(sc);clearTimeout(dongeZ);dongeZ=setTimeout(()=>dongeOrtala(sc),140)}},true);
-document.addEventListener('click',e=>{if(!e.target.closest('.uk-g'))hizliKapat();if(!e.target.closest('.ara-kutu')||e.target.closest('.ust-sonuc a'))document.getElementById('ustSonuc').classList.remove('acik')});
+document.addEventListener('click',e=>{if(!e.target.closest('.ara-kutu')||e.target.closest('.ust-sonuc a'))document.getElementById('ustSonuc').classList.remove('acik')});
 /* açılış slider */
 const slaytEl=()=>document.getElementById('slaytlar');
 function aktifSlayt(){const e=slaytEl();return Math.round(e.scrollLeft/e.clientWidth)}
@@ -1738,10 +1825,11 @@ function gozle(){
   const ilk=sonRota===undefined; sonRota=rota;
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   acilisIo=acilisIo||new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;acilisIo.unobserve(e);e.classList.add('goster');setTimeout(()=>e.classList.remove('acilir','goster','sade'),900)}),{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll(ilk?'#sayfa > *, footer > .kap':'#sayfa > *').forEach(e=>{if(e.id==='faydalar'||e.id==='icinde'||e.matches('#icinde + *'))return;e.classList.add('acilir');if(e.querySelector('.mobil-al'))e.classList.add('sade');acilisIo.observe(e)});
+  document.querySelectorAll(ilk?'#sayfa > *, footer > .kap':'#sayfa > *').forEach(e=>{if(e.matches('.mobil-al')||e.id==='faydalar'||e.id==='icinde'||e.matches('#icinde + *'))return;e.classList.add('acilir');if(e.querySelector('.mobil-al'))e.classList.add('sade');acilisIo.observe(e)});
 }
 /* iOS'ta :active durumunun görünmesi için */
 document.addEventListener('touchstart',()=>{},{passive:true});
+document.getElementById('firsatFiyat').textContent=TL(BUL('biberli').sec[0][1]);
 cizSepet(); yonlendir();
 </script>
 <script>
