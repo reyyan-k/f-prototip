@@ -968,7 +968,7 @@ main:focus{outline:none}
 <dialog class="pop" id="pop" aria-label="Bebek Seti">
   <button class="pop-kapat" data-pop-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   <a class="pop-kart" href="#/urun/bebek-seti" data-pop-kapat>
-    <img src="assets/anasayfa/popup-ilk-yemegim.webp" srcset="assets/anasayfa/popup-ilk-yemegim-mobil.webp 800w, assets/anasayfa/popup-ilk-yemegim.webp 1500w" sizes="(max-width:532px) calc(100vw - 32px), 500px" width="1500" height="2083" decoding="async" alt="İlk Yemeğim Seti, 2 adet Filikler Çorbalık Tarhana ve 2 adet Filikler Sıkma Tarhana, 500 ₺ yerine 300 ₺">
+    <img src="assets/anasayfa/popup-ilk-yemegim.webp" srcset="assets/anasayfa/popup-ilk-yemegim-mobil.webp 800w, assets/anasayfa/popup-ilk-yemegim.webp 1500w" sizes="(max-width:532px) calc(100vw - 32px), 500px" width="1500" height="2083" loading="lazy" decoding="async" alt="İlk Yemeğim Seti, 2 adet Filikler Çorbalık Tarhana ve 2 adet Filikler Sıkma Tarhana, 500 ₺ yerine 300 ₺">
   </a>
 </dialog>
 <script>
@@ -1835,7 +1835,8 @@ cizSepet(); yonlendir();
 <script>
 (()=>{const p=document.getElementById('pop');
 p.addEventListener('click',e=>{if(e.target===p||e.target.closest('[data-pop-kapat]'))p.close()});
-if(!oturum('filikler-popup')&&!location.search.includes('popupsuz'))
+const POPUP_ACIK=false; // açılış pop-up'ı şimdilik kapalı, geri açmak için true yap
+if(POPUP_ACIK&&!oturum('filikler-popup')&&!location.search.includes('popupsuz'))
   setTimeout(()=>{p.showModal();oturum('filikler-popup','1')},900);
 })();
 </script>
