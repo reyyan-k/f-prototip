@@ -46,14 +46,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* prototip notu + duyuru */
 .proto{background:#ececec;color:#555;font-size:12px;text-align:center;padding:6px 12px}
-.duyuru{background:var(--ink);color:var(--gunes);font-size:13px;font-weight:600;text-align:center;padding:9px 12px}
+.duyuru{background:var(--ink);color:var(--gunes);font-size:19.5px;line-height:1.4;font-weight:600;text-align:center;text-wrap:balance;padding:14px 16px}
+@media(max-width:860px){.duyuru{font-size:16px;padding:12px 16px}}
 
 /* header */
 .ust-bilgi{background:var(--krem2);font-size:13px}
 .ust-bilgi .kap{display:flex;gap:24px;height:38px;align-items:center}
 .ust-bilgi a:hover{text-decoration:underline}
 .ust-bilgi .sag-yan{margin-left:auto;font-weight:600}
-header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0 1px 0 rgba(17,17,17,.08)}
+header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);border-bottom:1px solid #e0e0e0}
 .ust > .kap{display:flex;align-items:center;gap:32px;height:92px}
 .logo{flex:none}.logo img{height:68px;width:auto}
 .ara-kutu{position:relative;flex:1;max-width:620px;margin:0 auto}
@@ -78,7 +79,7 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 @media(max-width:1080px){.firsat small{display:none}.firsat{height:46px;padding:0 16px 0 8px}.firsat img{height:36px}}
 @media(max-width:760px){.firsat{height:40px;padding:0 12px 0 6px;gap:6px;margin-left:auto}.firsat img{height:32px}.firsat > span > span{font-size:13px}}
 @media(max-width:400px){.firsat{padding:0 9px 0 4px}.firsat img{height:28px}.firsat > span > span{font-size:12px}}
-.kat-bar{background:var(--gunes)}
+.kat-bar{background:var(--beyaz)}
 .kat-bar nav{display:flex;justify-content:space-between;height:50px;align-items:center}
 .kat-bar a{font-weight:700;font-size:15px;white-space:nowrap;padding:6px 14px;margin:0 -14px;border-radius:99px}
 .kat-bar a:hover,.kat-bar a.aktif{background:var(--ink);color:var(--gunes)}
@@ -141,10 +142,6 @@ header.ust{position:sticky;top:0;z-index:40;background:var(--beyaz);box-shadow:0
 .adet{display:inline-flex;align-items:center;border:1.5px solid #ddd;border-radius:99px;margin-top:6px}
 .adet button{width:30px;height:30px;font-size:18px}
 .adet span{min-width:22px;text-align:center;font-weight:600;font-size:14px}
-.sepet-liste .adet{margin-top:auto;border:0;background:#f1f0ec;padding:3px}
-.sepet-liste .adet button{width:38px;height:38px;border-radius:50%;background:#fff;position:relative}
-.sepet-liste .adet button::after{content:"";position:absolute;inset:-3px}
-.sepet-liste .adet span{min-width:28px}
 .s-sag{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;text-align:right}
 .s-sag b{font-size:15px;white-space:nowrap}
 .s-sil{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;color:var(--ink2)}
@@ -222,12 +219,12 @@ body.kilit{overflow:hidden}
 }
 
 /* yuvarlak kategoriler */
-.yuvarlar{display:grid;grid-template-columns:repeat(9,1fr);gap:12px}
-.yuvar{text-align:center;font-weight:700;font-size:15px}
-.yuvar span{display:block;position:relative;overflow:hidden;width:min(118px,100%);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;background:var(--gunes)}
+.yuvarlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.yuvar{text-align:center;font-weight:700;font-size:18px;line-height:1.3}
+.yuvar span{display:block;position:relative;overflow:hidden;width:min(200px,100%);aspect-ratio:1;margin:0 auto 14px;border-radius:50%;background:var(--gunes)}
 .yuvar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14% 14% 8%;transform:translateY(6%);transition:transform .28s cubic-bezier(.2,.8,.3,1)}
 @media(hover:hover){.yuvar:hover img{transform:translateY(-6%)}}
-@media(max-width:860px){.yuvarlar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad);scrollbar-width:none}.yuvarlar::-webkit-scrollbar{display:none}.yuvar{flex:0 0 clamp(72px,19.5vw,104px);scroll-snap-align:start;font-size:13px}.yuvar span{margin-bottom:8px}}
+@media(max-width:860px){.yuvar{font-size:clamp(13px,2.4vw,17px)}.yuvar span{margin-bottom:8px}}
 
 /* ürün kartı: çerçevesiz karo, altında ad ve fiyat */
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:32px 20px}
@@ -290,7 +287,8 @@ img[src*="set-mackolik"]{object-position:50% 0} /* paketin tepesi kadrajın üst
 @media(max-width:767px){.vitrin{flex-direction:column;align-items:stretch;gap:20px}.vitrin-b{flex:none;max-width:none;width:100%}.vitrin .donge{flex:none;width:100%}.donge.v2 .donge-i{gap:16px}.donge.v2 .donge-i > .uk{flex-basis:calc((100% - 16px)/2)}.donge.v2 .hizli{right:8px;bottom:8px}.donge.v2 .uk-ad{font-size:14px}.donge.v2 .uk-g{border-radius:5px}}
 
 /* çorba tarifi */
-.corba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.corba-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(min-width:861px){.corba-grid .uk-g{aspect-ratio:4/3}}
 /* geniş ekranda dört ürün, sonsuz döner; alttaki çubuk sürüklenir */
 @media(min-width:1081px){.donge.dort .donge-i > .uk{flex-basis:calc((100% - 72px)/4)}.donge.dort .dg-pr{display:block}}
 @media(min-width:621px) and (max-width:1080px){.donge.dort .donge-i > .uk{flex-basis:calc((100% - 48px)/3)}}
@@ -457,7 +455,7 @@ img[src*="set-mackolik"]{object-position:50% 0} /* paketin tepesi kadrajın üst
   .yol-k{grid-template-columns:calc(54*var(--m)) 1fr;min-height:calc(96*var(--m));border-radius:5px;padding:calc(8*var(--m)) calc(5*var(--m)) calc(8*var(--m)) 0}
   .yol-k > b{font-size:calc(33.8*var(--m))}.yol-k h3{font-size:calc(20*var(--m));margin-bottom:calc(4*var(--m))}.yol-k p{font-size:max(13px,calc(14*var(--m)));line-height:1.29}
   .kalite{grid-template-columns:1fr}
-  .kalite-foto{min-height:0;height:clamp(340px,92vw,520px)}.kalite-foto img{object-position:50% 30%}
+  .kalite-foto{min-height:0;height:clamp(340px,92vw,520px)}.kalite-foto img{object-position:50% 68%}
   .kalite-yazi{padding:40px var(--pad) 44px}
   .kalite h2{font-size:calc(44*var(--m));line-height:1.05}
   .ab-btn{height:44px;padding:0 20px;font-size:16px}
@@ -639,6 +637,7 @@ footer a:hover{color:var(--gunes)}
 .arac select{height:44px;border:0;border-radius:5px;padding:0 16px;font:inherit;font-weight:600;font-size:14px;background:var(--karo)}
 .sonuc-say{color:var(--ink2);font-size:14px}
 .kat-duzen{display:grid;grid-template-columns:256px minmax(0,1fr);gap:clamp(28px,3.4vw,52px);align-items:start;padding-bottom:96px}
+.kat-duzen:has(+ .bolum){padding-bottom:48px}
 .kat-yan{position:sticky;top:162px;max-height:calc(100svh - 262px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-top:12px}
 .filtre details{border-bottom:1px solid #e6e6e6;padding:6px 0}
 .filtre summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:700;font-size:16px;cursor:pointer;list-style:none}
@@ -722,6 +721,51 @@ footer a:hover{color:var(--gunes)}
   .mobil-al .btn{flex:1;height:50px}
   body.pdp-acik footer{padding-bottom:160px}
   body.pdp-acik .wa{bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+
+/* sepeti onayla: solda ürünler ve altında sevilenler, sağda özet; dar ekranda ürünler, özet, sevilenler */
+#onay{padding-top:24px;padding-bottom:clamp(56px,7vw,96px)}
+#onay h1{font-size:clamp(38px,4.6vw,60px);margin-bottom:28px}
+.onay{display:grid;grid-template:"liste ozet" auto "sevilen ozet" 1fr/minmax(0,1fr) minmax(300px,400px);gap:0 clamp(28px,4.4vw,64px)}
+.onay-liste{grid-area:liste;border-top:1px solid #ececec}
+.onay-liste .s-urun{grid-template-columns:112px minmax(0,1fr) auto;gap:20px;padding:20px 0}
+.onay-liste .s-gor{width:112px;height:112px}
+.onay-liste .s-ad{font-size:17px}
+.onay-liste .s-sag b{font-size:17px}
+.onay-ozet{grid-area:ozet;align-self:start;position:sticky;top:162px;background:var(--karo);border-radius:10px;padding:24px}
+.onay-ozet h2{font-size:26px;margin-bottom:16px}
+.onay-ozet .kargo-bar{padding:0 0 20px;border-color:#dedcd4}
+.onay-ozet .bar{background:#dedcd4}
+.onay-ozet .sepet-alt{padding:18px 0 0;border:0}
+.onay-ozet .satir{font-size:15px;margin-bottom:12px}
+.onay-ozet .toplam{border-color:#dedcd4;padding-top:16px;margin-bottom:2px;font-size:19px}
+.onay-ozet .toplam > :last-child{font-size:26px}
+.onay-not{color:var(--ink2);font-size:14px;margin-bottom:18px}
+.onay-ozet .btn{width:100%}
+.onay-devam{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;font-weight:700;font-size:14px;text-decoration:underline}
+.onay-sevilen{grid-area:sevilen;min-width:0;padding-top:clamp(44px,5vw,64px)}
+.onay-sevilen h2{font-size:clamp(28px,3vw,38px);margin-bottom:20px}
+.onay-sevilen .izgara{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px}
+.onay-sevilen .uk-alt{margin-top:auto;flex-wrap:wrap;gap:0 8px}
+.bos-onay{grid-template:"liste" auto "sevilen" auto/minmax(0,1fr)}
+.bos-onay .onay-ozet{display:none}
+.mobil-al[hidden]{display:none}
+:is(.onay-liste,#sepetListe) .adet{margin-top:auto;border:0;background:#f1f0ec;padding:3px}
+:is(.onay-liste,#sepetListe) .adet button{width:38px;height:38px;border-radius:50%;background:#fff;position:relative}
+:is(.onay-liste,#sepetListe) .adet button::after{content:"";position:absolute;inset:-3px}
+:is(.onay-liste,#sepetListe) .adet span{min-width:28px}
+@media(max-width:1100px){.onay-sevilen .izgara{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+  #onay{padding-top:16px}#onay h1{margin-bottom:18px}
+  body:has(#onay) .wa{display:none} /* tutarların üstüne biniyordu */
+  .onay{grid-template:"liste" auto "ozet" auto "sevilen" auto/minmax(0,1fr)}
+  .onay-ozet{position:static;margin-top:24px;padding:20px 16px}
+  .onay-sevilen .izgara{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .onay-liste .s-urun{grid-template-columns:88px minmax(0,1fr) auto;gap:12px;padding:16px 0}
+  .onay-liste .s-gor{width:88px;height:88px}.onay-liste .s-ad,.onay-liste .s-sag b{font-size:15px}
+  .onay-sevilen .izgara{grid-template-columns:1fr 1fr;gap:24px 12px}
 }
 
 /* hesap */
@@ -886,7 +930,7 @@ main:focus{outline:none}
 
 <div class="proto">Prototipte ara gramaj fiyatları örnektir</div>
 <div class="duyuru">Tüm Türkiye'ye kargo. 5.000 ₺ üzeri siparişlerde kargo ücretsiz.</div>
-<div class="ust-bilgi"><div class="kap"><a href="#/hikayemiz">Hikâyemiz</a><a href="#/hesap/siparisler">Sipariş takibi</a><a href="#/toptan">Toptan ve bayilik</a><a href="#/iletisim">İletişim</a><a class="sag-yan" href="tel:+903442121059">Danışma hattı 0344 212 10 59</a></div></div>
+<div class="ust-bilgi"><div class="kap"><a href="#/hesap/siparisler">Sipariş takibi</a><a href="#/iletisim/bayilik">Toptan ve bayilik</a><a href="#/iletisim">İletişim</a><a class="sag-yan" href="tel:+903442121059">Danışma hattı 0344 212 10 59</a></div></div>
 
 <header class="ust">
   <div class="kap">
@@ -919,7 +963,7 @@ main:focus{outline:none}
       </div>
       <div><h2>Ürünler</h2><ul><li><a href="#/kategori/tarhana">Maraş Tarhanası</a></li><li><a href="#/kategori/yoresel">Maraş Yöreselleri</a></li><li><a href="#/kategori/kuruyemis">Taptaze Kuruyemişler</a></li><li><a href="#/kategori/hediye">Setler ve Hediyelikler</a></li></ul></div>
       <div><h2>Yardım</h2><ul><li><a href="#/blog">Blog</a></li><li><a href="#/hesap/siparisler">Sipariş takibi</a></li><li><a href="#/sozlesme">Teslimat koşulları</a></li><li><a href="#/sozlesme">Garanti ve iade</a></li><li><a href="#/sozlesme">Gizlilik ve güvenlik</a></li><li><a href="#/sozlesme">Satış sözleşmesi</a></li></ul></div>
-      <div><h2>Bize ulaşın</h2><ul><li>+90 344 212 10 59</li><li>WhatsApp +90 542 170 46 00</li><li>lezzet@filikler.com</li><li><b>Filikler</b><br>Yenişehir Mh. Cahit Zarifoğlu Cd. No 15/46, Dulkadiroğlu</li><li><a href="https://www.instagram.com/filiklertarhanasi" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><h2>Bize ulaşın</h2><ul><li><a href="#/iletisim">İletişim</a></li><li>+90 344 212 10 59</li><li>WhatsApp +90 542 170 46 00</li><li>lezzet@filikler.com</li><li><b>Filikler</b><br>Yenişehir Mh. Cahit Zarifoğlu Cd. No 15/46, Dulkadiroğlu</li><li><a href="https://www.instagram.com/filiklertarhanasi" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     </div>
     <div class="butem"><img src="assets/butem-beyaz.png?v=2" alt="Bütem Creative" width="1002" height="215" loading="lazy"></div>
     <div class="f-alt"><span>© 2026 Filikler Maraş Tarhanası</span><span>Güvenli ödeme · 256 bit SSL · Visa · Mastercard · Troy</span></div>
@@ -983,7 +1027,7 @@ const U = [
   {id:'bademli',kat:'tarhana',ad:'Bademli Maraş Tarhanası',kisa:'Tarhananın içinde badem taneleri',c:'#ffcc01',img:['kutu-bademli.webp'],kul:['citir','hediye'],rozet:'Hediyelik kutu',tip:'Kutu',sec:[['500 gr',350]]}, // satış 500, indirimli 350
   {id:'corbalik',kat:'tarhana',ad:'Bol Yoğurtlu Çorbalık Maraş Tarhanası',kisa:'Çorbası için; kaynar suda kolayca açılır',c:'#f3e3b5',img:[],kul:['corba'],tip:'Paket',sec:[['2 × 500 gr',400]]},
   {id:'sikma',kat:'tarhana',ad:'Sıkma Çorbalık Maraş Tarhanası',kisa:'Kış sofrasının sıcak çorbası için',c:'#f8e7a8',img:[],kul:['corba'],tip:'Paket',sec:[['1 kg',315]]}, // satış 450, indirimli 315
-  {id:'tanisma',kat:'tarhana',ad:'Tarhana ile Tanışma Paketi',kisa:'Tarhanayı ilk kez deneyecekler için seçki',c:'#111111',img:[],kul:['hediye'],rozet:'Set',tip:'Set',sec:[['Set',700]]},
+  {id:'tanisma',kat:'tarhana',ad:'Tarhana ile Tanışma Paketi',kisa:'Tarhanayı ilk kez deneyecekler için seçki',c:'#111111',img:[],kul:['hediye'],rozet:'Set',tip:'Set',icerik:[['Cips Maraş Tarhanası','225 gr'],['Geleneksel Maraş Tarhanası','225 gr'],['Mangalda Kızarmış Maraş Tarhanası','225 gr'],['Biberli Maraş Tarhanası','225 gr']],sec:[['4 ürün',700]]},
   ...[['Bulgur','2 kg',125],['Döğme','1 kg',55],['Domates Salçası','1 kg',525],['Biber Salçası','1 kg',560],['Pekmez','700 gr',595],['Nar Ekşisi','600 gr',1120],['Kuru Biber','1 bağ',315],['Kuru Patlıcan','1 bağ',315],['Kuru Kabak','1 bağ',420],['Sucuk','500 gr',1540],['Samsa','500 gr',1540],['Ekmek',"10'lu",280],['Sumak','250 gr',140]] // GEÇİCİ: Sumak fiyatı tahmini
     .map(([a,g,f],i)=>({id:'y'+i,kat:'yoresel',ad:a,kisa:'Maraş usulü, ev yapımı',c:['#f3e3b5','#fbe3a0','#f6d3b8'][i%3],img:[],kul:[],tip:'Paket',sec:[[g,f]]})),
   ...[['Yöresel Antep Fıstığı','',1400],['Ceviz','1000 adet',4200],['Badem','Tuzlu',1120,'Tuzsuz',1200],['Fındık','Tuzlu',910,'Tuzsuz',910],['Yer Fıstığı','Tuzlu',315,'Tuzsuz',315],['Leblebi','Tuzlu',280,'Tuzsuz',280],['Ay Çekirdeği','Tuzlu',175,'Tuzsuz',175],['Kuru Üzüm','500 gr',210],['Ceviz İçi','500 gr',560]] // GEÇİCİ: Kuru Üzüm ve Ceviz İçi fiyatları tahmini
@@ -993,14 +1037,14 @@ const U = [
    GEÇİCİ: fiyatlar onay bekliyor. Kuru Üzüm, Ceviz İçi ve Sumak fiyatları tahminidir, filikler.com'da bu ürünler henüz yok.
    Fiyatlar filikler.com'daki indirimli fiyatlardır; kuruyemiş paketi 500 gr, tarhana tek paket. */
 const SETLER = [
-  ['bebek-seti','Bebek Seti','Bebeğinizin ilk çorbaları için iki kutu çorbalık, iki paket sıkma tarhana','#cbbae2',[['Bol Yoğurtlu Çorbalık Maraş Tarhanası','2 × 500 gr',[400,400]],['Sıkma Çorbalık Maraş Tarhanası','2 × 500 gr',[315,450]]],[300,500]], // fiyat pop-up görselindeki gibi, 500 yerine 300
+  ['bebek-seti','Bebek Seti','Bebeğinizin ilk çorbaları için iki kutu çorbalık, iki paket sıkma tarhana','#cbbae2',[['Bol Yoğurtlu Çorbalık Maraş Tarhanası','2 × 500 gr',[400,400]],['Sıkma Çorbalık Maraş Tarhanası','2 × 500 gr',[315,450]]]],
   ['mackolik','Maçkolik Seti','Maç boyunca elden ele dolaşacak tuzlu ve acılı atıştırmalıklar','#e0262a',[['Biberli Maraş Tarhanası','470 gr',[200,290]],['Cips Maraş Tarhanası','225 gr',[100,145]],['Ay Çekirdeği','Tuzlu, 500 gr',[175,250]],['Yer Fıstığı','Tuzlu, 500 gr',[315,450]]]],
   ['sinema-gecesi','Sinema Gecesi Seti','Film başlamadan açılacak çıtır tarhana, çekirdek ve kuruyemiş','#5b2a86',[['Cips Maraş Tarhanası','225 gr',[100,145]],['Mangalda Kızarmış Maraş Tarhanası','200 gr',[100,145]],['Fındık','Tuzlu, 500 gr',[910,1300]],['Ay Çekirdeği','Tuzlu, 500 gr',[175,250]],['Kuru Üzüm','500 gr',[210,300]]]],
   ['super-seyahat','Süper Seyahat Seti','Yolda paketi açıp yiyebileceğiniz tarhana, kuruyemiş ve cevizli sucuk','#1f3fe0',[['Geleneksel Maraş Tarhanası','225 gr',[77,110]],['Cevizli Sucuk','250 gr',[770,1100],'Sucuk'],['Badem','Tuzsuz, 500 gr',[1200,1600]],['Leblebi','Tuzsuz, 500 gr',[280,400]]]],
   ['sinava-kasanlar','Sınava Kasanlar Seti','Test çözerken masada duracak ceviz, badem, fındık ve kuru üzüm','#2e7d3a',[['Ceviz İçi','500 gr',[560,800]],['Badem','Tuzsuz, 500 gr',[1200,1600]],['Fındık','Tuzsuz, 500 gr',[910,1300]],['Kuru Üzüm','500 gr',[210,300]],['Geleneksel Maraş Tarhanası','225 gr',[77,110]],['Pekmez','700 gr',[595,850]]]],
   ['memleket-hasreti','Memleket Hasreti Çekenler Seti','Tarhanası, salçası, sumağı ve kuru dolmalığıyla Maraş kileri','#ffcc01',[['Geleneksel Maraş Tarhanası','470 gr',[150,215]],['Bol Yoğurtlu Çorbalık Maraş Tarhanası','500 gr',[200,200]],['Biber Salçası','1 kg',[560,800]],['Domates Salçası','1 kg',[525,750]],['Sumak','250 gr',[140,200]],['Nar Ekşisi','600 gr',[1120,1600]],['Kuru Patlıcan','1 bağ',[315,450]],['Kuru Biber','1 bağ',[315,450]],['Cevizli Sucuk','500 gr',[1540,2200],'Sucuk']]]
 ];
-U.push(...SETLER.map(([id,ad,kisa,c,icerik,elle])=>({id,kat:'hediye',ad,kisa,c,img:[],kul:['hediye'],rozet:'Set',tip:'Set',icerik,liste:elle?elle[1]:icerik.reduce((t,x)=>t+x[2][1],0),sec:[[icerik.length+' ürün',elle?elle[0]:Math.round(icerik.reduce((t,x)=>t+x[2][0],0)*.09)*10]]})));
+U.push(...SETLER.map(([id,ad,kisa,c,icerik])=>({id,kat:'hediye',ad,kisa,c,img:[],kul:['hediye'],rozet:'Set',tip:'Set',icerik,liste:icerik.reduce((t,x)=>t+x[2][1],0),sec:[[icerik.length+' ürün',Math.round(icerik.reduce((t,x)=>t+x[2][0],0)*.09)*10]]})));
 const BUL = id => U.find(u=>u.id===id);
 const KAT = {
   tum:{ad:'Tüm Ürünler',alt:'Maraş tarhanası, yöreseller, kuruyemişler ve setler bir arada'},
@@ -1012,7 +1056,7 @@ const KAT = {
 };
 const KUL = {citir:'Çıtır çıtır',corba:'Çorbalık',hediye:'Hediyelik'};
 const secim = {}; // ürün id -> seçenek indeksi
-const FOTO = {'Bulgur':'bulgur','Döğme':'dogme','Domates Salçası':'domates-salcasi','Biber Salçası':'biber-salcasi','Pekmez':'pekmez','Nar Ekşisi':'nar-eksisi','Kuru Patlıcan':'kuru-patlican','Kuru Biber':'kuru-biber','Kuru Kabak':'kuru-kabak','Ekmek':'yufka-ekmek','Badem':'badem-poset','Fındık':'findik-poset','Leblebi':'leblebi-poset','Sucuk':'sucuk','Samsa':'samsa','Yer Fıstığı':'yer-fistigi-poset','Kuru Üzüm':'kuru-uzum-poset','Ceviz İçi':'ceviz-ici-poset','Sumak':'sumak-poset',corbalik:'corbalik-kutu',sikma:'sikma',tanisma:'tanisma','bebek-seti':'bebek-seti',mackolik:'set-mackolik','sinema-gecesi':'set-sinema-gecesi','super-seyahat':'set-super-seyahat','sinava-kasanlar':'set-sinava-kasanlar','memleket-hasreti':'set-memleket-hasreti'};
+const FOTO = {'Bulgur':'bulgur','Döğme':'dogme','Domates Salçası':'domates-salcasi','Biber Salçası':'biber-salcasi','Pekmez':'pekmez','Nar Ekşisi':'nar-eksisi','Kuru Patlıcan':'kuru-patlican','Kuru Biber':'kuru-biber','Kuru Kabak':'kuru-kabak','Ekmek':'yufka-ekmek','Badem':'badem-poset','Fındık':'findik-poset','Leblebi':'leblebi-poset','Sucuk':'sucuk','Samsa':'samsa','Yer Fıstığı':'yer-fistigi-poset','Kuru Üzüm':'kuru-uzum-poset','Ceviz İçi':'ceviz-ici-poset','Sumak':'sumak-poset',corbalik:'corbalik-kutu',sikma:'sikma',tanisma:'set-tanisma','bebek-seti':'bebek-seti',mackolik:'set-mackolik','sinema-gecesi':'set-sinema-gecesi','super-seyahat':'set-super-seyahat','sinava-kasanlar':'set-sinava-kasanlar','memleket-hasreti':'set-memleket-hasreti'};
 const KESIK = {'Yöresel Antep Fıstığı':'antep-fistigi','Ceviz':'ceviz','Ay Çekirdeği':'aycekirdegi'}; // zeminsiz ürün görselleri
 U.forEach(u=>{const f=FOTO[u.id]||FOTO[u.ad],k=KESIK[u.ad];
   u.gorseller = u.img.length ? u.img.map(g=>`assets/urun/${g.includes('.')?g:g+'.png'}`) : [].concat(f||k||[]).map(g=>`assets/foto/${g}.webp?v=3`);
@@ -1029,13 +1073,17 @@ let sepet = []; try{sepet = JSON.parse(dep('filikler-sepet')||'[]').filter(x=>U.
 const ESIK = 5000;
 function kaydet(){dep('filikler-sepet',JSON.stringify(sepet));cizSepet()}
 let sonEklenen='';
-function ekle(id,s=0,a=1){const k=sepet.find(x=>x.id===id&&x.s===s);k?k.a+=a:sepet.push({id,s,a});sonEklenen=id+'|'+s;kaydet();ac('sepet')}
+function ekle(id,s=0,a=1){const k=sepet.find(x=>x.id===id&&x.s===s);k?k.a+=a:sepet.push({id,s,a});sonEklenen=id+'|'+s;kaydet();sepetAc()}
 const sepetAdet=(id,s)=>{const k=sepet.find(x=>x.id===id&&x.s===s);return k?k.a:0};
 const secAd=(u,s)=>u.tip==='Set'?'':u.sec[s][0]; // setlerde "4 ürün" yazmaz
-/* karttaki + ve −: sepeti açmaz, sayı kartın üstünde değişir */
+/* karttaki + ürünü ekler ve yan sepeti açar; − yalnız sayıyı düşürür. Sepeti onayla sayfasında liste zaten açık olduğu için yan sepet açılmaz */
+const onayda=()=>!!document.getElementById('onay');
+function sepetAc(){ac('sepet');const y=document.querySelector('#sepetListe em');if(y)y.closest('.s-urun').scrollIntoView({block:'nearest',behavior:'instant'})}
 function kartAdet(id,s,f){const i=sepet.findIndex(x=>x.id===id&&x.s===s),u=BUL(id);
-  if(i<0){if(f<0)return;sepet.push({id,s,a:1});toast(`${u.ad}${secAd(u,s)?' '+secAd(u,s):''} sepete eklendi`)}
-  else if(sepet[i].a+f<1){sepet.splice(i,1);toast(`${u.ad} sepetten çıkarıldı`)}
+  if(f>0){i<0?sepet.push({id,s,a:1}):sepet[i].a+=f;sonEklenen=id+'|'+s;kaydet();
+    if(onayda())toast(`${u.ad}${secAd(u,s)?' '+secAd(u,s):''} sepete eklendi`);else sepetAc();return}
+  if(i<0)return;
+  if(sepet[i].a+f<1){sepet.splice(i,1);toast(`${u.ad} sepetten çıkarıldı`)}
   else{sepet[i].a+=f;const sr=document.getElementById('srCanli');sr.textContent=`${u.ad}, ${sepet[i].a} adet`}
   kaydet()}
 function kartSay(){document.querySelectorAll('.hizli').forEach(h=>{const n=sepetAdet(h.dataset.kid,+h.dataset.ks);h.classList.toggle('dolu',n>0);if(n)h.querySelector('span').textContent=n})}
@@ -1043,25 +1091,68 @@ function cikar(i){const [x]=sepet.splice(i,1);kaydet();toast(`${BUL(x.id).ad} ka
 const IK_KARGO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8" fill="#fff"/><circle cx="17.5" cy="17.5" r="1.8" fill="#fff"/></svg>';
 const IK_SIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
 const IK_CANTA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+const sepetSatir=(x,i)=>{const u=BUL(x.id);return `
+    <div class="s-urun"><a href="#/urun/${u.id}" class="s-gor${u.kesik?' kesik':''}" tabindex="-1" aria-hidden="true">${u.src?`<img src="${u.src}" alt="">`:''}</a>
+    <div class="s-orta"><a class="s-ad" href="#/urun/${u.id}">${u.ad}</a><div class="s-tur">${secAd(u,x.s)?`<span>${secAd(u,x.s)}</span>`:''}${sonEklenen===x.id+'|'+x.s?'<em>✓ Eklendi</em>':''}</div><span class="adet"><button data-sa="${i}" data-d="-1" aria-label="Azalt">−</button><span>${x.a}</span><button data-sa="${i}" data-d="1" aria-label="Artır">+</button></span></div>
+    <div class="s-sag"><b>${TL(u.sec[x.s][1]*x.a)}</b><button class="s-sil" data-sil="${i}" aria-label="${u.ad} ürününü kaldır">${IK_SIL}</button></div></div>`};
+const sepetTop=()=>sepet.reduce((t,x)=>t+BUL(x.id).sec[x.s][1]*x.a,0);
+const kargoCubuk=(top,kalan)=>`<div class="kargo-satir">${IK_KARGO}<span>${kalan>0?`Ücretsiz kargoya <b>${TL(kalan)}</b> kaldı`:'<b>Kargonuz ücretsiz</b>'}</span><small>${ESIK.toLocaleString('tr-TR')} ₺</small></div><div class="bar"><i style="width:${Math.min(100,top/ESIK*100)}%"></i></div>`;
 function cizSepet(){
-  const top = sepet.reduce((t,x)=>t+BUL(x.id).sec[x.s][1]*x.a,0);
+  const top = sepetTop();
   const adet = sepet.reduce((t,x)=>t+x.a,0);
   document.getElementById('sepetSay').textContent = adet; kartSay();
   const kalan = Math.max(0,ESIK-top);
   const bs = document.getElementById('sepetBaslikSay'); bs.textContent = adet; bs.hidden = !adet;
   const kb = document.getElementById('kargoBar'); kb.hidden = !sepet.length;
-  kb.innerHTML = `<div class="kargo-satir">${IK_KARGO}<span>${kalan>0?`Ücretsiz kargoya <b>${TL(kalan)}</b> kaldı`:'<b>Kargonuz ücretsiz</b>'}</span><small>${ESIK.toLocaleString('tr-TR')} ₺</small></div><div class="bar"><i style="width:${Math.min(100,top/ESIK*100)}%"></i></div>`;
-  document.getElementById('sepetListe').innerHTML = sepet.length ? sepet.map((x,i)=>{const u=BUL(x.id);return `
-    <div class="s-urun"><a href="#/urun/${u.id}" class="s-gor${u.kesik?' kesik':''}" tabindex="-1" aria-hidden="true">${u.src?`<img src="${u.src}" alt="">`:''}</a>
-    <div class="s-orta"><a class="s-ad" href="#/urun/${u.id}">${u.ad}</a><div class="s-tur">${secAd(u,x.s)?`<span>${secAd(u,x.s)}</span>`:''}${sonEklenen===x.id+'|'+x.s?'<em>✓ Eklendi</em>':''}</div><span class="adet"><button data-sa="${i}" data-d="-1" aria-label="Azalt">−</button><span>${x.a}</span><button data-sa="${i}" data-d="1" aria-label="Artır">+</button></span></div>
-    <div class="s-sag"><b>${TL(u.sec[x.s][1]*x.a)}</b><button class="s-sil" data-sil="${i}" aria-label="${u.ad} ürününü kaldır">${IK_SIL}</button></div></div>`}).join('')
+  kb.innerHTML = kargoCubuk(top,kalan);
+  document.getElementById('sepetListe').innerHTML = sepet.length ? sepet.map(sepetSatir).join('')
     : `<div class="bos-sepet"><span class="bos-daire">${IK_CANTA}</span><p class="bos-baslik">Sepetiniz şimdilik boş</p><p>Tarhanalara göz atarak başlayabilirsiniz</p><a href="#/kategori/tarhana" class="btn btn-ink" data-kapat>Alışverişe başla →</a></div>
     <div class="bos-one"><h4>Öne çıkanlar</h4><div>${['geleneksel','cips','mangalda'].map(id=>{const u=BUL(id);return `<div class="bos-kart"><a href="#/urun/${id}" data-kapat><span><img src="${u.src}" alt=""></span><b>${u.ad}</b><small>${TL(u.sec[0][1])}</small></a><button type="button" class="btn btn-cizgi" data-ekle="${id}" data-ilk aria-label="${u.ad} sepete ekle">${ARTI}</button></div>`}).join('')}</div></div>`;
   document.getElementById('sepetAlt').innerHTML = sepet.length ? `
     <div class="satir ara"><span>Ara toplam</span><span>${TL(top)}</span></div>
     <div class="satir">${IK_KARGO}<span>Kargo</span><b>${kalan?'Ödeme adımında':'Ücretsiz'}</b></div>
     <div class="satir toplam"><span>Toplam</span><span>${TL(top)}</span></div>
-    <div class="sepet-btn"><button class="btn btn-cizgi" data-kapat>Alışverişe devam</button><button class="btn btn-ink" onclick="toast('Ödeme adımı prototipte yok')">Sepeti onayla →</button></div>` : '';
+    <div class="sepet-btn"><button class="btn btn-cizgi" data-kapat>Alışverişe devam</button><a class="btn btn-ink" href="#/sepet">Sepeti onayla →</a></div>` : '';
+  cizOnay();
+}
+
+/* ---------- sepeti onayla sayfası ---------- */
+/* satış verisi gelince bu sıra gerçek çok satanlarla değişecek; sepette olanlar sayfa açılırken atlanır */
+const SEVILEN = ['geleneksel','cips','mangalda','biberli','bol-yogurtlu','bademli','bebek-seti','mackolik'];
+function onaySayfa(){
+  const var_=id=>sepet.some(x=>x.id===id), l=[...SEVILEN.filter(id=>!var_(id)),...SEVILEN.filter(var_)].slice(0,4).map(BUL);
+  return `<div class="kap" id="onay">
+    <div class="yol"><a href="#/">Anasayfa</a> / Sepetim</div>
+    <h1 class="d">Sepetim</h1>
+    <div class="onay">
+      <section class="onay-liste" id="onayListe" aria-label="Sepetinizdeki ürünler"></section>
+      <aside class="onay-ozet" id="onayOzet" aria-label="Sipariş özeti"></aside>
+      <section class="onay-sevilen"><h2 class="d">En çok sevilenler</h2><div class="izgara">${l.map(kart).join('')}</div></section>
+    </div>
+  </div>
+  <div class="mobil-al gizli" id="onayAlt"></div>`;
+}
+function cizOnay(){
+  if(!onayda()) return;
+  const top=sepetTop(), kalan=Math.max(0,ESIK-top), adet=sepet.reduce((t,x)=>t+x.a,0), dolu=!!sepet.length, git='onclick="toast(\'Ödeme adımı prototipte yok\')"';
+  document.querySelector('.onay').classList.toggle('bos-onay',!dolu);
+  document.body.classList.toggle('pdp-acik',dolu);
+  document.getElementById('onayListe').innerHTML = dolu ? sepet.map(sepetSatir).join('')
+    : `<div class="bos-sepet"><span class="bos-daire">${IK_CANTA}</span><p class="bos-baslik">Sepetiniz şimdilik boş</p><p>Tarhanalara göz atarak başlayabilirsiniz</p><a href="#/kategori/tarhana" class="btn btn-ink">Alışverişe başla →</a></div>`;
+  document.getElementById('onayOzet').innerHTML = dolu ? `
+    <h2 class="d">Sipariş özeti</h2>
+    <div class="kargo-bar">${kargoCubuk(top,kalan)}</div>
+    <div class="sepet-alt">
+      <div class="satir ara"><span>Ara toplam (${adet} adet)</span><span>${TL(top)}</span></div>
+      <div class="satir">${IK_KARGO}<span>Kargo</span><b>${kalan?'Ödeme adımında':'Ücretsiz'}</b></div>
+      <div class="satir toplam"><span>Toplam</span><span>${TL(top)}</span></div>
+      <p class="onay-not">${kalan?'KDV dahil, kargo hariç':'KDV ve kargo dahil'}</p>
+      <button class="btn btn-ink" id="onayGit" ${git}>Ödemeye geç →</button>
+      <a class="onay-devam" href="#/kategori/tum">Alışverişe devam et</a>
+    </div>` : '';
+  const alt=document.getElementById('onayAlt'); alt.hidden=!dolu;
+  alt.innerHTML = dolu ? `<span class="fiyat">${TL(top)}</span><button class="btn btn-ink" ${git}>Ödemeye geç →</button>` : '';
+  mobilAlKur();
 }
 
 /* ---------- kart ---------- */
@@ -1136,8 +1227,7 @@ function anasayfa(){
   </div></section>
 
   <section class="blk" aria-label="Kategoriler" style="padding-top:20px"><div class="kap yuvarlar">
-    ${[['Geleneksel','geleneksel'],['Cips','cips'],['Mangalda','mangalda'],['Biberli','biberli'],['Bol Yoğurtlu','bol-yogurtlu'],['Bademli','bademli']].map(([a,i])=>yuvar(a,'#/urun/'+i,BUL(i).src,true)).join('')}
-    ${yuvar('Çorbalık','#/kategori/corbalik','assets/urun/kutu-corbalik.webp')}${yuvar('Yöresel','#/kategori/yoresel','assets/urun/yoresel-biber-salcasi.png')}${yuvar('Kuruyemiş','#/kategori/kuruyemis','assets/foto/ceviz.webp?v=2',true)}
+    ${yuvar('Maraş Tarhanaları','#/kategori/tarhana','assets/urun/yuvar-tarhana.webp',true)}${yuvar('Setler','#/kategori/hediye','assets/urun/yuvar-setler.webp',true)}${yuvar('Maraş Yöreselleri','#/kategori/yoresel','assets/urun/yoresel-biber-salcasi.png')}${yuvar('Kuruyemişler','#/kategori/kuruyemis','assets/foto/ceviz.webp?v=2',true)}
   </div></section>
 
   <section class="blk"><div class="kap">
@@ -1145,14 +1235,9 @@ function anasayfa(){
     ${donge(U.filter(u=>u.kul.includes('citir')),'v2 dort')}
   </div></section>
 
-  <section class="ab nasil" id="nedir">
-    <picture><source media="(max-width:860px)" srcset="assets/anasayfa/nasil-mobil.webp"><img src="assets/anasayfa/nasil.webp" alt="" loading="lazy"></picture>
-    <div class="nasil-ic"><h2 class="d">Tarhana Nasıl <br class="dar">Tüketilir?</h2><a class="ab-btn" href="#/rehber">Tanışma Rehberimizi İncele ${UZUN_OK}</a></div>
-  </section>
-
   <section class="blk"><div class="kap">
     <div class="sb"><h2 class="d">Çorbalıklar</h2><a href="#/kategori/corbalik">Tümünü incele</a></div>
-    <div class="corba-grid">${['corbalik','sikma'].map(i=>kart(BUL(i))).join('')}${tarifKarti()}</div>
+    <div class="corba-grid">${['corbalik','sikma'].map(i=>kart(BUL(i))).join('')}</div>
   </div></section>
 
   <section class="blk"><div class="kap">
@@ -1182,7 +1267,7 @@ function anasayfa(){
   </section>
 
   <section class="blk"><div class="kap">
-    <div class="toptan"><div><h3 class="d">Toptan ve bayilik</h3><p>Market, şarküteri ve kafeler için 20'li, 30'lu ve 100'lü koliler</p></div><a href="#/toptan" class="btn btn-gunes">Başvuru yapın</a></div>
+    <div class="toptan"><div><h3 class="d">Toptan ve bayilik</h3><p>Market, şarküteri ve kafeler için 20'li, 30'lu ve 100'lü koliler</p></div><a href="#/iletisim/bayilik" class="btn btn-gunes">Başvuru yapın</a></div>
   </div></section>
 
   ${yurtdisiBant('padding-top:0')}
@@ -1394,7 +1479,7 @@ function kategori(k){
       <div class="izgara" id="katIzgara" data-kat="${k}">${katListe(k).map(kart).join('')}</div>
     </div>
   </div>
-  ${k==='tarhana'?`<section class="bolum"><div class="kap"><h2 class="d bolum-baslik" style="text-align:center">Aklınıza Takılanlar</h2><div class="sss">${sss()}</div></div></section>`:''}`;
+  ${k==='tarhana'?`<section class="bolum" style="padding-top:clamp(28px,4.5vw,60px)"><div class="kap"><h2 class="d bolum-baslik" style="text-align:center">Aklınıza Takılanlar</h2><div class="sss">${sss()}</div></div></section>`:''}`;
 }
 /* ---------- kategori filtresi: geniş ekranda solda durur, dar ekranda çekmeceye taşınır ---------- */
 const filtreDar = matchMedia('(max-width:980px)');
@@ -1573,7 +1658,7 @@ function blog(id){
   return `<article class="yazi"><div class="yol"><a href="#/">Anasayfa</a> / <a href="#/blog">Blog</a></div><h1 class="d">${y.ad}</h1><img src="${y.img}" alt="${y.alt||''}">${y.ic}<a class="btn btn-ink" href="${y.link[0]}">${y.link[1]}</a></article>
   <div class="kap yazi-diger"><h2 class="d bolum-baslik" style="font-size:clamp(34px,4.6vw,50px)">Diğer yazılar</h2><div class="blog-izgara">${[1,2].map(n=>YAZILAR[(YAZILAR.indexOf(y)+n)%YAZILAR.length]).map(blogKart).join('')}</div></div>`;
 }
-const KONULAR = [['siparis','Sipariş'],['yurtdisi','Yurtdışı'],['bayilik','Bayilik'],['kargo','Kargo'],['hesabim','Hesabım'],['diger','Diğer']].sort((a,b)=>a[0]==='diger'?1:b[0]==='diger'?-1:a[1].localeCompare(b[1],'tr'));
+const KONULAR = [['siparis','Sipariş'],['yurtdisi','Yurtdışı'],['bayilik','Bayilik ve Toptan Alım'],['kargo','Kargo'],['hesabim','Hesabım'],['diger','Diğer']].sort((a,b)=>a[0]==='diger'?1:b[0]==='diger'?-1:a[1].localeCompare(b[1],'tr'));
 function iletisim(konu){
   const kt=(ad,tip,ek='')=>`<label>${ad}<input name="${tip[0]}" ${tip[1]} required ${ek}></label>`;
   return `<section class="kat-bas"><div class="kap"><div class="yol"><a href="#/">Anasayfa</a> / İletişim</div><h1 class="d">İletişim</h1><p>Sipariş, kargo, yurtdışı gönderimi ya da bayilik için bize yazın</p></div></section>
@@ -1710,9 +1795,9 @@ function yonlendir(){
   const [, a, b] = location.hash.replace(/^#/,'').split('/');
   const m = document.getElementById('sayfa');
   sesDurdur();
-  m.innerHTML = !a ? anasayfa() : a==='kategori' ? kategori(b) : a==='urun' ? urun(b) : a==='hikayemiz' ? hikaye() : a==='rehber' ? rehber() : a==='blog' ? blog(b) : a==='iletisim' ? iletisim(b) : ['hesap','giris','uye-ol'].includes(a) ? (girisli() ? hesapSayfa(b) : girisSayfa(a==='uye-ol')) : yakinda();
-  document.body.classList.toggle('pdp-acik', a==='urun');
-  sayfaBilgisi(a==='iletisim' ? {baslik:'İletişim · '+ANA_BASLIK,aciklama:'Sipariş, kargo, yurtdışı gönderimi ve bayilik için iletişim bilgileri ve form'} : a==='blog' && YAZILAR.find(x=>x.id===b));
+  m.innerHTML = !a ? anasayfa() : a==='kategori' ? kategori(b) : a==='urun' ? urun(b) : a==='hikayemiz' ? hikaye() : a==='rehber' ? rehber() : a==='blog' ? blog(b) : a==='iletisim' ? iletisim(b) : a==='toptan' ? iletisim('bayilik') : a==='sepet' ? onaySayfa() : ['hesap','giris','uye-ol'].includes(a) ? (girisli() ? hesapSayfa(b) : girisSayfa(a==='uye-ol')) : yakinda();
+  document.body.classList.toggle('pdp-acik', a==='urun'); cizOnay();
+  sayfaBilgisi(a==='sepet' ? {baslik:'Sepetim · '+ANA_BASLIK} : a==='iletisim' ? {baslik:'İletişim · '+ANA_BASLIK,aciklama:'Sipariş, kargo, yurtdışı gönderimi ve bayilik için iletişim bilgileri ve form'} : a==='blog' && YAZILAR.find(x=>x.id===b));
   document.querySelectorAll('.kat-bar a').forEach(x=>x.classList.toggle('aktif', location.hash===x.getAttribute('href') || (a==='blog' && x.getAttribute('href')==='#/blog')));
   kapatHepsi(); document.getElementById('ustSonuc').classList.remove('acik'); document.getElementById('ustAra').value=''; window.scrollTo({top:0,behavior:'instant'}); slaytKur(); gozle(); dongeKur(); faydaKur(); icindeKur(); filtreKur(); mobilAlKur(); pdpAdet=1;
 }
@@ -1762,7 +1847,7 @@ document.addEventListener('change',e=>{if(e.target.id==='sirala')katCiz()});
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a'); if(!t) return;
   const d=t.dataset;
-  if(d.ac){if(d.ac==='sepet'){sonEklenen='';cizSepet()}ac(d.ac);return}
+  if(d.ac){if(d.ac==='sepet'){if(onayda()){scrollTo({top:0});return}sonEklenen='';cizSepet()}ac(d.ac);return}
   if('atla' in d){e.preventDefault();const m=document.getElementById('sayfa');m.focus();m.scrollIntoView({block:'start'});return}
   if('kapat' in d){kapatHepsi(true);return}
   if(d.kay){e.preventDefault();document.getElementById(d.kay).scrollIntoView({behavior:'smooth'});return}
@@ -1779,14 +1864,14 @@ document.addEventListener('click',e=>{
   }
   if(d.ekle){ekle(d.ekle,'ilk' in d?0:secim[d.ekle]||0,'pdp' in d?pdpAdet:1);return}
   if(d.pa){pdpAdet=Math.max(1,pdpAdet+ +d.pa);document.getElementById('pdpAdet').textContent=pdpAdet;return}
-  if(d.sa!==undefined){const x=sepet[+d.sa];if(x.a+ +d.d<1)cikar(+d.sa);else{x.a+= +d.d;kaydet()}return}
+  if(d.sa!==undefined){const x=sepet[+d.sa];const k=t.closest('[id]').id;if(x.a+ +d.d<1)cikar(+d.sa);else{x.a+= +d.d;kaydet();const y=document.querySelector(`#${k} [data-sa="${d.sa}"][data-d="${d.d}"]`);y&&y.focus({preventScroll:true})}return}
   if(d.sil!==undefined){cikar(+d.sil);return}
   if(d.gal){document.querySelector('#galeri img').src=d.gal;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('aktif',b===t));return}
 });
 /* ürün sayfası, dar ekran: sayacın yanındaki buton görünürken alttaki sabit çubuk saklanır */
 let mobilAlIo;
 function mobilAlKur(){if(mobilAlIo){mobilAlIo.disconnect();mobilAlIo=null}
-  const al=document.querySelector('.al'),m=document.querySelector('.mobil-al');if(!al||!m||!('IntersectionObserver' in window))return;
+  const al=document.querySelector('.al,#onayGit'),m=document.querySelector('.mobil-al');if(!al||!m||!('IntersectionObserver' in window))return;
   mobilAlIo=new IntersectionObserver(([x])=>m.classList.toggle('gizli',x.isIntersecting),{rootMargin:'-120px 0px 0px 0px',threshold:.9});mobilAlIo.observe(al)}
 function dongeOk(){document.querySelectorAll('.donge').forEach(d=>{const k=d.querySelector('.uk');if(k)d.style.setProperty('--dg-y',(k.getBoundingClientRect().width*(d.classList.contains('v2')?1/2:352/328/2)-(d.classList.contains('v2')?22:24))+'px')})}
 function dongePr(sc){const b=sc.parentElement.querySelector('.dg-pr span');if(!b)return;const p=(sc.scrollWidth+parseFloat(getComputedStyle(sc).columnGap||0))/3;b.style.left=((((sc.scrollLeft%p)+p)%p)/p*72)+'%'}
